@@ -13,6 +13,8 @@
 <%
   // settled: 0 = sin liquidar, 1 = liquidado, 2 = rechazado
   const pageUrl = (p) => "/trips?page=" + p + (search ? "&search=" + encodeURIComponent(search) : "")
+    + (operator ? "&operator=" + encodeURIComponent(operator) : "") + (status ? "&status=" + status : "")
+  const formatNumber = (n) => n == null ? "" : Number(n).toLocaleString("es-AR",{maximumFractionDigits:3})
   const canDelete = (trip) => access_level==3 || (trip.user_name==username && trip.settled==0)
 %>
 
@@ -36,9 +38,29 @@
                     </button>
                   </div>
                 </div>
+                <div class="row mt-2">
+                    <% if(access_level>=2){ %>
+                    <div class="col-12 col-md-6 mb-2">
+                        <select name="operator" class="form-select" onchange="this.form.submit()">
+                            <option value="">Todos los operadores</option>
+                            <% for(var i = 0; i < operators.length; i++) { %>
+                            <option value="<%= operators[i].user_name %>" <%= operator==operators[i].user_name ? "selected" : "" %>><%= operators[i].user_name %></option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <% } %>
+                    <div class="col-12 col-md-6 mb-2">
+                        <select name="status" class="form-select" onchange="this.form.submit()">
+                            <option value="">Todos los estados</option>
+                            <option value="0" <%= status=="0" ? "selected" : "" %>>Sin liquidar</option>
+                            <option value="1" <%= status=="1" ? "selected" : "" %>>Liquidados</option>
+                            <option value="2" <%= status=="2" ? "selected" : "" %>>Rechazados</option>
+                        </select>
+                    </div>
+                </div>
             </form>
-            <% if (search) { %>
-                <a href="/trips" class="d-inline-block mt-2">Quitar busqueda</a>
+            <% if (search || operator || status) { %>
+                <a href="/trips" class="d-inline-block mt-2">Quitar filtros</a>
             <% } %>
         </div>
         <% if (error=="duplicated") { %>
@@ -47,7 +69,7 @@
         </div>
         <% } else if (error=="empty") { %>
         <div class="col-12">
-            <div class="alert alert-danger" role="alert">Debe completar el CTG o numero de remito y el chofer.</div>
+            <div class="alert alert-danger" role="alert">Debe completar todos los datos del viaje. El porcentaje no puede superar el 100%.</div>
         </div>
         <% } %>
         <div class="col-12">
@@ -58,6 +80,10 @@
                     <th scope="col">ID</th>
                     <th scope="col">CTG / REMITO</th>
                     <th scope="col">CHOFER</th>
+                    <th scope="col">EMPRESA</th>
+                    <th scope="col">TARIFA</th>
+                    <th scope="col">TONELADAS</th>
+                    <th scope="col">PORCENTAJE</th>
                     <th scope="col">USUARIO</th>
                     <th scope="col">FECHA Y HORA</th>
                     <th scope="col">LIQUIDADO</th>
@@ -71,6 +97,10 @@
                         <th scope="row"><%= data[i].trip_id %></th>
                         <td><%= data[i].ctg %></td>
                         <td><%= data[i].full_name %></td>
+                        <td><%= data[i].company_name %></td>
+                        <td><%= data[i].rate == null ? "" : "$ " + Number(data[i].rate).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}) %></td>
+                        <td><%= formatNumber(data[i].tons) %></td>
+                        <td><%= data[i].percentage == null ? "" : formatNumber(data[i].percentage) + " %" %></td>
                         <td><%= data[i].user_name %></td>
                         <td><%= data[i].created_at_str %></td>
                         <td>

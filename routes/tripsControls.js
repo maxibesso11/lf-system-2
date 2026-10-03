@@ -9,6 +9,12 @@ const REJECTED = 2;
 
 const PAGE_SIZE = 100;
 
+// Numero >= 0 desde el formulario, o null si no es valido
+const toNumber = (value) => {
+    const number = Number(String(value || "").trim().replace(",","."))
+    return String(value || "").trim()!="" && isFinite(number) && number>=0 ? number : null
+}
+
 // Vuelve a la misma pagina y busqueda desde donde se hizo la accion
 const backTo = (req) => {
     try {
@@ -28,16 +34,25 @@ tripsControls.main = (req,res) => {
         const username = req.cookies.user
         const search = String(req.query.search || "").trim()
         const page = Math.max(parseInt(req.query.page) || 0, 0)
+        const operator = access_level>=2 ? String(req.query.operator || "") : ""
+        const status = String(req.query.status || "")
         var where = []
         var params = []
         // Los operadores logisticos (nivel 1) solo ven sus propios viajes
         if(access_level<2){
             where.push("commission_trips.user_name = ?")
             params.push(username)
+        } else if(operator!=""){
+            where.push("commission_trips.user_name = ?")
+            params.push(operator)
         }
         if(search!=""){
             where.push("commission_trips.ctg LIKE ?")
             params.push("%" + search.replace(/[\\%_]/g,"\\$&") + "%")
+        }
+        if([String(UNSETTLED),String(SETTLED),String(REJECTED)].includes(status)){
+            where.push("commission_trips.settled = ?")
+            params.push(Number(status))
         }
         const whereStr = where.length ? " WHERE " + where.join(" AND ") : ""
         const query = "SELECT commission_trips.*, DATE_FORMAT(commission_trips.created_at,'%d/%m/%Y %H:%i') AS created_at_str, truckdrivers.full_name FROM commission_trips LEFT JOIN truckdrivers ON commission_trips.truck_driver_id = truckdrivers.truck_driver_id" + whereStr + " ORDER BY commission_trips.created_at DESC, commission_trips.trip_id DESC LIMIT ? OFFSET ?"
@@ -49,8 +64,13 @@ tripsControls.main = (req,res) => {
                             if(!err){
                                 conn.query("SELECT truck_driver_id, full_name FROM truckdrivers ORDER BY full_name",(err,drivers)=>{
                                     if(!err){
-                                        res.render("trips",{data:rows,drivers:drivers,access_level:access_level,username:username,error:req.query.error,
-                                            search:search,page:page,rows_length:Math.ceil(count[0].tripCount/PAGE_SIZE)})
+                                        conn.query("SELECT DISTINCT user_name FROM commission_trips ORDER BY user_name",(err,operators)=>{
+                                            if(!err){
+                                                res.render("trips",{data:rows,drivers:drivers,access_level:access_level,username:username,error:req.query.error,
+                                                    search:search,operator:operator,status:status,operators:operators,
+                                                    page:page,rows_length:Math.ceil(count[0].tripCount/PAGE_SIZE)})
+                                            } else { res.render("err",{err:err}) }
+                                        })
                                     } else { res.render("err",{err:err}) }
                                 })
                             } else { res.render("err",{err:err}) }
@@ -65,19 +85,21 @@ tripsControls.main = (req,res) => {
 tripsControls.save = (req,res) => {
     if(cookieSession.verifyCookie(req,1)){
         // Usuario y fecha se cargan automaticamente, nunca desde el formulario
-        const data = {
-            ctg:String(req.body.ctg || "").trim().toUpperCase(),
-            truck_driver_id:req.body.truck_driver_id,
-            user_name:req.cookies.user
-        }
-        if(data.ctg=="" || !data.truck_driver_id){
+        const ctg = String(req.body.ctg || "").trim().toUpperCase()
+        const truck_driver_id = req.body.truck_driver_id
+        const rate = toNumber(req.body.rate)
+        const tons = toNumber(req.body.tons)
+        const percentage = toNumber(req.body.percentage)
+        if(ctg=="" || !truck_driver_id || rate==null || tons==null || percentage==null || percentage>100){
             return res.redirect("/trips?error=empty")
         }
         req.getConnection((err,conn)=>{
             if(!err){
-                conn.query("INSERT INTO commission_trips SET ?",[data],(err,rows)=>{
+                // La empresa se COPIA desde el chofer al momento de la carga (no es una relacion)
+                conn.query("INSERT INTO commission_trips (ctg, truck_driver_id, rate, tons, percentage, company_name, user_name) SELECT ?, truck_driver_id, ?, ?, ?, company_name, ? FROM truckdrivers WHERE truck_driver_id = ?",
+                    [ctg,rate,tons,percentage,req.cookies.user,truck_driver_id],(err,rows)=>{
                     if(!err){
-                        res.redirect("/trips")
+                        res.redirect(rows.affectedRows ? "/trips" : "/trips?error=empty")
                     } else if(err.code=="ER_DUP_ENTRY"){
                         res.redirect("/trips?error=duplicated")
                     } else { res.render("err",{err:err}) }
