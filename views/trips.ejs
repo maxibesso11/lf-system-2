@@ -8,6 +8,45 @@
     color: white !important;
     font-weight: 500 !important;
   }
+  .trips-table{
+    font-size: .9rem;
+  }
+  .trips-table th,
+  .trips-table td{
+    vertical-align: middle;
+    white-space: nowrap;
+    padding: .5rem .4rem;
+  }
+  /* Textos largos (chofer, empresa) se recortan con "..." y se ven completos al pasar el mouse */
+  .trips-table .trip-text{
+    display: block;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (max-width:1399px){
+    .trips-table .trip-text{
+      max-width: 125px;
+    }
+  }
+  .trips-table .trip-number{
+    text-align: right;
+  }
+  .trips-table .trip-center{
+    text-align: center;
+  }
+  .trips-table .form-check-input{
+    margin-top: 0;
+    vertical-align: middle;
+  }
+  .trips-table .trip-actions .btn{
+    margin: 1px;
+  }
+  @media (max-width:992px){
+    .trips-table .trip-text{
+      max-width: 110px;
+    }
+  }
 </style>
 
 <%
@@ -74,36 +113,34 @@
         <% } %>
         <div class="col-12">
             <div class="table-responsive">
-            <table class="table">
+            <table class="table table-hover trips-table">
                 <thead class="table-light">
                    <tr>
-                    <th scope="col">ID</th>
                     <th scope="col">CTG / REMITO</th>
                     <th scope="col">CHOFER</th>
                     <th scope="col">EMPRESA</th>
-                    <th scope="col">TARIFA</th>
-                    <th scope="col">TONELADAS</th>
-                    <th scope="col">PORCENTAJE</th>
+                    <th scope="col" class="trip-number">TARIFA</th>
+                    <th scope="col" class="trip-number">TONELADAS</th>
+                    <th scope="col" class="trip-number">PORCENTAJE</th>
                     <th scope="col">USUARIO</th>
                     <th scope="col">FECHA Y HORA</th>
-                    <th scope="col">LIQUIDADO</th>
-                    <th scope="col">OPERACIONES</th>
+                    <th scope="col" class="trip-center">LIQUIDADO</th>
+                    <th scope="col" class="trip-center">OPERACIONES</th>
                     </tr>
                 </thead>
                     <tbody class="table-group-divider">
                         <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
                         %>
                         <tr>
-                        <th scope="row"><%= data[i].trip_id %></th>
-                        <td><%= data[i].ctg %></td>
-                        <td><%= data[i].full_name %></td>
-                        <td><%= data[i].company_name %></td>
-                        <td><%= data[i].rate == null ? "" : "$ " + Number(data[i].rate).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}) %></td>
-                        <td><%= formatNumber(data[i].tons) %></td>
-                        <td><%= data[i].percentage == null ? "" : formatNumber(data[i].percentage) + " %" %></td>
+                        <th scope="row"><%= data[i].ctg %></th>
+                        <td><span class="trip-text" title="<%= data[i].full_name %>"><%= data[i].full_name %></span></td>
+                        <td><span class="trip-text" title="<%= data[i].company_name %>"><%= data[i].company_name %></span></td>
+                        <td class="trip-number"><%= data[i].rate == null ? "" : "$ " + Number(data[i].rate).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}) %></td>
+                        <td class="trip-number"><%= formatNumber(data[i].tons) %></td>
+                        <td class="trip-number"><%= data[i].percentage == null ? "" : formatNumber(data[i].percentage) + " %" %></td>
                         <td><%= data[i].user_name %></td>
                         <td><%= data[i].created_at_str %></td>
-                        <td>
+                        <td class="trip-center">
                             <% if(data[i].settled==2){ %>
                                 <span class="badge bg-danger">RECHAZADO</span>
                             <% } else if(access_level==3){ %>
@@ -114,7 +151,7 @@
                                 <input class="form-check-input" type="checkbox" disabled <%= data[i].settled==1 ? "checked" : "" %>>
                             <% } %>
                         </td>
-                        <td>
+                        <td class="trip-center trip-actions">
                             <% if(access_level==3 && data[i].settled==0){ %>
                             <div class="btn btn-sm btn-secondary" title="Rechazar comision" data-bs-toggle="modal" data-bs-target="#ModalTripReject<%= data[i].trip_id %>" >
                                 <i class="bi bi-x-circle"></i>
