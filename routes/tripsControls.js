@@ -9,8 +9,13 @@ const REJECTED = 2;
 
 const PAGE_SIZE = 100;
 
-// Monto de la comision de un viaje: tarifa x toneladas x porcentaje / 100, redondeado a centavos
-const AMOUNT_SQL = "ROUND(rate * tons * percentage / 100, 2)";
+// Valores de commission_trips.commission_type
+const PERCENTAGE = 0;
+const FIXED = 1;
+
+// Monto de la comision de un viaje, redondeado a centavos:
+// porcentaje -> tarifa x toneladas x porcentaje / 100; fija -> monto fijo pactado por viaje
+const AMOUNT_SQL = "ROUND(CASE WHEN commission_type = " + FIXED + " THEN commission_value ELSE rate * tons * commission_value / 100 END, 2)";
 
 // Los operadores logisticos solo pueden operar sobre sus propios viajes
 const canSeeOperator = (req,user_name) => cookieSession.verifyCookie(req,2) || user_name==req.cookies.user
@@ -61,7 +66,7 @@ tripsControls.main = (req,res) => {
             params.push(Number(status))
         }
         const whereStr = where.length ? " WHERE " + where.join(" AND ") : ""
-        // Saldo de comisiones sin liquidar por operador: tarifa x toneladas x porcentaje / 100.
+        // Saldo de comisiones sin liquidar por operador (ver AMOUNT_SQL).
         // Respeta la visibilidad (y el filtro de operador), pero no la busqueda ni el filtro de estado.
         // Cada comision se redondea a centavos antes de sumar, para coincidir con el detalle en PDF.
         // max_id fija los viajes incluidos, asi "liquidar todos" y el PDF no toman viajes cargados despues.
@@ -111,15 +116,16 @@ tripsControls.save = (req,res) => {
         const truck_driver_id = req.body.truck_driver_id
         const rate = toNumber(req.body.rate)
         const tons = toNumber(req.body.tons)
-        const percentage = toNumber(req.body.percentage)
-        if(ctg=="" || !truck_driver_id || rate==null || tons==null || percentage==null || percentage>100){
+        const commission_type = req.body.commission_type == String(FIXED) ? FIXED : PERCENTAGE
+        const commission_value = toNumber(req.body.commission_value)
+        if(ctg=="" || !truck_driver_id || rate==null || tons==null || commission_value==null || (commission_type==PERCENTAGE && commission_value>100)){
             return res.redirect("/trips?error=empty")
         }
         req.getConnection((err,conn)=>{
             if(!err){
                 // La empresa se COPIA desde el chofer al momento de la carga (no es una relacion)
-                conn.query("INSERT INTO commission_trips (ctg, truck_driver_id, rate, tons, percentage, company_name, user_name) SELECT ?, truck_driver_id, ?, ?, ?, company_name, ? FROM truckdrivers WHERE truck_driver_id = ?",
-                    [ctg,rate,tons,percentage,req.cookies.user,truck_driver_id],(err,rows)=>{
+                conn.query("INSERT INTO commission_trips (ctg, truck_driver_id, rate, tons, commission_type, commission_value, company_name, user_name) SELECT ?, truck_driver_id, ?, ?, ?, ?, company_name, ? FROM truckdrivers WHERE truck_driver_id = ?",
+                    [ctg,rate,tons,commission_type,commission_value,req.cookies.user,truck_driver_id],(err,rows)=>{
                     if(!err){
                         res.redirect(rows.affectedRows ? "/trips" : "/trips?error=empty")
                     } else if(err.code=="ER_DUP_ENTRY"){
@@ -182,7 +188,7 @@ tripsControls.settleAll = (req,res) => {
 // Detalle de comisiones sin liquidar de un operador, para generar el PDF
 tripsControls.pending = (req,res) => {
     if(cookieSession.verifyCookie(req,1) && canSeeOperator(req,req.params.user)){
-        var query = "SELECT commission_trips.ctg, commission_trips.company_name, commission_trips.rate, commission_trips.tons, commission_trips.percentage, " + AMOUNT_SQL + " AS amount, DATE_FORMAT(commission_trips.created_at,'%d/%m/%Y %H:%i') AS created_at_str, truckdrivers.full_name FROM commission_trips LEFT JOIN truckdrivers ON commission_trips.truck_driver_id = truckdrivers.truck_driver_id WHERE commission_trips.user_name = ? AND commission_trips.settled = ?"
+        var query = "SELECT commission_trips.ctg, commission_trips.company_name, commission_trips.rate, commission_trips.tons, commission_trips.commission_type, commission_trips.commission_value, " + AMOUNT_SQL + " AS amount, DATE_FORMAT(commission_trips.created_at,'%d/%m/%Y %H:%i') AS created_at_str, truckdrivers.full_name FROM commission_trips LEFT JOIN truckdrivers ON commission_trips.truck_driver_id = truckdrivers.truck_driver_id WHERE commission_trips.user_name = ? AND commission_trips.settled = ?"
         var params = [req.params.user,UNSETTLED]
         const max_id = parseInt(req.query.max_id)
         if(max_id){

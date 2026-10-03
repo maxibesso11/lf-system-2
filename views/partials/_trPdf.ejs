@@ -20,7 +20,8 @@
         var body = rows.map(function (r) {
           totalCents += Math.round(Number(r.amount || 0) * 100)
           return [r.ctg, r.created_at_str, r.full_name || "", r.company_name || "",
-            r.rate == null ? "-" : money(r.rate), number(r.tons), r.percentage == null ? "-" : number(r.percentage) + " %", money(r.amount)]
+            r.rate == null ? "-" : money(r.rate), number(r.tons), r.commission_type == 1 ? "FIJA" : "PORCENTAJE",
+            r.commission_value == null ? "-" : (r.commission_type == 1 ? money(r.commission_value) : number(r.commission_value) + " %"), money(r.amount)]
         })
 
         doc.setFontSize(16)
@@ -35,21 +36,21 @@
 
         doc.autoTable({
           startY: 41,
-          head: [["CTG / REMITO","FECHA","CHOFER","EMPRESA","TARIFA","TONELADAS","PORCENTAJE","MONTO"]],
+          head: [["CTG / REMITO","FECHA","CHOFER","EMPRESA","TARIFA","TONELADAS","TIPO","MONTO","COMISION"]],
           body: body,
-          foot: [[{content: "TOTAL (" + rows.length + " viajes)", colSpan: 7}, {content: money(totalCents / 100), styles: {halign: "right"}}]],
+          foot: [[{content: "TOTAL (" + rows.length + " viajes)", colSpan: 8}, {content: money(totalCents / 100), styles: {halign: "right"}}]],
           styles: {fontSize: 8},
           headStyles: {fillColor: [23, 54, 127]},
           footStyles: {fillColor: [233, 236, 239], textColor: 0, fontStyle: "bold"},
-          columnStyles: {0:{cellWidth:32},1:{cellWidth:20},4:{cellWidth:28,halign:"right"},5:{cellWidth:22,halign:"right"},
-            6:{cellWidth:24,halign:"right"},7:{cellWidth:30,halign:"right"}},
+          columnStyles: {0:{cellWidth:30},1:{cellWidth:20},4:{cellWidth:26,halign:"right"},5:{cellWidth:21,halign:"right"},
+            6:{cellWidth:22},7:{cellWidth:26,halign:"right"},8:{cellWidth:28,halign:"right"}},
           didParseCell: function (data) {
-            if (data.section == "head" && data.column.index >= 4) { data.cell.styles.halign = "right" }
+            if (data.section == "head" && [4,5,7,8].indexOf(data.column.index) >= 0) { data.cell.styles.halign = "right" }
           }
         })
 
         doc.setFontSize(8)
-        doc.text("Monto = tarifa x toneladas descargadas x porcentaje de comision pactada", 14, doc.lastAutoTable.finalY + 6)
+        doc.text("Comision por porcentaje = tarifa x toneladas descargadas x porcentaje pactado. Comision fija = monto fijo pactado por viaje.", 14, doc.lastAutoTable.finalY + 6)
         doc.save("comisiones_" + user + "_" + today.replace(/\//g, "-") + ".pdf")
       })
       .catch(function () {

@@ -8,6 +8,12 @@
     color: white !important;
     font-weight: 500 !important;
   }
+  /* Un poco mas ancho que el container estandar para que la tabla entre sin scroll en escritorio */
+  @media (min-width:1200px){
+    .trips-container{
+      max-width: 1320px;
+    }
+  }
   .trips-table{
     font-size: .9rem;
   }
@@ -61,12 +67,15 @@
     + (operator ? "&operator=" + encodeURIComponent(operator) : "") + (status ? "&status=" + status : "")
   const formatMoney = (n) => "$ " + Number(n).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2})
   const formatNumber = (n) => n == null ? "" : Number(n).toLocaleString("es-AR",{maximumFractionDigits:3})
+  // commission_type: 0 = porcentaje, 1 = fija (monto por viaje)
+  const formatCommission = (trip) => trip.commission_value == null ? "" :
+    (trip.commission_type == 1 ? formatMoney(trip.commission_value) : formatNumber(trip.commission_value) + " %")
   const canDelete = (trip) => access_level==3 || (trip.user_name==username && trip.settled==0)
 %>
 
             <%- include("partials/_trModalNew",{drivers:drivers}) %>
 
-<div class="container">
+<div class="container trips-container">
     <div class="row">
         <div class="col-12">
             <h3 style="float: inline-start;" >Viajes registrados</h3>
@@ -115,7 +124,7 @@
         </div>
         <% } else if (error=="empty") { %>
         <div class="col-12">
-            <div class="alert alert-danger" role="alert">Debe completar todos los datos del viaje. El porcentaje no puede superar el 100%.</div>
+            <div class="alert alert-danger" role="alert">Debe completar todos los datos del viaje. Si la comision es por porcentaje, no puede superar el 100%.</div>
         </div>
         <% } %>
         <div class="col-12">
@@ -128,7 +137,8 @@
                     <th scope="col">EMPRESA</th>
                     <th scope="col" class="trip-number">TARIFA</th>
                     <th scope="col" class="trip-number">TONELADAS</th>
-                    <th scope="col" class="trip-number">PORCENTAJE</th>
+                    <th scope="col">TIPO</th>
+                    <th scope="col" class="trip-number">MONTO</th>
                     <th scope="col">USUARIO</th>
                     <th scope="col">FECHA Y HORA</th>
                     <th scope="col" class="trip-center">LIQUIDADO</th>
@@ -144,7 +154,8 @@
                         <td class="trip-wrap"><%= data[i].company_name %></td>
                         <td class="trip-number"><%= data[i].rate == null ? "" : formatMoney(data[i].rate) %></td>
                         <td class="trip-number"><%= formatNumber(data[i].tons) %></td>
-                        <td class="trip-number"><%= data[i].percentage == null ? "" : formatNumber(data[i].percentage) + " %" %></td>
+                        <td><%= data[i].commission_type == 1 ? "FIJA" : "PORCENTAJE" %></td>
+                        <td class="trip-number"><%= formatCommission(data[i]) %></td>
                         <td><%= data[i].user_name %></td>
                         <td><%= data[i].created_at_str %></td>
                         <td class="trip-center">
@@ -205,7 +216,7 @@
 
         <div class="col-12 mt-4">
             <h4>Saldo de comisiones sin liquidar</h4>
-            <p class="text-muted mb-2" style="font-size: .9rem;">Tarifa x toneladas descargadas x porcentaje de comision pactada</p>
+            <p class="text-muted mb-2" style="font-size: .9rem;">Porcentaje: tarifa x toneladas descargadas x porcentaje pactado. Fija: monto fijo pactado por viaje.</p>
             <div class="table-responsive">
             <table class="table trips-table">
                 <thead class="table-light">
