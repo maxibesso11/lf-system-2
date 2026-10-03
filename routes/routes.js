@@ -33,6 +33,7 @@ router.get("/adminuser",LoginControls.adminUser);
 
 router.post("/users/new",userControls.insert)
 router.get("/users/delete/:id",userControls.delete)
+router.post("/users/password/:id",userControls.changePassword)
 
 router.get("/tdcontrols/get",tdControls.get)
 

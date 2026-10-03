@@ -18,6 +18,11 @@
     <div class="row ">
         <div class="col-lg-7 col-sm-12 mt-3">
             <h3>Listado de usuarios</h3>
+            <% if (msg=="password_ok") { %>
+                <div class="alert alert-success" role="alert">La contraseña se cambio correctamente.</div>
+            <% } else if (msg=="password_error") { %>
+                <div class="alert alert-danger" role="alert">No se pudo cambiar la contraseña. Verifique que ambas contraseñas coincidan.</div>
+            <% } %>
             <div class="myCardContainer row">
                 <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
                     %>
@@ -33,9 +38,12 @@
                             <h6> Administrador </h6>
                         <% } %>
                         
+                        <div class="mt-3"  style="width: 100%; text-align: center;">
+                            <button type="button" class="btn btn-primary mb-2" data-bs-toggle="modal" data-bs-target="#ModalUserPassword<%= data[i].id %>">Cambiar contraseña</button>
+                        </div>
                         <% if(data[i].access_level!=3){ %>
-                            <div class="mt-3"  style="width: 100%; text-align: center;">
-                                <a class="btn btn-danger"   href="/users/delete/<%=data[i].id%>">Eliminar</a> 
+                            <div class="mb-2"  style="width: 100%; text-align: center;">
+                                <a class="btn btn-danger"   href="/users/delete/<%=data[i].id%>">Eliminar</a>
                             </div>
                          <% } %>
 
@@ -75,5 +83,17 @@
 
     </div>
 </div>
+
+<% if (data) { %> <% for(var i = 0; i < data.length; i++) { %>
+    <%- include("partials/_usModalPassword",{index:data[i].id,data:data[i]}) %>
+<% } %> <% } %>
+<script>
+  // Las dos contraseñas deben coincidir antes de enviar el formulario
+  function checkUserPassword(index) {
+    var confirm = document.getElementById("us-password-confirm" + index)
+    var match = document.getElementById("us-password" + index).value == confirm.value
+    confirm.setCustomValidity(match ? "" : "Las contraseñas no coinciden")
+  }
+</script>
 
 <%- include("partials/_footer") %>

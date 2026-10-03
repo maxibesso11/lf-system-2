@@ -174,7 +174,7 @@ frontendControls.users = (req,res) =>{
                         res.render("err",{err:err})
                     };
                     res.render("users",{
-                        data:customers
+                        data:customers,msg:req.query.msg
                     })
                 });
             } else { res.render("err",{err:err})  }
