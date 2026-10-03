@@ -1,0 +1,62 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+  // Detalle en PDF de las comisiones sin liquidar de un operador
+  function downloadCommissionsPdf(button) {
+    var user = button.dataset.user
+    var maxId = button.dataset.maxId
+    var money = function (n) { return "$ " + Number(n || 0).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}) }
+    var number = function (n) { return n == null ? "-" : Number(n).toLocaleString("es-AR",{maximumFractionDigits:3}) }
+    button.disabled = true
+    fetch("/trips/pending/" + encodeURIComponent(user) + "?max_id=" + maxId)
+      .then(function (response) {
+        if (!response.ok) { throw new Error() }
+        return response.json()
+      })
+      .then(function (rows) {
+        var doc = new window.jspdf.jsPDF({orientation:"landscape"})
+        var today = new Date().toLocaleDateString("es-AR")
+        var totalCents = 0
+        var body = rows.map(function (r) {
+          totalCents += Math.round(Number(r.amount || 0) * 100)
+          return [r.ctg, r.created_at_str, r.full_name || "", r.company_name || "",
+            r.rate == null ? "-" : money(r.rate), number(r.tons), r.percentage == null ? "-" : number(r.percentage) + " %", money(r.amount)]
+        })
+
+        doc.setFontSize(16)
+        doc.setTextColor(23, 54, 127)
+        doc.text("Transportadora La Fortaleza", 14, 16)
+        doc.setFontSize(12)
+        doc.setTextColor(0)
+        doc.text("Detalle de comisiones sin liquidar", 14, 24)
+        doc.setFontSize(10)
+        doc.text("Operador: " + user, 14, 31)
+        doc.text("Fecha de emision: " + today, 14, 36)
+
+        doc.autoTable({
+          startY: 41,
+          head: [["CTG / REMITO","FECHA","CHOFER","EMPRESA","TARIFA","TONELADAS","PORCENTAJE","MONTO"]],
+          body: body,
+          foot: [[{content: "TOTAL (" + rows.length + " viajes)", colSpan: 7}, {content: money(totalCents / 100), styles: {halign: "right"}}]],
+          styles: {fontSize: 8},
+          headStyles: {fillColor: [23, 54, 127]},
+          footStyles: {fillColor: [233, 236, 239], textColor: 0, fontStyle: "bold"},
+          columnStyles: {0:{cellWidth:32},1:{cellWidth:20},4:{cellWidth:28,halign:"right"},5:{cellWidth:22,halign:"right"},
+            6:{cellWidth:24,halign:"right"},7:{cellWidth:30,halign:"right"}},
+          didParseCell: function (data) {
+            if (data.section == "head" && data.column.index >= 4) { data.cell.styles.halign = "right" }
+          }
+        })
+
+        doc.setFontSize(8)
+        doc.text("Monto = tarifa x toneladas descargadas x porcentaje de comision pactada", 14, doc.lastAutoTable.finalY + 6)
+        doc.save("comisiones_" + user + "_" + today.replace(/\//g, "-") + ".pdf")
+      })
+      .catch(function () {
+        alert("No se pudo generar el PDF. Intente nuevamente.")
+      })
+      .finally(function () {
+        button.disabled = false
+      })
+  }
+</script>

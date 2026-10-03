@@ -184,6 +184,8 @@ router.post("/trips/save",tripsControls.save);
 router.post("/trips/settle/:id",tripsControls.settle);
 router.post("/trips/reject/:id",tripsControls.reject);
 router.post("/trips/unreject/:id",tripsControls.unreject);
+router.post("/trips/settle-all/:user",tripsControls.settleAll);
+router.get("/trips/pending/:user",tripsControls.pending);
 router.post("/trips/delete/:id",tripsControls.delete);
 
 

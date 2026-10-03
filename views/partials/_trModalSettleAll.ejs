@@ -1,0 +1,24 @@
+<div class="modal fade" id="ModalTripSettleAll<%= index %>" tabindex="-1" role="dialog" aria-labelledby="ModalTripSettleAll<%=index%>" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Liquidar comisiones</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form  style="padding: 10px;" method="post" action="/trips/settle-all/<%= encodeURIComponent(data.user_name) %>">
+                <input type="hidden" name="max_id" value="<%= data.max_id %>">
+                <h5>Estas seguro de marcar como liquidados los <%= data.trips %> viajes sin liquidar de <%= data.user_name %>?</h5>
+                <p class="mb-0">Saldo a liquidar: <strong><%= amount %></strong></p>
+                <br>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-success">Liquidar todos</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>

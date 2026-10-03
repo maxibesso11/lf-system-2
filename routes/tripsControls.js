@@ -9,6 +9,12 @@ const REJECTED = 2;
 
 const PAGE_SIZE = 100;
 
+// Monto de la comision de un viaje: tarifa x toneladas x porcentaje / 100, redondeado a centavos
+const AMOUNT_SQL = "ROUND(rate * tons * percentage / 100, 2)";
+
+// Los operadores logisticos solo pueden operar sobre sus propios viajes
+const canSeeOperator = (req,user_name) => cookieSession.verifyCookie(req,2) || user_name==req.cookies.user
+
 // Numero >= 0 desde el formulario, o null si no es valido
 const toNumber = (value) => {
     const number = Number(String(value || "").trim().replace(",","."))
@@ -57,7 +63,9 @@ tripsControls.main = (req,res) => {
         const whereStr = where.length ? " WHERE " + where.join(" AND ") : ""
         // Saldo de comisiones sin liquidar por operador: tarifa x toneladas x porcentaje / 100.
         // Respeta la visibilidad (y el filtro de operador), pero no la busqueda ni el filtro de estado.
-        var balanceQuery = "SELECT user_name, COUNT(trip_id) AS trips, SUM(rate * tons * percentage / 100) AS balance FROM commission_trips WHERE settled = ?"
+        // Cada comision se redondea a centavos antes de sumar, para coincidir con el detalle en PDF.
+        // max_id fija los viajes incluidos, asi "liquidar todos" y el PDF no toman viajes cargados despues.
+        var balanceQuery = "SELECT user_name, COUNT(trip_id) AS trips, SUM(" + AMOUNT_SQL + ") AS balance, MAX(trip_id) AS max_id FROM commission_trips WHERE settled = ?"
         var balanceParams = [UNSETTLED]
         const balanceUser = access_level<2 ? username : operator
         if(balanceUser!=""){
@@ -150,6 +158,48 @@ tripsControls.reject = (req,res) => {
 
 tripsControls.unreject = (req,res) => {
     changeStatus(req,res,UNSETTLED,[REJECTED])
+}
+
+// Liquida todos los viajes sin liquidar de un operador (solo administrador)
+tripsControls.settleAll = (req,res) => {
+    if(cookieSession.verifyCookie(req,3)){
+        const max_id = parseInt(req.body.max_id)
+        if(!max_id){
+            return res.redirect(backTo(req))
+        }
+        req.getConnection((err,conn)=>{
+            if(!err){
+                conn.query("UPDATE commission_trips SET settled = ? WHERE user_name = ? AND settled = ? AND trip_id <= ?",[SETTLED,req.params.user,UNSETTLED,max_id],(err,rows)=>{
+                    if(!err){
+                        res.redirect(backTo(req))
+                    } else { res.render("err",{err:err}) }
+                })
+            } else { res.render("err",{err:err}) }
+        })
+    } else { res.redirect("/trips") }
+}
+
+// Detalle de comisiones sin liquidar de un operador, para generar el PDF
+tripsControls.pending = (req,res) => {
+    if(cookieSession.verifyCookie(req,1) && canSeeOperator(req,req.params.user)){
+        var query = "SELECT commission_trips.ctg, commission_trips.company_name, commission_trips.rate, commission_trips.tons, commission_trips.percentage, " + AMOUNT_SQL + " AS amount, DATE_FORMAT(commission_trips.created_at,'%d/%m/%Y %H:%i') AS created_at_str, truckdrivers.full_name FROM commission_trips LEFT JOIN truckdrivers ON commission_trips.truck_driver_id = truckdrivers.truck_driver_id WHERE commission_trips.user_name = ? AND commission_trips.settled = ?"
+        var params = [req.params.user,UNSETTLED]
+        const max_id = parseInt(req.query.max_id)
+        if(max_id){
+            query += " AND commission_trips.trip_id <= ?"
+            params.push(max_id)
+        }
+        query += " ORDER BY commission_trips.created_at, commission_trips.trip_id"
+        req.getConnection((err,conn)=>{
+            if(!err){
+                conn.query(query,params,(err,rows)=>{
+                    if(!err){
+                        res.json(rows)
+                    } else { res.status(500).json({error:"No se pudo obtener el detalle"}) }
+                })
+            } else { res.status(500).json({error:"No se pudo obtener el detalle"}) }
+        })
+    } else { res.status(403).json({error:"Sin permiso"}) }
 }
 
 tripsControls.delete = (req,res) => {

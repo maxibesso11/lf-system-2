@@ -213,29 +213,42 @@
                     <th scope="col">OPERADOR</th>
                     <th scope="col" class="trip-number">VIAJES SIN LIQUIDAR</th>
                     <th scope="col" class="trip-number">SALDO</th>
+                    <th scope="col" class="trip-center">OPERACIONES</th>
                     </tr>
                 </thead>
                     <tbody class="table-group-divider">
-                        <% var balanceTotal = 0, tripsTotal = 0 %>
+                        <% var balanceCents = 0, tripsTotal = 0 %>
                         <% for(var i = 0; i < balances.length; i++) {
-                            balanceTotal += Number(balances[i].balance || 0)
+                            balanceCents += Math.round(Number(balances[i].balance || 0) * 100)
                             tripsTotal += balances[i].trips
                         %>
                         <tr>
                         <th scope="row"><%= balances[i].user_name %></th>
                         <td class="trip-number"><%= balances[i].trips %></td>
                         <td class="trip-number"><%= formatMoney(balances[i].balance || 0) %></td>
+                        <td class="trip-center trip-actions">
+                            <button type="button" class="btn btn-sm btn-primary" title="Descargar detalle en PDF"
+                                onclick="downloadCommissionsPdf(this)" data-user="<%= balances[i].user_name %>" data-max-id="<%= balances[i].max_id %>">
+                                <i class="bi bi-file-earmark-pdf"></i> PDF
+                            </button>
+                            <% if(access_level==3){ %>
+                            <div class="btn btn-sm btn-success" title="Marcar todos como liquidados" data-bs-toggle="modal" data-bs-target="#ModalTripSettleAll<%= i %>">
+                                <i class="bi bi-check2-all"></i> Liquidar todos
+                            </div>
+                            <% } %>
+                        </td>
                         </tr>
                         <% } %>
                         <% if (balances.length == 0) { %>
                         <tr>
-                        <td colspan="3" class="text-muted">No hay comisiones sin liquidar.</td>
+                        <td colspan="4" class="text-muted">No hay comisiones sin liquidar.</td>
                         </tr>
                         <% } else if (balances.length > 1) { %>
                         <tr class="table-light">
                         <th scope="row">TOTAL</th>
                         <th class="trip-number"><%= tripsTotal %></th>
-                        <th class="trip-number"><%= formatMoney(balanceTotal) %></th>
+                        <th class="trip-number"><%= formatMoney(balanceCents / 100) %></th>
+                        <th></th>
                         </tr>
                         <% } %>
                       </tbody>
@@ -254,6 +267,12 @@
     <%- include("partials/_trModalReject",{index:data[i].trip_id,data:data[i]}) %>
     <% } %>
 <% } %> <% } %>
+
+<% if(access_level==3){ %> <% for(var i = 0; i < balances.length; i++) { %>
+    <%- include("partials/_trModalSettleAll",{index:i,data:balances[i],amount:formatMoney(balances[i].balance || 0)}) %>
+<% } %> <% } %>
+
+<%- include("partials/_trPdf") %>
 
 
 
