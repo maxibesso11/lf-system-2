@@ -1,0 +1,111 @@
+<div class="modal fade" id="ModalTripData" tabindex="-1" role="dialog" aria-labelledby="ModalTripDataTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="ModalTripDataTitle">Datos del viaje</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <div class="row" style="padding: 0px 10px;">
+                <div class="col-12 col-md-6 mb-2"><strong>Estado:</strong> <span id="td-status"></span></div>
+                <div class="col-12 col-md-6 mb-2"><strong>Comision:</strong> <span id="td-amount"></span></div>
+                <div class="col-12 col-md-6 mb-2"><strong>Cargado por:</strong> <span id="td-user"></span></div>
+                <div class="col-12 col-md-6 mb-2"><strong>Fecha y hora:</strong> <span id="td-date"></span></div>
+                <div class="col-12 col-md-6 mb-2"><strong>Chofer:</strong> <span id="td-driver"></span></div>
+                <div class="col-12 col-md-6 mb-2"><strong>Empresa:</strong> <span id="td-company"></span></div>
+            </div>
+            <div class="alert alert-secondary mt-2 mb-0" id="td-readonly" role="alert" style="margin: 0px 10px;">
+                Este viaje no se puede editar.
+            </div>
+
+            <form  style="padding: 10px;" method="post" id="td-form">
+              <fieldset id="td-fieldset">
+                <div class="form-group">
+                  <label for="td-ctg">CTG o numero de remito</label>
+                  <input oninput="this.value = this.value.toUpperCase()" type="text" name="ctg" id="td-ctg" class="form-control" required/>
+                </div>
+                <div class="form-group">
+                  <label for="td-td">Chofer</label>
+                  <select required name="truck_driver_id" id="td-td" class="form-select">
+                    <option value=""></option>
+                    <% for(var i = 0; i < drivers.length; i++) { %>
+                    <option value="<%= drivers[i].truck_driver_id %>"><%= drivers[i].full_name %></option>
+                    <% } %>
+                  </select>
+                  <small class="text-muted" id="td-driver-note">Si se cambia el chofer, la empresa se actualiza con la del nuevo chofer.</small>
+                </div>
+                <div class="form-group">
+                  <label for="td-rate">Tarifa</label>
+                  <input type="number" step="0.01" min="0" name="rate" id="td-rate" class="form-control" required/>
+                </div>
+                <div class="form-group">
+                  <label for="td-tons">Toneladas descargadas</label>
+                  <input type="number" step="0.001" min="0" name="tons" id="td-tons" class="form-control" required/>
+                </div>
+                <div class="form-group">
+                  <label for="td-commission-type">Tipo de comision</label>
+                  <select name="commission_type" id="td-commission-type" class="form-select" onchange="tripDataCommissionType(this.value)">
+                    <option value="0">Porcentaje</option>
+                    <option value="1">Fija (monto por viaje)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="td-commission-value" id="td-commission-label">Monto (porcentaje pactado)</label>
+                  <input type="number" step="0.01" min="0" max="100" name="commission_value" id="td-commission-value" class="form-control" required/>
+                </div>
+              </fieldset>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="td-cancel">Cancelar</button>
+                    <button type="submit"  class="btn btn-primary" id="td-save">Guardar</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+</div>
+<script>
+  // El monto es un porcentaje (0 a 100) o un monto fijo por viaje segun el tipo de comision
+  function tripDataCommissionType(type) {
+    var input = document.getElementById("td-commission-value")
+    var fixed = type == "1"
+    document.getElementById("td-commission-label").innerText = fixed ? "Monto (monto fijo pactado por viaje)" : "Monto (porcentaje pactado)"
+    if (fixed) { input.removeAttribute("max") } else { input.setAttribute("max", "100") }
+  }
+
+  // Completa el modal con los datos del viaje del boton que lo abrio
+  document.getElementById("ModalTripData").addEventListener("show.bs.modal", function (event) {
+    var trip = JSON.parse(event.relatedTarget.getAttribute("data-trip"))
+    var text = function (id, value) { document.getElementById(id).innerText = value == null || value === "" ? "-" : value }
+    var input = function (id, value) { document.getElementById(id).value = value == null ? "" : value }
+
+    document.getElementById("ModalTripDataTitle").innerText = (trip.editable ? "Editar viaje " : "Viaje ") + trip.ctg
+    text("td-status", trip.status)
+    text("td-amount", trip.amount)
+    text("td-user", trip.user_name)
+    text("td-date", trip.created_at)
+    text("td-driver", trip.full_name)
+    text("td-company", trip.company_name)
+
+    document.getElementById("td-form").action = "/trips/update/" + trip.id
+    input("td-ctg", trip.ctg)
+    input("td-td", trip.truck_driver_id)
+    input("td-rate", trip.rate == null ? "" : Number(trip.rate))
+    input("td-tons", trip.tons == null ? "" : Number(trip.tons))
+    input("td-commission-type", trip.commission_type == 1 ? "1" : "0")
+    input("td-commission-value", trip.commission_value == null ? "" : Number(trip.commission_value))
+    tripDataCommissionType(trip.commission_type == 1 ? "1" : "0")
+
+    // Solo editable si no esta liquidado (ni rechazado) y el usuario tiene permiso
+    document.getElementById("td-fieldset").disabled = !trip.editable
+    document.getElementById("td-save").style.display = trip.editable ? "" : "none"
+    document.getElementById("td-driver-note").style.display = trip.editable ? "" : "none"
+    document.getElementById("td-cancel").innerText = trip.editable ? "Cancelar" : "Cerrar"
+    document.getElementById("td-readonly").style.display = trip.editable ? "none" : ""
+    document.getElementById("td-readonly").innerText = trip.status == "SIN LIQUIDAR"
+      ? "Solo el usuario que cargo el viaje o un administrador pueden editarlo."
+      : "Este viaje no se puede editar porque esta " + trip.status.toLowerCase() + "."
+  })
+</script>

@@ -70,10 +70,21 @@
   // commission_type: 0 = porcentaje, 1 = fija (monto por viaje)
   const formatCommission = (trip) => trip.commission_value == null ? "" :
     (trip.commission_type == 1 ? formatMoney(trip.commission_value) : formatNumber(trip.commission_value) + " %")
+  // Solo se edita un viaje sin liquidar: el administrador cualquiera, el resto solo los propios
+  const canEdit = (trip) => trip.settled==0 && (access_level==3 || trip.user_name==username)
+  const statusLabel = (trip) => trip.settled==1 ? "LIQUIDADO" : (trip.settled==2 ? "RECHAZADO" : "SIN LIQUIDAR")
+  // Datos que se muestran en el modal de detalle / edicion
+  const tripInfo = (trip) => ({
+    id:trip.trip_id, ctg:trip.ctg, truck_driver_id:trip.truck_driver_id, full_name:trip.full_name || "", company_name:trip.company_name || "",
+    rate:trip.rate, tons:trip.tons, commission_type:trip.commission_type, commission_value:trip.commission_value,
+    commission:formatCommission(trip), amount:trip.amount == null ? "" : formatMoney(trip.amount),
+    user_name:trip.user_name, created_at:trip.created_at_str, status:statusLabel(trip), editable:canEdit(trip)
+  })
   const canDelete = (trip) => access_level==3 || (trip.user_name==username && trip.settled==0)
 %>
 
             <%- include("partials/_trModalNew",{drivers:drivers}) %>
+            <%- include("partials/_trModalData",{drivers:drivers}) %>
 
 <div class="container trips-container">
     <div class="row">
@@ -126,6 +137,10 @@
         <div class="col-12">
             <div class="alert alert-danger" role="alert">Debe completar todos los datos del viaje. Si la comision es por porcentaje, no puede superar el 100%.</div>
         </div>
+        <% } else if (error=="notEditable") { %>
+        <div class="col-12">
+            <div class="alert alert-danger" role="alert">No se pudo editar el viaje: ya fue liquidado o rechazado, o el chofer no existe.</div>
+        </div>
         <% } %>
         <div class="col-12">
             <div class="table-responsive">
@@ -170,6 +185,10 @@
                             <% } %>
                         </td>
                         <td class="trip-center trip-actions">
+                            <div class="btn btn-sm btn-primary" title="<%= canEdit(data[i]) ? 'Ver y editar viaje' : 'Ver viaje' %>" data-bs-toggle="modal" data-bs-target="#ModalTripData"
+                                data-trip="<%= JSON.stringify(tripInfo(data[i])) %>">
+                                <i class="bi bi-info-square"></i>
+                            </div>
                             <% if(access_level==3 && data[i].settled==0){ %>
                             <div class="btn btn-sm btn-secondary" title="Rechazar comision" data-bs-toggle="modal" data-bs-target="#ModalTripReject<%= data[i].trip_id %>" >
                                 <i class="bi bi-x-circle"></i>

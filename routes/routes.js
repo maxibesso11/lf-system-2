@@ -181,6 +181,7 @@ router.get("/tda/consumition/truck/:id",frontendControls.tdaConsumitionByTruck);
 
 router.get("/trips",tripsControls.main);
 router.post("/trips/save",tripsControls.save);
+router.post("/trips/update/:id",tripsControls.update);
 router.post("/trips/settle/:id",tripsControls.settle);
 router.post("/trips/reject/:id",tripsControls.reject);
 router.post("/trips/unreject/:id",tripsControls.unreject);
