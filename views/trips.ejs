@@ -1,4 +1,20 @@
 <%- include("partials/_heater")  %>
+<style>
+  .pagination{
+    flex-wrap: wrap !important;
+  }
+  .myactive > a{
+    background-color: #17367F !important;
+    color: white !important;
+    font-weight: 500 !important;
+  }
+</style>
+
+<%
+  // settled: 0 = sin liquidar, 1 = liquidado, 2 = rechazado
+  const pageUrl = (p) => "/trips?page=" + p + (search ? "&search=" + encodeURIComponent(search) : "")
+  const canDelete = (trip) => access_level==3 || (trip.user_name==username && trip.settled==0)
+%>
 
             <%- include("partials/_trModalNew",{drivers:drivers}) %>
 
@@ -9,6 +25,21 @@
             <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ModalCreateTrip" style="float:right;"> Nuevo </a>
             <br>
             <br>
+        </div>
+        <div class="col-12 mt-3 mb-3">
+            <form method="get" action="/trips">
+                <div class="input-group">
+                  <input type="text" name="search" class="form-control" value="<%= search %>" oninput="this.value = this.value.toUpperCase()" placeholder="Buscar CTG o numero de remito">
+                  <div class="input-group-append">
+                    <button class="btn btn-secondary" type="submit">
+                      <i class="bi bi-search"></i>
+                    </button>
+                  </div>
+                </div>
+            </form>
+            <% if (search) { %>
+                <a href="/trips" class="d-inline-block mt-2">Quitar busqueda</a>
+            <% } %>
         </div>
         <% if (error=="duplicated") { %>
         <div class="col-12">
@@ -43,16 +74,29 @@
                         <td><%= data[i].user_name %></td>
                         <td><%= data[i].created_at_str %></td>
                         <td>
-                            <% if(access_level==3){ %>
+                            <% if(data[i].settled==2){ %>
+                                <span class="badge bg-danger">RECHAZADO</span>
+                            <% } else if(access_level==3){ %>
                             <form method="post" action="/trips/settle/<%= data[i].trip_id %>">
-                                <input class="form-check-input" type="checkbox" name="settled" onchange="this.form.submit()" <%= data[i].settled ? "checked" : "" %>>
+                                <input class="form-check-input" type="checkbox" name="settled" onchange="this.form.submit()" <%= data[i].settled==1 ? "checked" : "" %>>
                             </form>
                             <% } else { %>
-                                <input class="form-check-input" type="checkbox" disabled <%= data[i].settled ? "checked" : "" %>>
+                                <input class="form-check-input" type="checkbox" disabled <%= data[i].settled==1 ? "checked" : "" %>>
                             <% } %>
                         </td>
                         <td>
-                            <% if(access_level==3 || (data[i].user_name==username && !data[i].settled)){ %>
+                            <% if(access_level==3 && data[i].settled==0){ %>
+                            <div class="btn btn-sm btn-secondary" title="Rechazar comision" data-bs-toggle="modal" data-bs-target="#ModalTripReject<%= data[i].trip_id %>" >
+                                <i class="bi bi-x-circle"></i>
+                            </div>
+                            <% } else if(access_level==3 && data[i].settled==2){ %>
+                            <form method="post" action="/trips/unreject/<%= data[i].trip_id %>" style="display: inline;">
+                                <button type="submit" class="btn btn-sm btn-secondary" title="Revertir rechazo">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </button>
+                            </form>
+                            <% } %>
+                            <% if(canDelete(data[i])){ %>
                             <div class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#ModalTripDelete<%= data[i].trip_id %>" >
                                 <i class="bi bi-trash3"></i>
                             </div>
@@ -63,14 +107,37 @@
                       </tbody>
                 </table>
             </div>
+
+            <% if (rows_length > 1) { %>
+                <nav aria-label="...">
+                    <ul class="pagination pagination-md" style="justify-content: center;">
+                      <li class="page-item mt-1">
+                        <a class="page-link" href="<%= pageUrl(page > 0 ? page - 1 : page) %>" style="color: #17367F;font-weight: 500;">Anterior</a>
+                      </li>
+                      <% for (var i=0;i<rows_length;i++) { %>
+                        <% if(page==i) { %>
+                          <li class="page-item mt-1 myactive"><a class="page-link" href="<%= pageUrl(i) %>"><%=i + 1%></a></li>
+                        <% } else { %>
+                          <li class="page-item mt-1"><a class="page-link" href="<%= pageUrl(i) %>" style="color: #17367F;font-weight: 500;"><%=i + 1%></a></li>
+                        <% } %>
+                      <% } %>
+                      <li class="page-item mt-1">
+                        <a class="page-link" href="<%= pageUrl(page + 1 >= rows_length ? page : page + 1) %>" style="color: #17367F;font-weight: 500;">Siguiente</a>
+                      </li>
+                    </ul>
+                  </nav>
+            <% } %>
         </div>
     </div>
 </div>
 
 <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
 %>
-    <% if(access_level==3 || (data[i].user_name==username && !data[i].settled)){ %>
+    <% if(canDelete(data[i])){ %>
     <%- include("partials/_trModalDelete",{index:data[i].trip_id,data:data[i]}) %>
+    <% } %>
+    <% if(access_level==3 && data[i].settled==0){ %>
+    <%- include("partials/_trModalReject",{index:data[i].trip_id,data:data[i]}) %>
     <% } %>
 <% } %> <% } %>
 

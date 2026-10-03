@@ -1,6 +1,7 @@
 -- Viajes cargados por los operadores logisticos para el cobro de comisiones.
 -- Tabla nueva: no modifica ninguna tabla existente. Ejecutar antes del deploy.
 -- Sin claves foraneas a proposito: eliminar un transportista o usuario no debe fallar.
+-- settled: 0 = sin liquidar, 1 = liquidado, 2 = rechazado.
 
 CREATE TABLE IF NOT EXISTS `commission_trips` (
   `trip_id` int unsigned NOT NULL AUTO_INCREMENT,
