@@ -17,12 +17,18 @@
     white-space: nowrap;
     padding: .5rem .4rem;
   }
-  /* Textos largos (chofer, empresa) se recortan con "..." y se ven completos al pasar el mouse */
+  /* El nombre del chofer, si es largo, se recorta con "..." y se ve completo al pasar el mouse */
   .trips-table .trip-text{
     display: block;
     max-width: 160px;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  /* La empresa se muestra completa: si es larga ocupa mas de una linea */
+  .trips-table td.trip-wrap{
+    white-space: normal;
+    min-width: 140px;
+    max-width: 200px;
   }
   @media (max-width:1399px){
     .trips-table .trip-text{
@@ -134,7 +140,7 @@
                         <tr>
                         <th scope="row"><%= data[i].ctg %></th>
                         <td><span class="trip-text" title="<%= data[i].full_name %>"><%= data[i].full_name %></span></td>
-                        <td><span class="trip-text" title="<%= data[i].company_name %>"><%= data[i].company_name %></span></td>
+                        <td class="trip-wrap"><%= data[i].company_name %></td>
                         <td class="trip-number"><%= data[i].rate == null ? "" : "$ " + Number(data[i].rate).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}) %></td>
                         <td class="trip-number"><%= formatNumber(data[i].tons) %></td>
                         <td class="trip-number"><%= data[i].percentage == null ? "" : formatNumber(data[i].percentage) + " %" %></td>
