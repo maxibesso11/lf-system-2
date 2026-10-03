@@ -59,6 +59,7 @@
   // settled: 0 = sin liquidar, 1 = liquidado, 2 = rechazado
   const pageUrl = (p) => "/trips?page=" + p + (search ? "&search=" + encodeURIComponent(search) : "")
     + (operator ? "&operator=" + encodeURIComponent(operator) : "") + (status ? "&status=" + status : "")
+  const formatMoney = (n) => "$ " + Number(n).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2})
   const formatNumber = (n) => n == null ? "" : Number(n).toLocaleString("es-AR",{maximumFractionDigits:3})
   const canDelete = (trip) => access_level==3 || (trip.user_name==username && trip.settled==0)
 %>
@@ -141,7 +142,7 @@
                         <th scope="row"><%= data[i].ctg %></th>
                         <td><span class="trip-text" title="<%= data[i].full_name %>"><%= data[i].full_name %></span></td>
                         <td class="trip-wrap"><%= data[i].company_name %></td>
-                        <td class="trip-number"><%= data[i].rate == null ? "" : "$ " + Number(data[i].rate).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}) %></td>
+                        <td class="trip-number"><%= data[i].rate == null ? "" : formatMoney(data[i].rate) %></td>
                         <td class="trip-number"><%= formatNumber(data[i].tons) %></td>
                         <td class="trip-number"><%= data[i].percentage == null ? "" : formatNumber(data[i].percentage) + " %" %></td>
                         <td><%= data[i].user_name %></td>
@@ -200,6 +201,46 @@
                     </ul>
                   </nav>
             <% } %>
+        </div>
+
+        <div class="col-12 mt-4">
+            <h4>Saldo de comisiones sin liquidar</h4>
+            <p class="text-muted mb-2" style="font-size: .9rem;">Tarifa x toneladas descargadas x porcentaje de comision pactada</p>
+            <div class="table-responsive">
+            <table class="table trips-table">
+                <thead class="table-light">
+                   <tr>
+                    <th scope="col">OPERADOR</th>
+                    <th scope="col" class="trip-number">VIAJES SIN LIQUIDAR</th>
+                    <th scope="col" class="trip-number">SALDO</th>
+                    </tr>
+                </thead>
+                    <tbody class="table-group-divider">
+                        <% var balanceTotal = 0, tripsTotal = 0 %>
+                        <% for(var i = 0; i < balances.length; i++) {
+                            balanceTotal += Number(balances[i].balance || 0)
+                            tripsTotal += balances[i].trips
+                        %>
+                        <tr>
+                        <th scope="row"><%= balances[i].user_name %></th>
+                        <td class="trip-number"><%= balances[i].trips %></td>
+                        <td class="trip-number"><%= formatMoney(balances[i].balance || 0) %></td>
+                        </tr>
+                        <% } %>
+                        <% if (balances.length == 0) { %>
+                        <tr>
+                        <td colspan="3" class="text-muted">No hay comisiones sin liquidar.</td>
+                        </tr>
+                        <% } else if (balances.length > 1) { %>
+                        <tr class="table-light">
+                        <th scope="row">TOTAL</th>
+                        <th class="trip-number"><%= tripsTotal %></th>
+                        <th class="trip-number"><%= formatMoney(balanceTotal) %></th>
+                        </tr>
+                        <% } %>
+                      </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>

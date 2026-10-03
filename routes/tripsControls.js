@@ -55,6 +55,16 @@ tripsControls.main = (req,res) => {
             params.push(Number(status))
         }
         const whereStr = where.length ? " WHERE " + where.join(" AND ") : ""
+        // Saldo de comisiones sin liquidar por operador: tarifa x toneladas x porcentaje / 100.
+        // Respeta la visibilidad (y el filtro de operador), pero no la busqueda ni el filtro de estado.
+        var balanceQuery = "SELECT user_name, COUNT(trip_id) AS trips, SUM(rate * tons * percentage / 100) AS balance FROM commission_trips WHERE settled = ?"
+        var balanceParams = [UNSETTLED]
+        const balanceUser = access_level<2 ? username : operator
+        if(balanceUser!=""){
+            balanceQuery += " AND user_name = ?"
+            balanceParams.push(balanceUser)
+        }
+        balanceQuery += " GROUP BY user_name ORDER BY user_name"
         const query = "SELECT commission_trips.*, DATE_FORMAT(commission_trips.created_at,'%d/%m/%Y %H:%i') AS created_at_str, truckdrivers.full_name FROM commission_trips LEFT JOIN truckdrivers ON commission_trips.truck_driver_id = truckdrivers.truck_driver_id" + whereStr + " ORDER BY commission_trips.created_at DESC, commission_trips.trip_id DESC LIMIT ? OFFSET ?"
         req.getConnection((err,conn)=>{
             if(!err){
@@ -66,9 +76,13 @@ tripsControls.main = (req,res) => {
                                     if(!err){
                                         conn.query("SELECT DISTINCT user_name FROM commission_trips ORDER BY user_name",(err,operators)=>{
                                             if(!err){
-                                                res.render("trips",{data:rows,drivers:drivers,access_level:access_level,username:username,error:req.query.error,
-                                                    search:search,operator:operator,status:status,operators:operators,
-                                                    page:page,rows_length:Math.ceil(count[0].tripCount/PAGE_SIZE)})
+                                                conn.query(balanceQuery,balanceParams,(err,balances)=>{
+                                                    if(!err){
+                                                        res.render("trips",{data:rows,drivers:drivers,access_level:access_level,username:username,error:req.query.error,
+                                                            search:search,operator:operator,status:status,operators:operators,balances:balances,
+                                                            page:page,rows_length:Math.ceil(count[0].tripCount/PAGE_SIZE)})
+                                                    } else { res.render("err",{err:err}) }
+                                                })
                                             } else { res.render("err",{err:err}) }
                                         })
                                     } else { res.render("err",{err:err}) }
