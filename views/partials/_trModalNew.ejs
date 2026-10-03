@@ -1,0 +1,35 @@
+<div class="modal fade" id="ModalCreateTrip" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered " role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Registrar viaje</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+
+            <form  style="padding: 10px;" method="post" action="/trips/save">
+                <div class="form-group">
+                  <label for="trip-ctg">CTG o numero de remito</label>
+                  <input oninput="this.value = this.value.toUpperCase()" type="text" name="ctg" id="trip-ctg" class="form-control" required placeholder="CTG o numero de remito"/>
+                </div>
+                <div class="form-group">
+                  <label for="trip-td">Chofer</label>
+                  <select required name="truck_driver_id" id="trip-td" class="form-select">
+                    <option value=""></option>
+                    <% for(var i = 0; i < drivers.length; i++) { %>
+                    <option value="<%= drivers[i].truck_driver_id %>"><%= drivers[i].full_name %></option>
+                    <% } %>
+                  </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-primary">Guardar</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+</div>

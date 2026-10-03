@@ -1,0 +1,79 @@
+<%- include("partials/_heater")  %>
+
+            <%- include("partials/_trModalNew",{drivers:drivers}) %>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h3 style="float: inline-start;" >Viajes registrados</h3>
+            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ModalCreateTrip" style="float:right;"> Nuevo </a>
+            <br>
+            <br>
+        </div>
+        <% if (error=="duplicated") { %>
+        <div class="col-12">
+            <div class="alert alert-danger" role="alert">El CTG o numero de remito ya se encuentra registrado.</div>
+        </div>
+        <% } else if (error=="empty") { %>
+        <div class="col-12">
+            <div class="alert alert-danger" role="alert">Debe completar el CTG o numero de remito y el chofer.</div>
+        </div>
+        <% } %>
+        <div class="col-12">
+            <div class="table-responsive">
+            <table class="table">
+                <thead class="table-light">
+                   <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">CTG / REMITO</th>
+                    <th scope="col">CHOFER</th>
+                    <th scope="col">USUARIO</th>
+                    <th scope="col">FECHA Y HORA</th>
+                    <th scope="col">LIQUIDADO</th>
+                    <th scope="col">OPERACIONES</th>
+                    </tr>
+                </thead>
+                    <tbody class="table-group-divider">
+                        <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                        %>
+                        <tr>
+                        <th scope="row"><%= data[i].trip_id %></th>
+                        <td><%= data[i].ctg %></td>
+                        <td><%= data[i].full_name %></td>
+                        <td><%= data[i].user_name %></td>
+                        <td><%= data[i].created_at_str %></td>
+                        <td>
+                            <% if(access_level==3){ %>
+                            <form method="post" action="/trips/settle/<%= data[i].trip_id %>">
+                                <input class="form-check-input" type="checkbox" name="settled" onchange="this.form.submit()" <%= data[i].settled ? "checked" : "" %>>
+                            </form>
+                            <% } else { %>
+                                <input class="form-check-input" type="checkbox" disabled <%= data[i].settled ? "checked" : "" %>>
+                            <% } %>
+                        </td>
+                        <td>
+                            <% if(access_level==3 || (data[i].user_name==username && !data[i].settled)){ %>
+                            <div class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#ModalTripDelete<%= data[i].trip_id %>" >
+                                <i class="bi bi-trash3"></i>
+                            </div>
+                            <% } %>
+                        </td>
+                        </tr>
+                        <% } %> <% } %>
+                      </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+%>
+    <% if(access_level==3 || (data[i].user_name==username && !data[i].settled)){ %>
+    <%- include("partials/_trModalDelete",{index:data[i].trip_id,data:data[i]}) %>
+    <% } %>
+<% } %> <% } %>
+
+
+
+<%- include("partials/_footer") %>

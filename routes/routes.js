@@ -16,6 +16,7 @@ import tdaTruckControls from "./tdaTrucks.js";
 import tdaServiceControls from "./tdaServices.js";
 import tdaMovements from "./tdaMovements.js";
 import tdaConsumition from "./tdaConsumition.js";
+import tripsControls from "./tripsControls.js";
 
 const router = express.Router();
 
@@ -177,6 +178,11 @@ router.post("/tda/consumition/save",tdaConsumition.saveConsumition);
 router.post("/tda/consumition/update/:id",tdaConsumition.updateConsumition);
 router.post("/tda/consumition/delete/:id",tdaConsumition.deleteConsumition);
 router.get("/tda/consumition/truck/:id",frontendControls.tdaConsumitionByTruck);
+
+router.get("/trips",tripsControls.main);
+router.post("/trips/save",tripsControls.save);
+router.post("/trips/settle/:id",tripsControls.settle);
+router.post("/trips/delete/:id",tripsControls.delete);
 
 
 
