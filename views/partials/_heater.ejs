@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <meta charset="utf-8"/>
+        <title>Transportadora La Fortaleza</title>
+        
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+        <link rel="icon" type="image/png" href="https://i.ibb.co/19qhLN4/favicon-32x32.png" sizes="32x32" />
+        <link rel="icon" type="image/png" href="https://i.ibb.co/VpKVxHp/favicon-16x16.png" sizes="16x16" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.8.0/chart.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <style>
+          .btn{
+            font-weight: 500 !important;
+          }
+          .heater-btn{
+      float: inline-end;
+      font-weight: 600;
+       border: solid 1.5px white;
+        padding: 8px;
+         border-radius: 3px;
+         transition: .4s;
+    }
+    .heater-btn:hover{
+      background-color: white;
+      color: #17367F !important;
+    }
+          .btn-danger{
+            background-color: #971623 !important;
+            border-color: #971623 !important;
+          }
+          .btn-primary{
+            border-color: #144872;
+            background-color: #144872;
+          }
+          .btn-success{
+            border-color: rgb(55, 146, 55);
+            background-color: rgb(55, 146, 55);
+          }
+          @media(max-width:992px){
+            .my-navbar-brand{
+              font-size: 22px !important;
+              font-weight: 500;
+            }
+            .navbar{
+              margin-bottom: 15px !important;
+            }
+          }
+          @media(max-width:576px){
+            .heater-btn{
+              display: block !important;
+              float: none;
+              position: relative;
+            }
+          }
+          @media(max-width:400px){
+            .my-navbar-brand{
+              font-size: 20px !important ;
+              font-weight: 500;
+            }
+          }
+          .my-container{
+    padding: 15px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+   }
+
+   .go-back-button{
+    color:  #17367F !important;
+    font-weight: 600;
+    font-size: 18px;
+   }
+   .go-back-button >a {
+    text-decoration: none;
+    color: #17367F !important;
+    transition: .4s;
+   }
+   .go-back-button >a:hover{
+    color: #144872 !important;
+    font-size: 20px;
+   }
+        </style>
+        <body>
+
+        <div>
+            <nav class=" navbar fixed-top  navbar-expand-lg navbar-dark" style="background-color: #17367F;">
+                <a class="navbar-brand my-navbar-brand" href="/">Transportadora La Fortaleza</a>
+                <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
+                  <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+                  
+                    <li class="nav-item ">
+                      <a class="nav-link" href="/truckdrivers/0">Transportistas <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item ">
+                      <a class="nav-link" href="/available">Disponibles <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item ">
+                      <a class="nav-link" href="/ascarriage/0">Cargas<span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item ">
+                      <a class="nav-link" href="/carriage">Clientes <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item ">
+                      <a class="nav-link" href="/movements-main">Administracion <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item ">
+                      <a class="nav-link" href="/billing">Facturacion <span class="sr-only">(current)</span></a>
+                    </li>
+                  </ul>
+                  <ul class="navbar-nav my-2 my-lg-0">
+                    <li class="nav-item active">
+                    <a class="nav-link" style="color: white;" href="/sessionend">Cerrar sesion</a>
+                    </li>
+                  </ul>
+                </div>
+                <button class="navbar-toggler"  style="border: 0px;" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+              </nav>
+        </div>
+    <br>
+    <br>
+
+    <br>
+
+

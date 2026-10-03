@@ -1,0 +1,143 @@
+<script>
+   function inputNumberServiceUpdate(){
+        var value = document.getElementById("InputAmountServiceUpdate").value
+        var input_value = ""
+        var list_values = ["0","1","2","3","4","5","6","7","8","9"]
+        var count_decimal = 0
+        for(i=0;i<value.length;i++){
+            if(value[i]=="."){
+                if(count_decimal==0){
+                    input_value = input_value + value[i]
+                    count_decimal = 1
+                }
+            }
+            if(value[i] in list_values){
+                input_value = input_value + value[i]
+            }
+        }
+        document.getElementById("InputAmountService").value = input_value
+   }
+</script>
+
+  
+<div class="modal fade" id="ModalServiceData<%=index%>" tabindex="-1" role="dialog" aria-labelledby="ModalTruckData<%=index%>" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Datos del servicio || <%= data.truck %> - <%= data.date_origin %></h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body row">
+                <div class="form-group col-12">
+          <label  for="exampleInputEmail1">CTG o N° de remito
+          </label>
+                  <input disabled value="<%= data.identifier || 'NO CARGADO' %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+
+                <div class="form-group col-6">
+                  <label  for="exampleInputEmail1">Origen</label>
+                  <input disabled value="<%= data.service_origin %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                 <div class="form-group col-6">
+                  <label  for="exampleInputEmail1">Destino</label>
+                  <input disabled value="<%= data.service_destiny %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                 <div class="form-group col-6">
+                  <label  for="exampleInputEmail1">Carga</label>
+                  <input disabled value="<%= data.cargo_type %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                 <div class="form-group col-6">
+                  <label  for="exampleInputEmail1">Chofer</label>
+                  <input disabled value="<%= data.driver %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                <div class="form-group col-6">
+                  <label  for="exampleInputEmail1">Tarifa</label>
+                  <input disabled  value="<%= data.service_price %>" required onclick="inputNumberServiceUpdate()" type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+
+                </div>
+                <div class="form-group col-3">
+                  <label  for="exampleInputEmail1">Tipo</label>
+                  <% if(data.price_type==1){  %>
+                     <input disabled value="TN"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                  <% } else if(data.price_type==2){ %>
+                      <input disabled  value="KM"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                     id="exampleInputEmail1" aria-describedby="emailHelp">
+                  <% } else { %>
+                    <input disabled value="FIJA"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                     id="exampleInputEmail1" aria-describedby="emailHelp">
+                  <% } %>
+                 
+                </div>
+                 <div class="form-group col-3">
+                  <label  for="exampleInputEmail1">Comision</label>
+                  <input disabled value="<%= data.comision %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                <div class="form-group col-4">
+                  <label  for="exampleInputEmail1">Resultado</label>
+                  <input disabled value="<%= data.result %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+
+                <div class="form-group col-4" >
+                  <label  for="exampleInputEmail1">Valor bruto</label>
+                  <input disabled value="<%= data.value %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                 <div class="form-group col-4">
+                  <label  for="exampleInputEmail1">Valor Final</label>
+                  <input  value="<%= data.finish_value %>"  disabled oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                 <div class="form-group col-12">
+                  <label  for="exampleInputEmail1">Resultado Final con IVA</label>
+                  <input  value="0"  disabled oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="FinalValueInput<%= index %>" aria-describedby="emailHelp">
+                </div>
+                <% for (var j=0;j<data.consumitions.length;j++ ) { %>
+                  <input  style="display: none;" id="Consumition<%= index %><%= j %>" type="number" value="<%= data.consumitions[j].consumition_amount %>" />
+                <% } %>
+                <input type="text" style="display: none;" id="ConsumitionContainer"/>
+                <br>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success"  data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#ExpensesModal<%=index%>">Consumos</button>
+
+                  <%if (data.status!="FACTURADO") { %>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#ModalServiceExpenses<%=index%>">
+                      Editar
+                    </button>
+                  <% } %>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="getFinalValue()">Cancelar</button>
+                  </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function getFinalValue<%= index %>(){
+    var myid=""
+    var finalValue = 0
+    var ultimateValue = <%= data.finish_value %>
+    for (var i=0;i<<%=data.consumitions.length %>;i++){
+      myid = "Consumition<%= index %>" + i
+
+      console.log(document.getElementById(myid.toString()).value)
+      finalValue = finalValue + parseFloat(document.getElementById(myid.toString()).value,2)
+    }
+    ultimateValue= parseFloat(ultimateValue) - finalValue
+    document.getElementById("FinalValueInput<%= index %>").value = "$" + ultimateValue
+  }
+  getFinalValue<%= index %>()
+  
+</script>

@@ -1,0 +1,136 @@
+<%- include("partials/_heater") %>
+<style>
+     .ds-container{
+    padding: 15px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; 
+  }
+</style>
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="p-3" style="background-color: #17367F; border-radius: 3px; color: white;">
+                <h4 style="display: inline-block;">Historial de movimientos</h4>
+              </div>
+        </div>
+        <div class="go-back-button mt-3 mb-3 col-12">
+            <a href="/movements-main"><i class="bi bi-caret-left-fill"></i> Panel administrativo</a>
+        </div>
+        <div class="col-12">
+            <div class="ds-container">
+                <h5>Filtrar por fecha</h5>
+                <div class="form-gruop">
+                    <label>Fecha</label>
+                    <input type="date"  id="dayInput" class="form-control" onchange="ReloadTableDay()" >
+                </div>
+                <div class="table-responsive">
+                    <table class="table" >
+                        <thead>
+                            <tr>
+                              <th scope="col">Concepto</th>
+                              <th scope="col">Tipo</th>
+                              <th scope="col">Monto</th>
+                            </tr>
+                          </thead>
+                          <tbody id="tableDay">
+                          </tbody>
+                            
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <br>
+            <div class="ds-container">
+                <h5>Filtrar por mes</h5>
+                <div class="form-group">
+                    <label>Mes</label>
+                    <input type="month"  id="monthInput" class="form-control" onchange="ReloadTableMonth()" >
+                </div>
+                <div class="table-responsive">
+                    <table class="table" >
+                        <thead>
+                            <tr>
+                              <th scope="col">Concepto</th>
+                              <th scope="col">Tipo</th>
+                              <th scope="col">Monto</th>
+                            </tr>
+                          </thead>
+                          <tbody id="tableMonth">
+                            </table>
+                    </table>     
+                </div>       
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var mydata = []
+    async function  getData(){
+        
+    }
+
+    function ReloadTableDay(){
+        fetch('/movements-main/history-data')
+     .then(response => response.json())
+    .then((data)=>{
+        var resFecha = document.getElementById("dayInput").value.split("-");
+        var year = resFecha[0]
+        var month = resFecha[1]
+        var day = resFecha[2]
+        var tableContent = ""
+        for( var i=0;i<data.length;i++){
+            if(data[i].type == 1) {
+                data[i].type = "Gasto || Adelanto"
+            } else if (data[i].type == 2){
+                data[i].type = "Cheque || Documento"
+            } else if (data[i].type == 3){
+                data[i].type = "Pago por lista"
+            } else {
+                data[i].type = "Retiro"
+
+            }
+        }
+        for (var i=0;i<data.length;i++){
+            console.log(day,data[i].day,month,data[i].month,year,data[i].year)
+            if(data[i].day == day && data[i].month == month && data[i].year==year){
+                tableContent += "<tr><td>"+ data[i].concept +"</td><td>"+ data[i].type +"</td><td>" + data[i].amount+ "</td></tr>"
+            }
+        }
+        document.getElementById("tableDay").innerHTML = tableContent
+        console.log(year,document.getElementById("dayInput").value)
+    });
+    }
+
+    function ReloadTableMonth(){
+        var mydate = document.getElementById("monthInput").value.split("-")
+        var month = mydate[1]
+        var year = mydate[0]
+        var tableContent = ""
+        fetch('/movements-main/history-data')
+     .then(response => response.json())
+    .then((data)=>{
+        for( var i=0;i<data.length;i++){
+            if(data[i].type == 1) {
+                data[i].type = "Gasto || Adelanto"
+            } else if (data[i].type == 2){
+                data[i].type = "Cheque || Documento"
+            } else if (data[i].type == 3){
+                data[i].type = "Pago por lista"
+            } else {
+                data[i].type = "Retiro"
+            }
+        }
+        for(var i=0;i<data.length;i++){
+        console.log(month,data[i].month,year,data[i].year)
+            if(data[i].month == month && data[i].year == year){
+            tableContent += "<tr><td>"+ data[i].concept +"</td><td>"+ data[i].type +"</td><td>" + data[i].amount+ "</td></tr>"
+        }
+        }
+        document.getElementById("tableMonth").innerHTML = tableContent 
+    })
+    }
+    
+</script>
+
+<%- include("partials/_footer") %>

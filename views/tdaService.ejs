@@ -1,0 +1,158 @@
+<%- include("partials/_tdaheater")  %>
+
+            <%- include("partials/_tdaModalSN") %>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h3 style="float: inline-start;" >Servicios realizados y en proceso</h3>
+            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ModalCreateService"  style="background-color: #93A8AC; border-color: #93A8AC; float:right;"> Nuevo </a>
+            <br>
+            <br>
+            <h5 style="float: inline-start;"> Filtrar por    </h5>
+            <div class="btn-group" role="group" style="margin-left: 10px; float: right;">
+                <button  type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                Camion
+                </button>
+                <ul class="dropdown-menu" id="DropdownContainer">
+                </ul>
+            </div>
+            <br>
+            <br>
+
+    
+        </div>
+            
+        <br>
+        <br>
+        </div>
+        <div class="col-12">
+            <div class="table-responsive">
+            <table class="table">
+                <thead class="table-light " style="background-color: #A59E8C !important;">
+                   <tr>
+                    <th scope="col">FECHA CARGA</th>
+                    <th scope="col">UNIDAD</th>
+                    <th scope="col">ORIGEN</th>
+                    <th scope="col">DESTINO</th>
+                    <th scope="col">TARIFA</th>
+                    <th scope="col">CARGA</th>
+                    <th scope="col">PAGADOR</th>
+                    <th scope="col">FECHA DESCARGA</th>
+                    <th scope="col">ESTADO</th>
+                    <th scope="col">OPERACIONES</th>
+                    </tr>
+                </thead>
+                    <tbody class="table-group-divider">
+                    <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                        %>
+                        <tr>
+                        <td><%= data[i].date_origin %></td>
+                        <th scope="row"><%= data[i].primary_domain %></th>
+                        <td><%= data[i].service_origin %></td>
+                        <td><%= data[i].service_destiny %></td>
+                        <td>$<%= data[i].service_price %> |
+                            <% if(data[i].price_type==1){%>TN<%} else if(data[i].price_type==2){%> KM <%} else if(data[i].price_type==3){%>FIJA<%} %>
+                            
+                            </td>
+                        <td><%= data[i].cargo_type %></td>
+                        <td><%= data[i].acount_name %></td>
+                        <td><%= data[i].date_finish %></td>
+                        <td><%= data[i].status %></td>
+                        <td>
+
+                            <div class="btn btn-sm btn-primary" data-bs-target="#ModalServiceData<%= data[i].service_id  %>" data-bs-toggle="modal">
+                                <i class="bi bi-info-square"></i>
+                            </div> 
+                             <div class="btn btn-sm btn-danger" data-bs-target="#ModalServiceDelete<%= data[i].service_id %>" data-bs-toggle="modal">
+                                <i class="bi bi-trash3"></i>
+                            </div>
+                            <% if(data[i].status=="EN DESTINO"){ %>
+                             <a class="btn btn-sm btn-success" data-bs-target="#ModalServiceResult<%= data[i].service_id  %>" data-bs-toggle="modal" >
+                                <i class="bi bi-check2-square"></i>
+                             </a>
+                             <% } else if(data[i].status=="FACTURADO") { %>
+                            <% } else if(data[i].status=="POR COMENZAR") { %>
+                            <a class="btn btn-sm btn-success" data-bs-target="#ModalServiceCTG<%= data[i].service_id  %>" data-bs-toggle="modal" >
+                                <i class="bi bi-check2-square"></i>
+                             </a>
+                            <% } else { %>
+                                <a class="btn btn-sm btn-success" href="/tda/service/update/status/<%= data[i].service_id  %>/<%= data[i].status %>">
+                                <i class="bi bi-check2-square"></i>
+                             </a>
+                            <% } %>
+                        </td>
+                        </tr>
+                        <% } %> <% } %>
+
+                      </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+%>
+
+<%- include("partials/_tdaModalSR",{index:data[i].service_id,data:data[i]}) %>
+<%- include("partials/_tdaModalSV",{index:data[i].service_id,data:data[i]}) %>
+<%- include("partials/_tdaModalSD",{index:data[i].service_id,data:data[i]}) %>
+<%- include("partials/_tdaServiceExpenses",{index:data[i].service_id,data:data[i]}) %>
+<%- include("partials/_tdaModalSCTG",{index:data[i].service_id,data:data[i]}) %>
+
+<%- include("partials/_tdaExpensesModal",{index:data[i].service_id,consumition:data[i].consumitions}) %>
+
+
+
+<% } %> <% } %>
+
+<script>
+      var caHtmlList = ""
+      function setDriver(driver){
+        document.getElementById("DriverInput").value = driver
+      }
+      function getOperationData(element){
+       var truckContent = ""
+       fetch('/tda/trucks/get/')
+     .then(response => response.json())
+     .then((data)=>{
+        for(var i=0;i<data.length;i++){
+            truckContent = truckContent + "<option onselect='setDriver("+ data[i].driver +")'  value='"+ data[i].truck_id +"'>"+ data[i].primary_domain +"</option>"
+        }
+          document.getElementById("FormSelectTruck").innerHTML = truckContent;
+      });
+
+    };
+    function getClientData(element){
+       var clientContent = ""
+       fetch("/tda/movement/acount/get")
+     .then(response => response.json())
+     .then((data)=>{
+        for(var i=0;i<data.length;i++){
+            clientContent = clientContent + "<option value='"+ data[i].acount_id +"'>"+ data[i].acount_name +"</option>"
+        }
+          document.getElementById("FormSelectClient").innerHTML = clientContent;
+      });
+
+    };
+    function getTrucks(){
+       var truckContent = ""
+       fetch("/tda/trucks/get")
+     .then(response => response.json())
+     .then((data)=>{
+        for(var i=0;i<data.length;i++){
+            truckContent = truckContent + "<li><a class='dropdown-item' href='/tda/service/truck/"+ data[i].truck_id +"' >"+ data[i].primary_domain +"</a></li>"
+        }
+          document.getElementById("DropdownContainer").innerHTML = truckContent;
+      });
+
+    };
+    getTrucks()
+   getClientData();
+   getOperationData()
+  </script>
+
+
+<%- include("partials/_footer") %>
+
+

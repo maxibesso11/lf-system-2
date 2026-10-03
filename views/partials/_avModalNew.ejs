@@ -1,0 +1,68 @@
+<script>
+   function a() {
+    var tdHtmlList = ""
+    fetch('/tdControls/get')
+  .then(response => response.json())
+  .then((data)=>{
+    for(var i=0;i<data.length;i++){
+        tdHtmlList = tdHtmlList + "<option value=" + data[i].truck_driver_id+">" + data[i].full_name + "</option>"
+    }
+    document.getElementById("td").innerHTML = tdHtmlList;
+  });
+   }
+   function b(){
+    var ltHtmlList = ""
+    fetch('/available_list')
+  .then(response => response.json())
+  .then((data)=>{
+    for(var i=0;i<data.rows.length;i++){
+        ltHtmlList = ltHtmlList + "<option value=" + data.rows[i].list_id +">" + data.rows[i].list_name + "</option>"
+    }
+    document.getElementById("lt").innerHTML = ltHtmlList;
+  }  )
+    
+
+   }
+   b();
+   a();
+</script>
+<div class="modal fade" id="avModalNew" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered " role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Agregar transportista a la lista</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          
+            <form  style="padding: 10px;" method="post" action="/avcontrols/save">
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Tranportista</label>
+                  <select name="truckdriver_id" id="td" class="form-select"  id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nombre y apellido">
+                    <option value=""></option>
+                  </select>
+                </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Lista</label>
+                    <select required  name="av_list" id="lt" class="form-select"  id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nombre y apellido">
+                      
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Nota</label>
+                    <input oninput="this.value = this.value.toUpperCase()" type="text" name="note" id="cars" class="form-control" name="full_name" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nota"/>
+                  </div>
+                 
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-primary">Guardar</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+</div>
+

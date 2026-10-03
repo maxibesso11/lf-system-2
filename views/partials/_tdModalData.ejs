@@ -1,0 +1,77 @@
+
+<script>
+  function Copy(id){
+    const TextAreaId = "textarea" + id
+    const text_to_copy= document.getElementById(TextAreaId).innerHTML;
+    if (!navigator.clipboard){
+    // use old commandExec() way
+} else{
+    navigator.clipboard.writeText(text_to_copy).then(
+        function(){
+        })
+      .catch(
+         function() {
+            alert("err"); 
+      });
+} }
+
+function CopyShort(id){
+    const TextAreaId = "textAreaShort" + id
+    const text_to_copy= document.getElementById(TextAreaId).innerHTML;
+    if (!navigator.clipboard){
+    // use old commandExec() way
+} else{
+    navigator.clipboard.writeText(text_to_copy).then(
+        function(){
+        })
+      .catch(
+         function() {
+            alert("err"); 
+      });
+} }
+
+
+  </script>
+  <textarea id="textarea<%=index%>" style="display: none;">
+    Nombre Completo: <%= data.full_name %>  
+    Numero de Telefono:  <%= data.PHONE_NUMBER %>  
+    CUIT:  <%= data.cuit %>  
+    Localidad:  <%= data.adress %>  
+    Patentes:  <%= data.plates %>  
+    Firma:  <%= data.company_name %> 
+  </textarea>
+  
+<div class="modal fade" id="ModalData<%=index%>" tabindex="-1" role="dialog" aria-labelledby="ModaDate<%=index%>" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle"><%= data.full_name %></h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <ul class="list-group list-group-flush">
+              <% if (data.scalable==1) { %>
+              <li class="list-group-item" style="font-weight: 550;">Escalable</li>
+              <% } %>
+              <li class="list-group-item">Numero de telefono: <%= data.PHONE_NUMBER %></li>
+                <li class="list-group-item">Cuit: <%= data.cuit %></li>
+                <li class="list-group-item">Localidad: <%= data.adress %></li>
+                <li class="list-group-item">Patentes: <%= data.plates %></li>
+                <li class="list-group-item">Firma: <%= data.company_name %></li>
+                <li class="list-group-item">Forma de trabajo: <%= data.direct %></li>
+              </ul>
+              <div id="copyContainer" style="display: none;">
+                <textarea readonly id="copyTextArea" >LA FORTALEZA CUIT: 30-71690208-7  CHOFER: <%= data.full_name %> <%= data.cuit%> PATENTES: <%= data.plates%>
+                </textarea>
+               </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="copyBtn" onclick="Copy(<%=index%>)">Copiar</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>

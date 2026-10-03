@@ -1,0 +1,188 @@
+<%- include("partials/_tdaheater")  %>
+
+<style>
+    .table {
+    border:1px solid #ced4da;
+    border-radius: .25rem;
+}
+
+.table thead th {
+ border:1px solid #ced4da; 
+ border-bottom: 1px solid #ced4da !important ;
+}
+
+.table td {
+    border:1px solid #ced4da;
+  border-top: none!important;
+  border-bottom: none !important;
+  padding: 2px;
+}
+
+</style>
+<%- include("partials/_tdaAcountModalNew")  %>
+
+
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-9" style="min-height: 600px;">
+    <h4>Estado de cuenta</h4>
+
+                <div class="container"  id="AcountRow">
+                   <div class="row" style="overflow: none;">
+                            <div class="form-group col-3">
+                              <label for="">Desde</label>
+                              <input type="date" class="form-control"  id="InitialDateInput">
+                            </div>
+                            <div class="form-group col-3">
+                              <label for="">Hasta</label>
+                              <input type="date" id="LastDateInput" class="form-control">
+                            </div>
+                          </div> 
+                      <!-- Row -->
+                    <div class="table-responsive" style="min-height: 500px; border:1px solid #ced4da; padding: 5px; border-radius: .25rem; padding: 10px;">
+                       
+                      <div class="h4" id="TableMovementHeader"></div>
+                       <div class="h6" id="TableModalAmount"></div>
+                        <table class="table" style="border: none; overflow: auto;" >
+                            <thead style="overflow: none;">
+                                <tr>
+                                <th scope="col" style="width: 20px;">Fecha</th>
+                                <th scope="col" >Concepto</th>
+                                <th scope="col" >Debe</th>
+                                <th scope="col">Haber</th>
+                                </tr>
+                            </thead>
+                            <tbody id="TableMovementBody">
+            
+                                  
+                            </tbody>
+                    </table>
+                    </div>
+                    <div class="h5 mt-2">Saldo   <span style="float: inline-end;" id="AcountFinalAmount"></span></div>
+                </div>
+        </div>
+        <div class="col-3" style="height: 600px;">
+        <div class="h4  mb-1">Cuentas
+            <div class="btn btn-sm btn-primary mb-2" data-bs-toggle="modal" data-bs-target="#ModalCreateAcount" style="float: inline-end;"> Nuevo</div>
+        </div>
+  <label class="sr-only" for="inlineFormInputGroupUsername2">Razon Social</label>
+        <div class="input-group mb-2 mr-sm-2">
+            <form action="/tda/movement/acount/search" style="width: 100%;" method="get">
+          <div class="input-group">
+                  <input type="text" name="search" class="form-control" id="searchInput" placeholder="Buscar cuenta">
+                  <div class="input-group-append">
+                    <button class="btn btn-secondary" type="submit">
+                      <i class="bi bi-search"></i>
+                    </button>
+                  </div>
+                </div>
+        </form>
+        </div>      
+            <div class="mt-2" style=" border:1px solid #ced4da; padding: 5px; border-radius: .25rem;">
+                <div class="div" style="height: 500px; overflow: auto;" >
+                        <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                        %>
+                            <div style="width: 100%; margin-top: 10px;">
+                                 <span><%= data[i].acount_name %>
+                                    <div class="btn btn-sm btn-success" style="float: right; margin-left: 5px;" data-bs-target="#ModalAcountUpdate<%= data[i].acount_id %>" data-bs-toggle="modal">
+                                        <i  class="bi bi-pencil-square" ></i> 
+                                    </div>
+                                    <div class="btn btn-sm btn-primary" style="float: right; margin-left: 5px;" onclick="getOperationData({name:'<%=data[i].acount_name %>',id: <%=data[i].acount_id %> })" >
+                                        <i class="bi bi-info-circle"></i>
+                                    </div>
+                                </span>
+                            </div>
+                    <% } %> <% } %>
+                </div>
+            </div>
+ 
+        </div>
+       
+    </div>
+</div>
+
+<div id="modalupdateoperation" ></div>
+<% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+%>
+
+<%- include("partials/_tdaAcountUpdate",{index:data[i].acount_id,data:data[i]})  %>
+<%- include("partials/_tdaOperationModalNew",{index:data[i].acount_id,data:data[i]})  %>
+
+
+
+
+<% } %> <% } %>
+
+<script>
+      var caHtmlList = ""
+      function getOperationData(element){
+        document.getElementById("TableMovementHeader").innerHTML = ""
+        document.getElementById("TableMovementBody").innerHTML = ""
+        document.getElementById("AcountFinalAmount").innerHTML = ""
+         document.getElementById("TableModalAmount").innerHTML = "Saldo Anterior $0"
+        var caHtmlList= ""
+        var amountFinal = 0
+        var ModalUpdateList = ""
+       fetch('/tda/movement/operation/get/'+element.id+"/"+document.getElementById("InitialDateInput").value+"/"+document.getElementById("LastDateInput").value)
+     .then(response => response.json())
+     .then((data)=>{
+        var last_amount = data.last_amount
+        var data = data.customers
+       for(var i=0;i<data.length;i++){
+
+          amountFinal = amountFinal + parseFloat(data[i].operation_amount)
+          if(data[i].operation_amount>0){
+          caHtmlList = caHtmlList + "<tr><td>"+data[i].operation_date+"</td><td>"+data[i].operation_concept+"</td>  <td>"+ data[i].operation_amount +"</td> <td></td>" 
+          } else {
+            data[i].operation_amount = data[i].operation_amount * -1
+          caHtmlList = caHtmlList + "<tr><td>"+data[i].operation_date+"</td><td>"+data[i].operation_concept+"</td>  <td></td> <td>"+ data[i].operation_amount +"</td>" 
+          }
+       }
+       document.getElementById("TableModalAmount").innerHTML = "Saldo anterior $" + last_amount
+       document.getElementById("TableMovementHeader").innerHTML = element.name + "<div class='btn btn-sm btn-primary mb-1' style='float:inline-end' data-bs-toggle='modal' data-bs-target='#OperationModalNew" + element.id +"'> Nuevo </div><div  style='float:inline-end;margin-right:5px' onclick='DownloadResume()' class='btn btn-sm btn-secondary'>Descargar</div>"
+       document.getElementById("TableMovementBody").innerHTML = caHtmlList
+       var amount = (last_amount +  amountFinal)
+       document.getElementById("AcountFinalAmount").innerHTML = "$"+  amount.toFixed(2)
+      });
+    };
+
+    function setDateValue(){
+      var date = new Date()
+      date.setDate(date.getDate()+10)
+      var day = date.getDate() 
+      var month = date.getMonth()  + 1
+      if(day<10){
+        day = "0" + day
+      }
+      if(month < 10){
+        month = "0" + month
+      }
+      document.getElementById("LastDateInput").value = date.getFullYear() + "-" + month + "-" + day
+    }
+    function setDateOriginValue(){
+      var date = new Date()
+      date.setDate(date.getDate() - 30)
+      var day = date.getDate() 
+      var month = date.getMonth()  + 1
+      if(day<10){
+        day = "0" + day
+      }
+      if(month < 10){
+        month = "0" + month
+      }
+      document.getElementById("InitialDateInput").value = date.getFullYear() + "-" + month + "-" + day
+    }
+    function DownloadResume(){
+      const element = document.getElementById('AcountRow');
+      var date = new Date()
+      var day = date.getDate() 
+      var month = date.getMonth()  + 1
+      html2pdf().from(element).save("Resumen-"+day+"-"+month+ "-"+date.getFullYear().toString() + '.pdf');
+    }
+    setDateOriginValue()
+    setDateValue()
+  </script>
+<%- include("partials/_footer")  %>
+

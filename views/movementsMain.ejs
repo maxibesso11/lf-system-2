@@ -1,0 +1,277 @@
+<%- include("partials/_heater") %>
+<style>
+  .responsive-element-title{
+    display: none;
+  }
+  @media all and (max-width: 992px) {
+    .table-title{
+      display: none !important;
+    }
+    .table-element-container {
+      margin-top: 10px;
+        display: inline-block;
+        width: 100%;
+        padding: 15px !important;
+    box-shadow: rgba(0, 0, 0, 0.16) 1px 2px 4px !important; 
+    }
+    .table-element{
+      margin-top: 0px !important;
+      font-weight: 700;
+      font-size: 18px;
+      display: block;
+      text-align: center;
+      border: none !important;
+    }
+    .responsive-element-title{
+      display: inline-block;
+      color: grey;
+      font-size: 18px;
+      font-weight: 700;
+    }
+  }
+  
+  .ds-container{
+    padding: 15px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; 
+  }
+  .my-pagination > a {
+    color: #144872;
+    padding: 10px;
+    font-weight: 500;
+    font-size: 18px;
+    border: solid 1.5px  #144872 ;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: .3s;
+  }
+  .my-pagination{
+    padding: 15px;
+    text-align: center;
+  }
+  .my-pagination > a:hover{
+    color: white !important;
+    background-color: #144872;
+    border: none;
+  }
+  @media(max-width:992px){
+    .my-pagination > a{
+      display: inline-block ;
+      margin-bottom: 5px;
+      border: 0px;
+      border: #144872 solid 1.5px;
+    }
+  }
+  .done-movements-container{
+    padding: 15px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  }
+  .today-movements-container{
+    padding: 15px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  }
+  @media(max-width:768px){
+    .my-pagination > a{
+      display: block;
+    }
+    #count-container{
+      display: block;
+      text-align: center;
+      width: 100%;
+      padding-top: 2px;
+      float: none !important;
+    }
+  }
+
+</style>
+
+<div class="container-fluid">
+  <div class="row mt-3">
+    <div class="col-sm-12">
+      <div class="ds-container ">
+        <h4>Panel administrativo</h4>
+       <div class="my-pagination">
+        <a href="/movements-main/withdrawal">Retiros</a>
+        <a href="/movements-main/ascarriages">Adelantos</a>
+        <a href="/movements-main/daily-spend">Gastos Operativos</a>
+        <a href="/movements-main/pending">Pagos en espera</a>
+        <a href="/movements-main/future">Cheques y documentos</a>
+       </div> 
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col-sm-12 col-lg-6">
+      <div class="ds-container">
+        <h4>Vencimientos de hoy</h4>
+        <div class="table-responsive mt-3">
+          <table class="table">
+            <thead class="thead-light table-title">
+              <tr>
+                <th>#</th>
+                <th>Concepto</th>
+                <th>Monto</th>
+              </tr>
+            </thead>
+            <tbody id="TodayMovementTableBody">
+              <tr class="table-element-container">
+                <td>1</td>
+                <td>Cheque #124 Combustible</td>
+                <td>5000</td>
+
+              </tr>
+              <tr class="table-element-container">
+                <td>1</td>
+                <td>Cheque #123 Combustible</td>
+                <td>5000</td>
+
+              </tr>
+            </tbody>
+          </table>
+        </div>        
+      </div>
+    </div>
+    <div class="col-sm-12 col-lg-6">
+      <div class="ds-container">
+        <h4>Vencimientos de mañana</h4>
+        <div class="table-responsive mt-3">
+          <table class="table">
+            <thead class="thead-light table-title">
+              <tr>
+                <th>#</th>
+                <th>Concepto</th>
+                <th>Monto</th>
+              </tr>
+            </thead>
+            <tbody id="TomorroyMovementTableBody">
+             
+              
+            </tbody>
+          </table>
+        </div>        
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col-12">
+      <div class="today-movements-container">
+        <h4>Movimientos realizados en el dia
+          <span style="float: inline-end; color: #144872;" id="count-container">$23.245.000</span></h4>
+        
+      </div>
+    </div>
+  </div>
+    <div class="row ">
+        <div class="col-12 mt-3">
+          <div class="done-movements-container">
+            <h4 class="mt-1 mb-3">Historial de movimientos
+            <a href="/movements-main/history-movement" style="float: right; display: inline-block;" class="btn btn-primary btn-sm">Ver mas</a>
+
+            </h4>
+            <div class="table-responsive">
+                <table class="table">
+                  <thead class="thead-light table-title">
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Concepto</th>
+                      <th scope="col">Monto</th>
+                      <th scope="col">Tipo</th>
+                      <th scope="col">Fecha de registro</th>
+                    </tr>
+                  </thead>
+                <tbody>
+                        <% if(data) { %> <% for(var i=0;i<data.length;i++ ){ %>
+                            <tr class="table-element-container">
+                                <td class="table-element"><span class="responsive-element-title"> Indice: </span> <%= (i + 1) %></td>
+                                <td class="table-element"><span class="responsive-element-title"> Concepto:  </span> <%=  data[i].concept %></td>
+                                <td class="table-element"><span class="responsive-element-title"> Monto:  </span> <%=  data[i].amount %></td>
+                                <% if(data[i].type==1) {%>
+                                <td class="table-element"><span class="responsive-element-title"> Tipo:  </span> Gasto || Adelanto</td>
+                                <% } else if(data[i].type==2) {%>
+                                  <td class="table-element"><span class="responsive-element-title"> Tipo:  </span> Cheque || Documento</td>
+                                  <% } else if(data[i].type==3){%>
+                                  <td class="table-element"><span class="responsive-element-title"> Tipo: </span> Pago por lista </td>
+                                  <% } else {%>
+                                    <td class="table-element"><span class="responsive-element-title"> Tipo:  </span> Retiro</td>
+                                    <% } %>
+
+                                <% if(data[i].type!=2) {%>
+                                <td class="table-element"><span class="responsive-element-title"> Fecha de registro:  </span> <%= data[i].registration_date %></td>
+                                <% } else {%>
+                                <td class="table-element"><span class="responsive-element-title"> Fecha de registro:  </span> <%= data[i].payment_date %></td>
+                                <% } %>
+                              </tr>
+
+                          <% } %> <% } %>
+                        </tbody>
+                    </table>   
+                </div>
+          </div>
+           
+        </div>
+        
+   </div>
+</div>
+
+<script>
+  
+  function getMovementFutureToday(){
+    var mytable = document.getElementById("TodayMovementTableBody")
+     var myTableElemets = ""
+     fetch('/movements-main/futureToday')
+   .then(response => response.json())
+   .then((data)=>{
+    var count = 0
+    
+     for(var i=0;i<data.length;i++){
+        myTableElemets = myTableElemets + "<tr><td>" + (i +1) +"</td><td>"+data[i].concept+"</td><td>"+data[i].amount+"</td></tr>"
+        count += data[i].amount
+     
+      }
+    myTableElemets +=  "<tr style='font-weight: 500;'><td>" +"</td><td> Monto total </td><td>"+count+"</td></tr>"
+
+     mytable.innerHTML = myTableElemets
+  })}
+
+  
+  function getMovementFutureTomorrow(element){
+     var mytable = document.getElementById("TomorroyMovementTableBody")
+     var myTableElemets = ""
+     fetch('/movements-main/futureTomorroy')
+   .then(response => response.json())
+   .then((data)=>{
+    var count = 0
+     for(var i=0;i<data.length;i++){
+        myTableElemets = myTableElemets + "<tr><td>" + (i +1) +"</td><td>"+data[i].concept+"</td><td>"+data[i].amount+"</td></tr>"
+        count += data[i].amount
+      }
+    myTableElemets +=  "<tr style='font-weight: 500;'><td>" +"</td><td> Monto total </td><td>"+count+"</td></tr>"
+
+     mytable.innerHTML = myTableElemets
+    });
+  };
+
+  function getCountDailySpend(){
+     fetch('/movements-main/daily-movements-count')
+   .then(response => response.json())
+   .then((data)=>{
+      var count = 0;
+      if(data){
+        for(var i=0;i<data.length;i++){
+        count = count + data[i].amount
+      }
+      document.getElementById("count-container").innerHTML = "$" + count
+
+      }
+  })}
+
+  getCountDailySpend()
+
+  getMovementFutureTomorrow()
+  getMovementFutureToday()
+
+  
+
+</script>
+
+
+<%- include("partials/_footer") %>

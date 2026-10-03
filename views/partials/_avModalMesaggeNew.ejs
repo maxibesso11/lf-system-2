@@ -1,0 +1,62 @@
+
+<style>
+  @media(min-width:768px){
+    #copyContainer{
+      display: none !important;
+    }
+    #copyBtn{
+      display: block !important;
+    }
+  }
+  #copyBtn{
+    display: none;
+  }
+  #copyTextArea{
+      display: block !important;
+      width: 100% !important;
+      resize: none;
+      overflow:hidden;
+      height: 120px;
+    box-shadow: rgba(0, 0, 0, 0.16) 1px 2px 4px !important; 
+    text-align:left; overflow:auto; 
+
+    }
+    #copyContainer{
+      align-items: center;
+    }
+</style> 
+
+ <div class="modal fade " id="avModalMessageNew<%=data.AVAILABLE_ID %>" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+     <div class="modal-dialog modal-dialog-centered " role="document">
+       <div class="modal-content">
+         <div class="modal-header">
+           <h5 class="modal-title" id="exampleModalLongTitle"> Agregar nota adicional </h5>
+           <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+             <span aria-hidden="true">&times;</span>
+           </button>
+         </div>
+         <div class="modal-body">
+                  <h6 style="padding: 10px;"><%= data.full_name %></h6>
+                   <form method="post" action="/avControls/MSG/<%=data.AVAILABLE_ID%>">
+                    <div class="form-row" style="padding: 10px; padding-bottom: 0px;">
+                      <div class="col-12">
+                        <div class="form-group">
+                            <label for="exampleInputEmail1">Nota Adicional</label>
+                            <textarea  class="form-control"oninput="this.value = this.value.toUpperCase()" name="EXTRA_NOTE" style="min-height: 100px;resize: none;"></textarea>
+                          </div>
+                      </div>
+                    </div>
+                  <br>
+
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+                      <button type="submit"  class="btn btn-primary">Guardar</button>
+                    </div>
+                  </form>
+                  
+                
+                 
+         </div>
+       </div>
+     </div>
+ </div>

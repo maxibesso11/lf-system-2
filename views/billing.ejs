@@ -1,0 +1,62 @@
+<%- include("partials/_heater")  %>
+
+<style>
+    .ds-container{
+    padding: 15px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; 
+  }
+</style>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="ds-container">
+            <div class="h3">Facturacion</div>
+            <ul class="list-group table-responsive ">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Nombre completo</th>
+                            <th scope="col">Firma</th>
+                            <th scope="col">Patentes</th>
+                            <th scope="col">Forma de trabajo</th>
+                            <th scope="col"></th>
+                          </tr>
+                    </thead>
+                    <tbody>
+                <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                    %>
+                    <tr>
+                        <th scope="row"> <%= data[i].full_name %></th>
+                        <td> <%= data[i].company_name %> </td>
+                        <td> <%= data[i].plates %>  </td>
+                        <td> <%= data[i].direct %> </td>
+                        <td>
+                          <div class="button-group mybuttongroup" >
+                              <button type="button" id="copyBtn" class="btn  btn-secondary mybutton" style="margin-top: 2px;" onclick="CopyShort(<%=i%>)">Copiar datos</button>
+                              <button type="button" class="btn  btn-secondary mybutton" data-bs-toggle="modal" style="margin-top: 2px;" data-bs-target="#ModalData<%=i%>">Ver</button>                         
+                              <button class="btn btn-secondary mybutton" data-bs-toggle="modal" data-bs-target="#ModalUpdate2<%=i%>" style="margin-top: 2px;">Editar</button>
+                           </div>
+                        </td>
+                      </tr>
+                    <% } %> <% } %>
+                </tbody>
+                </table>
+            </ul>
+                 
+            </div>            
+        </div>
+    </div>
+</div>
+
+<% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+    %>
+<%- include("partials/_tdModalEdit2",{data:data[i],edit:true,index:i}) %> 
+<%- include("partials/_tdModalData",{data:data[i],edit:true,index:i}) %> 
+<%- include("partials/_textToCopy",{index:i,data:data[i]}) %> 
+
+
+
+<% } %> <% } %>
+
+<%- include("partials/_footer")  %>

@@ -1,0 +1,379 @@
+<%- include("partials/_heater")%>
+
+<style>
+     .ds-container{
+    padding: 15px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; 
+  }
+</style>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="p-3" style="background-color: #17367F; border-radius: 3px; color: white;">
+              <h4 style="display: inline-block;">Estadisticas</h4>
+            </div>
+          </div>
+          <div class="col-12 col-lg-7">
+            <br>
+            <div class="ds-container">
+                <h4>Cargas</h4>
+                <div class="config-container">
+                    <h6>Periodo</h6>
+                    <div class="form-group">
+                        <label for="">Mes</label>
+                        <select name="" id="monthInput" class="form-select">
+                            <option value="-"></option>
+                            <option value="0">Enero</option>
+                            <option value="1">Febrero</option>
+                            <option value="2">Marzo</option>
+                            <option value="3">Abril</option>
+                            <option value="4">Mayo</option>
+                            <option value="5">Junio</option>
+                            <option value="6">Julio</option>
+                            <option value="7">Agosto</option>
+                            <option value="8">Septiembre</option>
+                            <option value="9">Octubre</option>
+                            <option value="10">Noviembre</option>
+                            <option value="11">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Año</label>
+                        <input type="number" class="form-control" min="2023" max="2099" step="1" id="yearInput">
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="ReloadGraph()">Cargar</button>
+                </div>
+                <br>
+                <canvas id="graph" ></canvas>
+                <br>
+
+                <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Sucursal</th>
+                        <th scope="col">Cantidad de viajes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="myTableBody">
+
+                    </tbody>
+                    <tbody id="myTableBody">
+                      
+                    </tbody>
+                  </table>
+    
+            </div>
+        </div>
+        <div class="col-12 col-lg-5">
+            <br>
+            <div class="ds-container">
+                <h4>Clientes</h4>
+                <div class="config-container">
+                    <h6>Periodo</h6>
+                    <div class="form-group">
+                        <label for="">Mes</label>
+                        <select name="" id="monthInput1" class="form-select">
+                            <option value="-"></option>
+                            <option value="0">Enero</option>
+                            <option value="1">Febrero</option>
+                            <option value="2">Marzo</option>
+                            <option value="3">Abril</option>
+                            <option value="4">Mayo</option>
+                            <option value="5">Junio</option>
+                            <option value="6">Julio</option>
+                            <option value="7">Agosto</option>
+                            <option value="8">Septiembre</option>
+                            <option value="9">Octubre</option>
+                            <option value="10">Noviembre</option>
+                            <option value="11">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Año</label>
+                        <input type="number" class="form-control" min="2023" max="2099" step="1" id="yearInput1">
+                        
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="ReloadGraph1()">Cargar</button>
+                </div>
+                <br>
+                <canvas id="graph1" ></canvas>
+    
+            </div>
+        </div>
+    </div>
+   
+
+</div>
+
+
+<script>
+    var graph = document.getElementById("graph")
+    var myChart = {}
+    const monthInput = document.getElementById("monthInput")
+    const yearInput = document.getElementById("yearInput")
+    function getYearInput(){
+        document.getElementById("yearInput").value = new Date().getFullYear()
+        document.getElementById("yearInput1").value = new Date().getFullYear()
+
+    }
+   
+  function getDataBar(period){
+    fetch('/stadists-main/carriages/')
+   .then(response => response.json())
+   .then((data)=>{
+        if(period=="month"){
+            getGraphByMonth(data,monthInput.value,yearInput.value)
+        } else {
+            getGraphByYear(data,yearInput.value)
+        }
+    });
+  }
+  function daysInMonth(month, year) {
+    var myMonth = parseInt(month) + 1
+    return new Date(year,myMonth, 0).getDate();
+}
+  
+function getGraphByYear(mydata,year){
+    var myCount = []
+    var monthsCarriages = [{count:0},{count:0},{count:0},{count:0},{count:0},{count:0},{count:0},{count:0},{count:0},{count:0},{count:0},{count:0},]
+    for(var i=0;i<mydata.length;i++){
+        if(mydata[i].year==year){
+            monthsCarriages[mydata[i].month].count = monthsCarriages[mydata[i].month].count + 1
+        }
+    }
+    for(var i=0;i<monthsCarriages.length;i++){
+        myCount.push(monthsCarriages[i].count)
+    }
+    const labels = ['Enero', 'Febrero', 'Marzo', 'Abril','Mayo','Junio',"Julio","Agosto","Septiembre","Octrubre","Noviembre","Diciembre"]
+    const data = {
+        labels: labels,
+        datasets: [{
+            label:"Cargas del " + year,
+            data: myCount,
+            backgroundColor: '#17367F'
+        }]
+    };
+
+    const config = {
+        type: 'bar',
+        data: data,
+    };
+    try{myChart.destroy()} catch(err){} 
+    myChart = new Chart(graph,config);
+  }
+function getGraphByMonth(mydata,month,year){ 
+    const days = daysInMonth(month,year) ;const labels = [] ; const myCount = [];
+    for(var i=1;i<(days+1);i++){
+        myCount.push(0)
+        labels.push((i))
+    }
+    for(var i=0; i<mydata.length;i++){
+        if(mydata[i].month==month && mydata[i].year == year){
+            myCount[mydata[i].day-1] = myCount[mydata[i].day-1] + 1
+        }
+    }
+    const months = ['Enero', 'Febrero', 'Marzo', 'Abril','Mayo','Junio',"Julio","Agosto","Septiembre","Octrubre","Noviembre","Diciembre"]
+    const data = { 
+        labels: labels,
+        datasets: [{
+            label:"Cargas de "+ months[month] + " del " + year,
+            data: myCount,
+            backgroundColor: '#17367F'
+        }]};
+    const config = {type: 'bar',data: data};
+    try{myChart.destroy()} catch(err){} 
+    myChart = new Chart(graph,config);
+    
+}
+function ReloadGraph(){
+        if(monthInput.value=="-"){
+            getDataBar("year")
+        } else {
+            getDataBar("month")
+        }
+        getTableData()
+
+    }
+    function getTableData(){
+        const TableBody = document.getElementById("myTableBody")
+        fetch('/stadists-main/carriages-by-sucursal')
+    .then(response => response.json())
+    .then((data)=>{
+        var htmlContent = ""
+        if(monthInput.value=="-"){
+            htmlContent = setTableData("year",data)            
+        } else {
+            htmlContent = setTableData("month",data)            
+
+        }
+        TableBody.innerHTML = htmlContent
+    })
+    }
+    function setTableData(period,data){
+        var sucursal = []
+        var SucursalCount = []
+        var htmlContent = ""
+        var month = monthInput.value;
+        var year = yearInput.value;
+        for(var i=0;i<data.length;i++){
+            if(!sucursal.includes(data[i].sucursal)){
+                sucursal.push(data[i].sucursal)
+                SucursalCount.push({name:data[i].sucursal,count:0})
+            }
+        }
+        if(period=="month"){
+            for(var i=0;i<data.length;i++){
+                for(var j=0;j<sucursal.length;j++){
+                    if(sucursal[j]==data[i].sucursal){
+                       if(month==data[i].month  && year==data[i].year){
+                         SucursalCount[j].count += 1
+                       }
+                    }
+                }
+            }
+        } else {
+            for(var i=0;i<data.length;i++){
+                for(var j=0;j<sucursal.length;j++){
+                    if(sucursal[j]==data[i].sucursal){
+                       if(year==data[i].year){
+                         SucursalCount[j].count += 1
+                       }
+                    }
+                }
+            }
+        }
+
+        
+        for(var i=0;i<SucursalCount.length;i++){
+            htmlContent += "<tr><td>" + SucursalCount[i].name + "</td><td>"+ SucursalCount[i].count +"</td> </tr>"
+        }
+        return htmlContent
+    }
+    getYearInput()
+    ReloadGraph()
+</script>
+
+
+<script>
+     var graphPie = document.getElementById("graph1")
+     var myChartPie = {}
+     const yearInputPie = document.getElementById("yearInput1")
+     const monthInputPie = document.getElementById("monthInput1")
+    const randomNum = () => Math.floor(Math.random() * (235 - 52 + 1) + 52);
+    const randomRGB = () => `rgb(${randomNum()}, ${randomNum()}, ${randomNum()})`
+    function getGraphByYearPie(data,year){
+        const clients = []
+        const myColors = []
+        const clientsCount = []
+        var myCountPie = []
+
+        for(var i = 0;i<data.length;i++){
+            if(!clients.includes(data[i].name)){
+                if(data[i].year==year){
+                    clients.push(data[i].name)
+                    clientsCount.push({name:data[i].name,count:0})
+                    myColors.push(randomRGB())
+                }
+               
+            } 
+        }
+        for(var i=0;i<data.length;i++){
+            if(data[i].year == year){
+                for(var j=0;j<clients.length;j++){
+                if(data[i].name==clients[j]){
+                    clientsCount[j].count += 1
+                }
+            }
+            }
+        }
+        for(var i=0;i<clientsCount.length;i++){
+            myCountPie.push(clientsCount[i].count)
+        }
+        
+        
+
+        const dataPie = { 
+        labels: clients,
+        datasets: [{
+            label:"Cargas del " + year,
+            data: myCountPie ,
+            backgroundColor:myColors
+        }]};
+        const configPie = {type: 'pie',data: dataPie};
+        try{myChartPie.destroy()} catch(err){} 
+        myChartPie = new Chart(graphPie,configPie);
+    }
+
+    function getDataPie(period){
+            fetch('/stadists-main/clients')
+    .then(response => response.json())
+    .then((data)=>{
+        if(period=="month"){
+            getGraphByMonthPie(data,monthInputPie.value,yearInput1.value)
+        } else { 
+            getGraphByYearPie(data,yearInputPie.value)
+        }
+    });
+    }
+    function getGraphByMonthPie(data,month,year){
+        const clients = []
+        const myColors = []
+        const clientsCount = []
+        var myCountPie = []
+
+        for(var i = 0;i<data.length;i++){
+            if(!clients.includes(data[i].name)){
+                if(data[i].year==year){
+                    if(data[i].month == month){
+                        clients.push(data[i].name)
+                        clientsCount.push({name:data[i].name,count:0})
+                        myColors.push(randomRGB())
+                    }
+                    
+                }
+               
+            } 
+        }
+        for(var i=0;i<data.length;i++){
+            if(data[i].year == year){
+                if(data[i].month == month){
+                    for(var j=0;j<clients.length;j++){
+                if(data[i].name==clients[j]){
+                    clientsCount[j].count += 1
+                }
+                }
+            }
+            }
+        }
+        for(var i=0;i<clientsCount.length;i++){
+            myCountPie.push(clientsCount[i].count)
+        }
+        
+        const dataPie = { 
+        labels: clients,
+        datasets: [{
+            label:"Cargas de " + month + " del " + year,
+            data: myCountPie ,
+            backgroundColor:myColors
+        }]};
+        const configPie = {type: 'pie',data: dataPie};
+        try{myChartPie.destroy()} catch(err){} 
+        myChartPie = new Chart(graphPie,configPie);
+    }
+    function ReloadGraph1(){
+        if(monthInputPie.value=="-"){
+            getDataPie("year")
+        } else {
+            getDataPie("month")
+        }
+    }
+    ReloadGraph1()
+
+</script>
+
+<script>
+    
+</script>
+
+<%- include("partials/_footer")%>

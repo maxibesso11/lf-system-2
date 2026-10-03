@@ -1,0 +1,70 @@
+<%- include("partials/_tdaheater")  %>
+
+            <%- include("partials/_tdaModalTruckNew") %>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h3 style="float: inline-start;" >Vehiculos registrados</h3>
+            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ModalCreateTruck"  style="background-color: #93A8AC; border-color: #93A8AC; float:right;"> Nuevo </a>
+            <br>
+            <br>
+        </div>
+        <br>
+        <br>
+        </div>
+        <div class="col-12">
+            <div class="table-responsive">
+            <table class="table">
+                <thead class="table-light " style="background-color: #A59E8C !important;">
+                   <tr>
+                    <th scope="col">DOMINIO PRINCIPAL</th>
+                    <th scope="col">DOMINIO SECUNDARIO</th>
+                    <th scope="col">MODELO CHASIS</th>
+                    <th scope="col">MODELO SECUNDARIO</th>
+                    <th scope="col">CHOFER</th>
+                    <th scope="col">OPERACIONES</th>
+
+                    </tr>
+                </thead>
+                    <tbody class="table-group-divider">
+                        <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                        %>
+                        <tr>
+                        <th scope="row"><%= data[i].primary_domain %></th>
+                        <td><%= data[i].secondary_domain %></td>
+                        <td><%= data[i].truck_model %></td>
+                        <td><%= data[i].secondary_model %></td>
+                        <td><%= data[i].driver %></td>
+                        <td>
+                            <div class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#ModalTruckData<%= data[i].truck_id %>">
+                                <i class="bi bi-info-square"></i>
+                            </div> 
+                            <div class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#ModalTruckDelete<%= data[i].truck_id %>" >
+                                <i class="bi bi-trash3"></i>
+                            </div>
+                        </td>
+                        </tr>
+                        <% } %> <% } %>
+
+                         
+                       
+                      </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+%>
+    <%- include("partials/_tdaModalTruckData",{index:data[i].truck_id,data:data[i]}) %>
+    <%- include("partials/_tdaModalDeleteTruck",{index:data[i].truck_id,data:data[i]}) %>
+
+                            
+<% } %> <% } %>
+
+
+
+<%- include("partials/_footer") %>
+

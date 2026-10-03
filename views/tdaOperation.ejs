@@ -1,0 +1,81 @@
+<%- include("partials/_tdaheater")  %>
+
+            <%- include("partials/_tdaModalSN") %>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h3 style="float: inline-start;" >Registro de operaciones</h3>
+            <br>
+            <br>
+           <form method="get" action="/tda/movement/operation/search">
+                <div class="input-group">
+                  <input type="text" name="search" class="form-control" id="searchInput" placeholder="Buscar por cuenta">
+                  <div class="input-group-append">
+                    <button class="btn btn-secondary" type="submit">
+                      <i class="bi bi-search"></i>
+                    </button>
+                  </div>
+                </div>
+           </form>
+            <br>
+            <br>
+
+    
+        </div>
+            
+        <br>
+        <br>
+        </div>
+        <div class="col-12">
+            <div class="table-responsive">
+            <table class="table">
+                <thead class="table-light " style="background-color: #A59E8C !important;">
+                   <tr>
+                    <th scope="col">FECHA</th>
+                    <th scope="col">CUENTA</th>
+                    <th scope="col">CONCEPTO</th>
+                    <th scope="col">MONTO</th>
+                    <th scope="col">OPERACIONES</th>
+
+
+
+                    </tr>
+                </thead>
+                    <tbody class="table-group-divider">
+                        
+                    <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                        %>
+                            <tr>
+                                <th scope="row"><%= data[i].operation_date %></th>
+                                <td><%= data[i].acount_name %> </td>
+                                <td><%= data[i].operation_concept %></td>
+                                <td><%= data[i].operation_amount %></td>
+
+                                <td>
+                                    <div class="btn btn-sm btn-danger" data-bs-target="#ModalOperationDelete<%=data[i].operation_id%>" data-bs-toggle="modal">
+                                        <i class="bi bi-trash3"></i>
+                                    </div>
+                                    <div class="btn btn-sm btn-secondary" data-bs-target="#ModalOperationUpdate<%= data[i].operation_id %>" data-bs-toggle="modal">
+                                        <i class="bi bi-check2-square"></i>
+                                    </div>
+                                </td>
+                           </tr>
+                        <% } %><% } %>
+                       
+                      </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                        %>
+    <%- include("partials/_tdaOpModalDelete",{data:data[i],index:data[i].operation_id }) %>
+    <%- include("partials/_tdaUpdateOpModal",{data:data[i],index:data[i].operation_id }) %>
+
+<% } %><% } %>
+
+<%- include("partials/_footer") %>

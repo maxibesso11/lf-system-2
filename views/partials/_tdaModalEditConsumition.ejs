@@ -1,0 +1,181 @@
+<style>
+  .checkbox-wrapper-6 .tgl {
+    display: none;
+  }
+  .checkbox-wrapper-6 .tgl,
+  .checkbox-wrapper-6 .tgl:after,
+  .checkbox-wrapper-6 .tgl:before,
+  .checkbox-wrapper-6 .tgl *,
+  .checkbox-wrapper-6 .tgl *:after,
+  .checkbox-wrapper-6 .tgl *:before,
+  .checkbox-wrapper-6 .tgl + .tgl-btn {
+    box-sizing: border-box;
+  }
+  .checkbox-wrapper-6 .tgl::-moz-selection,
+  .checkbox-wrapper-6 .tgl:after::-moz-selection,
+  .checkbox-wrapper-6 .tgl:before::-moz-selection,
+  .checkbox-wrapper-6 .tgl *::-moz-selection,
+  .checkbox-wrapper-6 .tgl *:after::-moz-selection,
+  .checkbox-wrapper-6 .tgl *:before::-moz-selection,
+  .checkbox-wrapper-6 .tgl + .tgl-btn::-moz-selection,
+  .checkbox-wrapper-6 .tgl::selection,
+  .checkbox-wrapper-6 .tgl:after::selection,
+  .checkbox-wrapper-6 .tgl:before::selection,
+  .checkbox-wrapper-6 .tgl *::selection,
+  .checkbox-wrapper-6 .tgl *:after::selection,
+  .checkbox-wrapper-6 .tgl *:before::selection,
+  .checkbox-wrapper-6 .tgl + .tgl-btn::selection {
+    background: none;
+  }
+  .checkbox-wrapper-6 .tgl + .tgl-btn {
+    outline: 0;
+    display: block;
+    width: 4em;
+    height: 2em;
+    position: relative;
+    cursor: pointer;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+  }
+  .checkbox-wrapper-6 .tgl + .tgl-btn:after,
+  .checkbox-wrapper-6 .tgl + .tgl-btn:before {
+    position: relative;
+    display: block;
+    content: "";
+    width: 50%;
+    height: 100%;
+  }
+  .checkbox-wrapper-6 .tgl + .tgl-btn:after {
+    left: 0;
+  }
+  .checkbox-wrapper-6 .tgl + .tgl-btn:before {
+    display: none;
+  }
+  .checkbox-wrapper-6 .tgl:checked + .tgl-btn:after {
+    left: 50%;
+  }
+
+  .checkbox-wrapper-6 .tgl-light + .tgl-btn {
+    background: #f0f0f0;
+    border-radius: 2em;
+    padding: 2px;
+    transition: all 0.4s ease;
+  }
+  .checkbox-wrapper-6 .tgl-light + .tgl-btn:after {
+    border-radius: 50%;
+    background: #fff;
+    transition: all 0.2s ease;
+  }
+  .checkbox-wrapper-6 .tgl-light:checked + .tgl-btn {
+    background: #9FD6AE;
+  }
+</style>
+
+<script>
+   function inputNumberService(){
+        var value = document.getElementById("InputAmountService").value
+        var input_value = ""
+        var list_values = ["0","1","2","3","4","5","6","7","8","9"]
+        var count_decimal = 0
+        for(i=0;i<value.length;i++){
+            if(value[i]=="."){
+                if(count_decimal==0){
+                    input_value = input_value + value[i]
+                    count_decimal = 1
+                }
+            }
+            if(value[i] in list_values){
+                input_value = input_value + value[i]
+            }
+        }
+        document.getElementById("InputAmountService").value = input_value
+   }
+
+
+    function getClientData(element){
+       var clientContent = ""
+       fetch("/tda/movement/acount/get")
+     .then(response => response.json())
+     .then((data)=>{
+        for(var i=0;i<data.length;i++){
+            clientContent = clientContent + "<option value='"+ data[i].acount_id +"'>"+ data[i].acount_name +"</option>"
+        }
+          document.getElementById("FormSelectClient").innerHTML = clientContent;
+      });
+
+    function setTruck(element){
+        console.log("call")
+        
+    }
+
+    };
+     function getServicetData(element){
+       var clientContent = ""
+       fetch("/tda/service/get")
+     .then(response => response.json())
+     .then((data)=>{
+        for(var i=0;i<data.length;i++){
+            if(data[i].status=="POR COMENZAR" || data[i].status=="EN CURSO" || data[i].status=="EN DESTINO" || data[i].status=="FINALIZADO"){
+            clientContent = clientContent + "<option  value='"+ data[i].service_id +"'>"+ data[i].primary_domain + " - " + data[i].service_origin +"</option>"
+        }
+        }
+          document.getElementById("FormSelectService").innerHTML = clientContent;
+      });
+
+    };
+    getServicetData()
+   getClientData();
+</script>
+
+
+<div class="modal fade " id="ModalEditConsumition<%= index %>" tabindex="-1" role="dialog" aria-labelledby="ModalCreateConsumition" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered " role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Nuevo Consumo</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          
+            <form  style="padding: 10px;" method="post" action="/tda/consumition/update/<%= index %>">
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Proveedor</label>
+                  <select oninput="this.value = this.value.toUpperCase()" required  class="form-select" name="consumition_acount"
+                   id="FormSelectClient" aria-describedby="emailHelp" >
+                    <option value="<%= data.consumition_acount %>"><%= data.acount_name %> </option>
+                
+                </select>
+                </div>
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Servicio</label>
+                  <select   type="text" class="form-select" name="consumition_service"
+                   id="FormSelectService" aria-describedby="emailHelp" >
+                    <option value="<%= data.consumition_service %>"><%= data.service_origin %> - <%= data.service_destiny %> </option>
+                </select>
+                </div>
+                
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Concepto</label>
+                  <input value="<%= data.consumition_concept  %>" oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="consumition_concept"
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                </div>
+                  <div class="form-group">
+                  <label  for="exampleInputEmail1">Monto</label>
+                  <input value="<%= data.consumition_amount %>"  oninput="inputNumberService()"  step="any" required type="text" id="InputAmountService" class="form-control" name="consumition_amount"
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-primary">Guardar</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+</div>
+

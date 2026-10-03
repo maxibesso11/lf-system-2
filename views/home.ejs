@@ -1,0 +1,147 @@
+<%- include("partials/_heater")  %>
+<style>
+  .btn-dark{
+    border-radius: 1px;
+  }
+  .card{
+    padding: 15px !important;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px !important; 
+  }
+  .my-card-title{
+    color: grey;
+    padding-bottom:7px ;
+    border-bottom: grey solid 2px;
+  }
+  .my-btn-menu{
+    border-radius: 3px !important;
+    background-color: #144872;
+    padding: 8px;
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+  }
+  .my-btn-menu:hover{
+    text-decoration: none;
+    color: white;
+    padding: 15px;
+  }
+
+</style>
+
+
+
+  <div class="container">
+          <div class="row">
+            <div class="col-12 col-lg-12">
+              <div class="container mt-3 card">
+                <h3 style="text-align: center;">Bienvenido <%= username %></h3>
+                <h6 id="date-subtitle"  style="float: inline-start; display: block !important;"></h6>
+              </div>
+            </div>
+            <% if(access_level>=1) {%>
+              <div class="col-lg-6 col-md-12">
+                  <br>
+                  <div class="card">
+                        <h5 class="my-card-title">Listado de Transportistas</h5>
+                      <div class="card-body">
+                        <h5 class="card-title">Transportistas registrados</h5>
+                        <p class="card-text">Agregar o remover transportistas de la nomina</p>
+                        <a href="/truckdrivers" class="btn my-btn-menu" >Ir al listado de Tranportistas</a>
+                      </div>
+                    </div>
+              </div>
+              <% } %>
+              <% if(access_level>=1) {%>
+              <div class="col-lg-6 col-md-12">
+                  <br>
+                  <div class="card">
+                      <div class="card-header">
+                        Camiones Disponibles
+                      </div>
+                      <div class="card-body">
+                        <h5 class="card-title">Camiones vacios</h5>
+                        <p class="card-text">Asignar carga o modificar disponibilidad</p>
+                        <a href="/avaible" class="btn btn-dark">Ir a Camiones Disponibles</a>
+                      </div>
+                    </div>
+              </div>
+              <% } %>
+      
+            
+              <% if(access_level>=1) {%>
+              <div class="col-lg-6 col-md-12">
+                  <br>
+                  <div class="card">
+                      <div class="card-header">
+                        Cargas Asignadas
+                      </div>
+                      <div class="card-body">
+                        <h5 class="card-title">Listado de cargas asignadas</h5>
+                        <p class="card-text">Modificar Cargas Asignadas </p>
+                        <a href="/ascarriage" class="btn btn-dark">Ir a Cargas Asignadas</a>
+                      </div>
+                    </div>
+              </div>
+              <% } %>
+              <% if(access_level>=1) {%>
+              <div class="col-lg-6 col-md-12">
+                <br>
+                <div class="card">
+                    <div class="card-header">
+                      Cargas y Clientes
+                    </div>
+                    <div class="card-body">
+                      <h5 class="card-title">Listado de cargas y clientes </h5>
+                      <p class="card-text">Añadir un nuevo cliente o punto de carga </p>
+                      <a href="/carriage" class="btn btn-dark">Ir al Listado de Cargas</a>
+                    </div>
+                  </div>
+            </div>
+            <% } %>
+            <% if(access_level>=2) {%>
+      
+            <div class="col-lg-6 col-md-12">
+              <br>
+              <div class="card">
+                  <div class="card-header">
+                    Dashboard Administrativo
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title">Gastos y Liquidaciones</h5>
+                    <p class="card-text">Registro de Movimientos, liquidaciones y adelantes</p>
+                    <a href="/movements-main" class="btn btn-dark">Ir al Dashboard Administrativo</a>
+                  </div>
+                </div>
+          </div>
+          <% } %>
+          <% if(access_level==3) {%>
+      
+      
+              <div class="col-lg-6 col-md-12">
+                <br>
+                <div class="card">
+                    <div class="card-header">
+                      Usuarios del Sistema
+                    </div>
+                    <div class="card-body">
+                      <h5 class="card-title">Listado de Usuarios </h5>
+                      <p class="card-text">Modificar usuarios y permisos </p>
+                      <a href="/users" class="btn btn-dark">Ir al Listado de Usuarios</a>
+                    </div>
+                  </div>
+            </div>
+          <% } %>
+      
+          </div>
+       </div>
+      </div>
+
+
+<script>
+  var date = new Date().toLocaleDateString("es-AR")
+  document.getElementById("date-subtitle").innerHTML= date
+  console.log(date)
+</script>
+
+
+<%- include("partials/_footer")  %>

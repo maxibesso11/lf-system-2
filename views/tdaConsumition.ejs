@@ -1,0 +1,98 @@
+<%- include("partials/_tdaheater")  %>
+<%- include("partials/_tdaConsumitionModalNew") %>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h3 style="float: inline-start;" >Consumos y gastos por vehiculo</h3>
+            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ModalCreateConsumition"  style="background-color: #93A8AC; border-color: #93A8AC; float:right;"> Nuevo </a>
+            <br>
+            <br>
+            <h5 style="float: inline-start;"> Filtrar </h5>
+            <div class="btn-group" role="group" style="margin-left: 10px; float: right;">
+                <button  type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                Camion
+                </button>
+                <ul class="dropdown-menu" id="DropdownContainer">
+                </ul>
+            </div>
+            <br>
+            <br>
+
+    
+        </div>
+            
+        <br>
+        <br>
+        </div>
+        <div class="col-12">
+            <div class="table-responsive">
+            <table class="table">
+                <thead class="table-light " style="background-color: #A59E8C !important;">
+                   <tr>
+                    <th scope="col">FECHA</th>
+                    <th scope="col">CONCEPTO</th>
+                    <th scope="col">MONTO</th>
+                    <th scope="col">VIAJE</th>
+                    <th scope="col">UNIDAD</th>
+
+                    <th scope="col">PROVEEDOR</th>
+                    <th scope="col">OPERACIONES</th>
+
+
+
+                    </tr>
+                </thead>
+                    <tbody class="table-group-divider">
+                        <% if(data){ %>  <% for(var i=0;i<data.length;i++){ 
+                            %>
+                        <tr>
+                        <th scope="row"><%= data[i].consumition_date %></th>
+                        <td><%= data[i].consumition_concept %></td>
+                        <td>$<%= data[i].consumition_amount %></td>
+                        <td><%= data[i].service_origin %> - <%= data[i].service_destiny %> </td>
+                        <td><%= data[i].primary_domain %></td>
+                        <td><%= data[i].acount_name %></td>
+                        <td>
+                             <div class="btn btn-sm btn-danger" data-bs-target="#ModalConsumitionDelete<%= data[i].consumition_id %>" data-bs-toggle="modal">
+                                <i class="bi bi-trash3"></i>
+                            </div>
+                             <div class="btn btn-sm btn-secondary" data-bs-target="#ModalEditConsumition<%= data[i].consumition_id %>" data-bs-toggle="modal">
+                                <i class="bi bi-check2-square"></i>
+                              </div>
+                        </td>
+                        </tr>
+                        <% } %><% } %>
+                           
+                       
+                      </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<% if(data){ %>  <% for(var i=0;i<data.length;i++){ %>
+    <%- include("partials/_tdaModalDeleteConsumition",{index:data[i].consumition_id,data:data[i]}) %>
+    <%- include("partials/_tdaModalEditConsumition",{index:data[i].consumition_id,data:data[i]}) %>
+
+<% } %><% } %>
+
+<script>
+     function getTrucks(){
+       var truckContent = ""
+       fetch("/tda/trucks/get")
+     .then(response => response.json())
+     .then((data)=>{
+        for(var i=0;i<data.length;i++){
+            truckContent = truckContent + "<li><a class='dropdown-item' href='/tda/consumition/truck/"+ data[i].truck_id +"' >"+ data[i].primary_domain +"</a></li>"
+        }
+          document.getElementById("DropdownContainer").innerHTML = truckContent;
+      });
+
+    };
+    getTrucks()
+
+</script>
+
+<%- include("partials/_footer") %>

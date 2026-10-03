@@ -1,0 +1,58 @@
+<script>
+
+  function getClientsData(){
+    var clHtmlList = ""
+     fetch('/clients')
+   .then(response => response.json())
+   .then((data)=>{
+     for(var i=0;i<data.length;i++){
+         clHtmlList = clHtmlList + "<option value=" + data[i].id+">" + data[i].name + "</option>"
+     }
+     document.getElementById("cl").innerHTML = clHtmlList
+    });
+  };
+
+  getClientsData();
+
+</script>
+
+
+<div class="modal fade" id="ModalCreateCa" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered " role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Registrar nueva carga</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          
+            <form  style="padding: 10px;" method="post" action="/carriage/new">
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Referencia</label>
+                  <input oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control"  name="carriage_name" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nombre de referencia">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Origen</label>
+                    <input oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="origin" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Origen">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Destino</label>
+                    <input oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="destiny" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Destino">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Cliente</label>
+                    <select id="cl" name="client_owner_id" class="form-select"></select>
+                  </div>
+                 
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-primary">Guardar</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+</div>
+

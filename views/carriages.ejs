@@ -1,0 +1,324 @@
+<%- include("partials/_heater") %>
+<script>
+    function showMyNavCarriage(){
+        var box = document.getElementById("navBoxCarriage")
+        if(box.style.display=="none"){
+            box.style.display="block"
+            console.log("display init none")
+        } else {
+            box.style.display="none"
+            console.log("display init block")
+        }
+    }
+    function showMyNavClients(){
+        var box = document.getElementById("navBoxClient")
+        if(box.style.display=="none"){
+            box.style.display="block"
+            console.log("display init none")
+        } else {
+            box.style.display="none"
+            console.log("display init block")
+        }
+    }
+
+</script>
+
+<style>
+    .heater-btn-grey:hover{
+        color: #727686 !important;
+    }
+    .card-margin {
+    margin-bottom: 1.875rem;
+}
+
+.card {
+    border: 0;
+    box-shadow: 0px 0px 10px 0px rgba(82, 63, 105, 0.1);
+    -webkit-box-shadow: 0px 0px 10px 0px rgba(82, 63, 105, 0.1);
+    -moz-box-shadow: 0px 0px 10px 0px rgba(82, 63, 105, 0.1);
+    -ms-box-shadow: 0px 0px 10px 0px rgba(82, 63, 105, 0.1);
+}
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #ffffff;
+    background-clip: border-box;
+    border: 1px solid #e6e4e9;
+    border-radius: 8px;
+}
+
+.card .card-header.no-border {
+    border: 0;
+}
+.card .card-header {
+    background: none;
+    padding: 0 0.9375rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+}
+.card-header:first-child {
+    border-radius: calc(8px - 1px) calc(8px - 1px) 0 0;
+}
+
+.widget-49 .widget-49-title-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #edf1fc;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-primary .widget-49-date-day {
+  color: #4e73e5;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-primary .widget-49-date-month {
+  color: #4e73e5;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #e8faf8;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-light {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #fefeff;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-light .widget-49-date-day {
+  color: #f7f9fa;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-light .widget-49-date-month {
+  color: #f7f9fa;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+
+.widget-49 .widget-49-title-wrapper .widget-49-meeting-info {
+  display: flex;
+  flex-direction: column;
+  margin-left: 1rem;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-meeting-info .widget-49-pro-title {
+  color: #3c4142;
+  font-size: 14px;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-meeting-info .widget-49-meeting-time {
+  color: #B1BAC5;
+  font-size: 13px;
+}
+
+.widget-49 .widget-49-meeting-points {
+  font-weight: 400;
+  font-size: 13px;
+  margin-top: .5rem;
+}
+
+.widget-49 .widget-49-meeting-points .widget-49-meeting-item {
+  display: list-item;
+  color: #727686;
+}
+
+.widget-49 .widget-49-meeting-points .widget-49-meeting-item span {
+  margin-left: .5rem;
+}
+
+.widget-49 .widget-49-meeting-action {
+  text-align: right;
+}
+
+.widget-49 .widget-49-meeting-action a {
+  text-transform: uppercase;
+}
+</style>
+
+<style>
+    #navBoxClient{
+        transition: .4s;
+    }
+    #CarriageNavBtn{
+        border: none;
+        transition: .2s;
+        margin-right: 5px;
+        position: relative;
+        margin-bottom: 10px !important;
+    } 
+    #CarriageNavBtn:hover {
+        background-color: white;
+    }
+    #CarriageNavBtn > i{
+        font-size: 20px;
+        font-weight: 700;
+    }
+    @media (min-width:768px) {
+        
+        #CarriageNavBtn {
+            display: none !important;
+        }
+        
+    }
+</style>
+
+<div class="container" >
+    <div class="row">
+        <div class="col-12 col-lg-7 ">
+               <div class="p-3 mb-2"  style="background-color: #17367F; border-radius: 3px; color: white;">
+                <h4 style="display: inline-block;">Cargas</h4>
+                <button onclick="showMyNavCarriage()" style="position: relative;" id="CarriageNavBtn" class="btn" >
+                    <i class="bi bi-list" ></i>
+                </button>
+                <a class="heater-btn" data-bs-target="#ModalCreateCa" data-bs-toggle="modal" > Nueva Carga</a>
+                
+               </div>
+            <div id="navBoxCarriage"  >
+                <div class="row">
+                    <% if (carriage_data) { %> <% for(var i = 0; i < carriage_data.length; i++) {
+                        %>
+                      <div class="col-md-6">
+                        <div class="card card-margin">
+                            <div class="card-header no-border">
+                                <h5 class="card-title"><%=carriage_data[i].carriage_name%></h5>
+                            </div>
+                            <div class="card-body pt-0">
+                                <div class="widget-49">
+                                    <div class="widget-49-title-wrapper">
+                                        <div class="widget-49-date-primary">
+                                            <span class="widget-49-date-day"><%= carriage_data[i].date_added %></span>
+                                            <span class="widget-49-date-month"><%= carriage_data[i].date_added_month %></span>
+                                        </div>
+                                        <div class="widget-49-meeting-info">
+                                            <span class="widget-49-pro-title"  style="font-weight: 700; font-size: 18px;"><%=carriage_data[i].name%></span>
+                                            <span class="widget-49-meeting-time"> </span>
+                                        </div>
+                                    </div>
+                                    <ol style=" list-style-type: none;" class="widget-49-meeting-points">
+                                        <li class="widget-49-meeting-item" style="font-size: 15px;"><span>ORIGEN: <%= carriage_data[i].origin %></span></li>
+                                        <li class="widget-49-meeting-item" style="font-size: 15px;"><span> DESTINO: <%= carriage_data[i].destiny %></span></li>
+                                    </ol>
+                                    <div class="widget-49-meeting-action">
+                                      <%if(access_level>=3) { %>
+                                        <a class="btn btn-sm btn-flash-border-primary" 
+                                        style="color: #17367F;" data-bs-toggle="modal" data-bs-target="#ModalCarriageUpdate<%=i%>">Editar</a>
+                                    
+                                        <a href="/carriage/delete/<%= carriage_data[i].carriage_id %>" class="btn btn-sm btn-flash-border-primary" style="color: rgb(153, 40, 40);">Eliminar</a>
+                                      <% } %>
+                                      </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                      <% } %> <% } %>
+                      
+                </div>
+            </div>
+            
+            
+
+       
+
+        </div>
+        <div class="col-sm-12 col-lg-5 ">
+              <div class="p-3 mb-2" style="background-color: #727686; border-radius: 3px; color: white;">
+               
+                <h4 style="display: inline-block;">Clientes</h4>
+                <button onclick="showMyNavClients()" id="CarriageNavBtn" class="btn" >
+                    <i class="bi bi-list" ></i>
+                </button>
+                <a class="heater-btn heater-btn-grey" data-bs-target="#ModalCreateClient" data-bs-toggle="modal" > Nuevo Cliente</a>
+                  
+              </div>
+               
+            <div id="navBoxClient"  >
+                <div class="row">
+                    <% if (clients_data) { %> <% for(var i = 0; i < clients_data.length; i++) {
+                        %>
+                    <br/>
+                    <div class="col-12 ">
+                        <div class="card" style="padding: 0px; margin-bottom: 10px;">
+                              <div class="card-body" style="padding-top: 10px; padding-bottom: 10px;">
+                                <h5 style="display: inline-block;"><%= clients_data[i].name %> 
+                                </h5>
+                                <% if (access_level>=3){ %>
+                                <a class="btn btn-sm btn-danger" href="/clients/delete/<%= clients_data[i].id %>" style="color: white; font-size: 18px; float: inline-end;"><i class="bi bi-trash"></i></a>
+                                <a class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#ModalClientUpdate<%=i%>"
+                  style="color: white; font-size: 18px; float: inline-end; margin-right: 2px;"><i class="bi bi-pencil"></i></a>
+
+                                <% } %>
+                                <% if (clients_data[i].intermediary) { %>
+                                <h6 style="color: #4e73e5;"> -- Mediante intermediario </h6> 
+                                <% } %>        
+                              </div>
+                        </div>
+                      </div>
+        
+                      <% } %> <% } %>
+
+                
+                      
+                </div>
+            </div>
+
+            
+            
+        </div> 
+
+    </div>
+</div>
+
+<%- include("partials/_caModalCreate") %>
+<%- include("partials/_caModalCreateClient") %>
+
+
+<% for(var i=0;i< carriage_data.length;i++ ) {%>
+<%- include("partials/_caEditCarriageModal",{data:carriage_data[i],index:[i]}) %>
+<%}%>
+
+<% for(var j=0;j< clients_data.length;j++ ) {%>
+  <%- include("partials/_caEditClientModal",{data:clients_data[j],index:[j]}) %>
+  <%}%>
+
+<%- include("partials/_footer") %>

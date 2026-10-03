@@ -1,0 +1,35 @@
+<div class="modal fade" id="ModalServiceCTG<%= index %>" tabindex="-1" role="dialog" aria-labelledby="ModalUpdate<%=index%>" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Completar datos </h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form  style="padding: 10px;" method="post" action="/tda/service/identifier/<%= index %>">
+                <h5>Indicar CTG o N° de remito
+                </h5>
+                <div class="form-group">
+                     <input oninput="this.value = this.value.toUpperCase()" step="any" required  min="0" type="text" class="form-control" name="identifier"
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                </div>
+                  <div class="form-group" style="display: none;">
+                     <input name="service_price" value="<%= data.service_price %>" oninput="this.value = this.value.toUpperCase()" required  min="0" type="number" class="form-control" 
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                      <input name="comision" value="<%= data.comision %>"   min="0" step="any" type="number" id="exampleInputEmail1" aria-describedby="emailHelp" >
+                      <input name="price_type" value="<%= data.price_type %>"   min="0" step="any" type="number" id="exampleInputEmail1" aria-describedby="emailHelp" >
+              
+                    </div>
+
+                <br>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-success">Cargar</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>

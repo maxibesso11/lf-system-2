@@ -1,0 +1,198 @@
+<%- include("partials/_heater") %>
+
+<style>
+  .my-nav-item{
+    text-decoration: none; 
+    color: grey;
+    transition: .3s;
+  }
+  .my-nav-item:hover{
+    text-decoration: none; 
+    color: grey;
+    padding: 15px;
+  }
+  @media(max-width:992px){
+    .bg-body > h5{
+      font-size: 20px !important;
+    }
+    .text-gray-dark{
+      font-size: 16px;
+      margin-top: -3px;
+    }
+  }
+</style>
+
+<div class="container-fluid">
+  <main class="container">
+    <div class="d-flex align-items-center p-3 my-3 text-white rounded shadow-sm" style="background-color: #17367F;">
+      <div class="lh-1">
+
+        <h1 class="h4 mb-0 text-white lh-1 mb-2">Transportadora La Fortaleza</h1>
+      <small>Bienvenido <%= username %></small>
+      </div>
+
+    </div>
+  
+    <div class="my-3 p-3 bg-body rounded shadow-sm">
+      <h5 class="border-bottom pb-2 mb-0">Logistica</h5>
+      <a href="/truckdrivers/1" class="d-flex text-muted pt-3 my-nav-item">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" 
+        
+        width="32" height="32" xmlns="http://www.w3.org/2000/svg" 
+        role="img" aria-label="Placeholder: 32x32" 
+        preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title>
+        <rect width="100%" height="100%" fill="#1D1A79"></rect><text x="50%" y="50%" fill="#1D1A79" dy=".3em">32x32</text></svg>
+  
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Transportistas</strong>
+          </div>
+          <span class="d-block">Transportistas registrados </span>
+        </div>
+      </a>
+      <a href="/available" class="d-flex text-muted pt-3 my-nav-item">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" 
+        width="32" height="32" xmlns="http://www.w3.org/2000/svg" 
+        role="img" aria-label="Placeholder: 32x32" 
+        preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title>
+        <rect width="100%" height="100%" fill="#17367F"></rect><text x="50%" y="50%" fill="#17367F" dy=".3em">32x32</text></svg>
+  
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Disponibles</strong>
+          </div>
+          <span class="d-block">Transportistas disponibles para cargar </span>
+        </div>
+      </a>
+      <a class="d-flex text-muted pt-3 my-nav-item" href="/carriage">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" 
+        width="32" height="32" xmlns="http://www.w3.org/2000/svg" role="img" 
+        aria-label="Placeholder: 32x32" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title>
+        <rect width="100%" height="100%" fill="#144872"></rect><text x="50%" y="50%" fill="#144872" dy=".3em">32x32</text></svg>
+  
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Cargas y clientes</strong>
+          </div>
+          <span class="d-block">Registrar carga o cliente </span>
+        </div>
+      </a>
+      <a class="d-flex text-muted pt-3 my-nav-item" href="/ascarriage/0">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" 
+        width="32" height="32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 32x32" 
+        preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><rect width="100%" 
+        height="100%" fill="#1E6DAE" ></rect><text x="50%" y="50%" fill="#1E6DAE" dy=".3em">32x32</text></svg>
+  
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Cargas asignadas</strong>
+          </div>
+          <span class="d-block">Modificar cargas asignadas </span>
+        </div>
+        
+      </a>
+       <a class="d-flex text-muted pt-3 my-nav-item" href="/lists">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" 
+        width="32" height="32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 32x32" 
+        preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><rect width="100%" 
+        height="100%" fill="#17367F" ></rect><text x="50%" y="50%" fill="#17367F" dy=".3em">32x32</text></svg>
+  
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Listados</strong>
+          </div>
+          <span class="d-block">Creacion de listados </span>
+        </div>
+        
+      </a>
+    </div>
+    
+    <% if(access_level>=2) {%>
+
+    <div class="my-3 p-3 bg-body rounded shadow-sm">
+      <h5 class="border-bottom pb-2 mb-0">Administracion</h5>
+             <% if(access_level>=3) { %>
+          <a class="d-flex text-muted pt-3 my-nav-item" href="/tda">
+            <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" width="32" height="32" 
+            
+            
+            xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 32x32" 
+            preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><rect width="100%" 
+            height="100%" fill="#4C4C47"></rect><text x="50%" y="50%" fill="#4C4C47" dy=".3em">32x32</text></svg>
+      
+            <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+              <div class="d-flex justify-content-between">
+                <strong class="text-gray-dark">Logistica 3 De Abril S.A.S.</strong>
+              </div>
+              <span class="d-block">Sistema de Logistica 3 De Abril </span>
+            </div>
+          </a>
+          <% } %>
+      <a class="d-flex text-muted pt-3 my-nav-item" href="/movements-main">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" 
+        width="32" height="32" xmlns="http://www.w3.org/2000/svg"
+         role="img" aria-label="Placeholder: 32x32" preserveAspectRatio="xMidYMid slice"
+          focusable="false"><title>Placeholder</title><rect width="100%" 
+          height="100%" fill="#1E6DAE"></rect><text x="50%" y="50%" fill="#1E6DAE" dy=".3em">32x32</text></svg>
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Panel administrativo</strong>
+          </div>
+          <span class="d-block">Acceder al panel administrativo</span>
+        </div>
+      </a>
+
+      <a class="d-flex text-muted pt-3 my-nav-item" href="/billing">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" 
+        width="32" height="32" xmlns="http://www.w3.org/2000/svg"
+         role="img" aria-label="Placeholder: 32x32" preserveAspectRatio="xMidYMid slice"
+          focusable="false"><title>Placeholder</title><rect width="100%" 
+          height="100%" fill="#30659B"></rect><text x="50%" y="50%" fill="#30659B" dy=".3em">32x32</text></svg>
+  
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Panel de facturacion</strong>
+          </div>
+          <span class="d-block">Acceder al panel de facturacion</span>
+        </div>
+      </a>
+      <a class="d-flex text-muted pt-3 my-nav-item" href="/statistics-main">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" 
+        width="32" height="32" xmlns="http://www.w3.org/2000/svg"
+         role="img" aria-label="Placeholder: 32x32" preserveAspectRatio="xMidYMid slice"
+          focusable="false"><title>Placeholder</title><rect width="100%" 
+          height="100%" fill="#17367F"></rect><text x="50%" y="50%" fill="#17367F" dy=".3em">32x32</text></svg>
+  
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Panel estadistico</strong>
+          </div>
+          <span class="d-block">Acceder al panel estadistico</span>
+        </div>
+      </a>
+      <% if(access_level>=3) { %>
+      <a class="d-flex text-muted pt-3 my-nav-item" href="/users">
+        <svg class="bd-placeholder-img flex-shrink-0 me-2 rounded" width="32" height="32" 
+        
+        
+        xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 32x32" 
+        preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><rect width="100%" 
+        height="100%" fill="#3330CD"></rect><text x="50%" y="50%" fill="#3330CD" dy=".3em">32x32</text></svg>
+  
+        <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+          <div class="d-flex justify-content-between">
+            <strong class="text-gray-dark">Usuarios</strong>
+          </div>
+          <span class="d-block">Listado de usuarios</span>
+        </div>
+      </a>
+      <% } %>
+    </div>
+    <% } %>
+  </main>
+</div>
+
+
+
+
+<%- include("partials/_footer") %>

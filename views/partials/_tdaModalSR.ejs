@@ -1,0 +1,57 @@
+<script>
+   function inputNumberServiceResult(){
+        var value = document.getElementById("InputAmountServiceResult").value
+        var input_value = ""
+        var list_values = ["0","1","2","3","4","5","6","7","8","9"]
+        var count_decimal = 0
+        for(i=0;i<value.length;i++){
+            if(value[i]=="."){
+                if(count_decimal==0){
+                    input_value = input_value + value[i]
+                    count_decimal = 1
+                }
+            }
+            if(value[i] in list_values){
+                input_value = input_value + value[i]
+            }
+            console.log(input_value)
+        }
+        document.getElementById("InputAmountServiceResult").value = input_value
+   }
+</script>
+
+
+<div class="modal fade" id="ModalServiceResult<%= index %>" tabindex="-1" role="dialog" aria-labelledby="ModalUpdate<%=index%>" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Cargar resultado</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form  style="padding: 10px;" method="post" action="/tda/service/result/<%= index %>">
+                <h5>Indicar TN descargadas o KM recorridos</h5>
+                <div class="form-group">
+                     <input  required oninput="inputNumberServiceResult()" min="0" type="text" class="form-control" name="result"
+                   id="InputAmountServiceResult" aria-describedby="emailHelp" >
+                </div>
+                  <div class="form-group" style="display: none;">
+                     <input name="service_price" value="<%= data.service_price %>" oninput="this.value = this.value.toUpperCase()" required  min="0" type="number" class="form-control" 
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                      <input name="comision" value="<%= data.comision %>"   min="0" step="any" type="number" id="exampleInputEmail1" aria-describedby="emailHelp" >
+                      <input name="price_type" value="<%= data.price_type %>"   min="0" step="any" type="number" id="exampleInputEmail1" aria-describedby="emailHelp" >
+              
+                    </div>
+
+                <br>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-success">Cargar</button>
+                  </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>

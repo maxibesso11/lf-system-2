@@ -1,0 +1,131 @@
+<%- include("partials/_heater") %>
+
+<style>
+    .responsive-element-title{
+     display: none;
+   }
+   @media all and (max-width: 768px) {
+     .table-title{
+       display: none !important;
+     }
+     .table-element-container {
+       box-shadow: 0px 0px 9px 0px rgba(0,0,0,0.1);
+     }
+     .table-element{
+       margin-top: 0px !important;
+       font-weight: 700;
+       font-size: 18px;
+       display: block;
+       text-align: center;
+       border: none !important;
+     }
+     .responsive-element-title{
+       display: inline-block;
+       color: grey;
+       font-size: 18px;
+       font-weight: 700;
+     }
+     .mybutton{
+      display: block !important;
+    margin-top: 5px !important;}
+   }
+   .my-toggle-btn{
+    float: inline-end;
+    padding: 5px; 
+    transition: .4s;
+
+    margin-bottom: 3px;
+   }
+   .my-toggle-btn:hover{
+    background-color:#144872 ;
+    color: white !important;
+   }
+   @media (min-width:992px){
+    .my-toggle-btn{
+      display: none;
+    }
+   }
+   
+ </style>
+ <script>
+  function setTableDisplay(){
+    const myTable = document.getElementById("my-table-responsive")
+    if(myTable.style.display!="none"){
+      myTable.style.display = "none"
+    } else {
+        myTable.style.display = "table"
+    }
+    console.log(myTable)
+  }
+ </script>
+ <div class="container">
+     <div class="row">
+      <div class="go-back-button mt-3 mb-2 col-12">
+        <a href="/movements-main"><i class="bi bi-caret-left-fill"></i> Panel administrativo</a>
+    </div>
+         <div class="col-12 mt-3 col-lg-7">
+          
+              <div class="my-container">
+                <h3>Pagos en espera <a onclick="setTableDisplay()" class="my-toggle-btn" id="my-toggle-btn"><i class="bi bi-list"></i></a> </h3>
+                <div class="table-responsive" id="my-table-responsive">
+                    <table class="table">
+                      <thead class="thead-light table-title">
+                        <tr>
+                          <th scope="col">#</th>
+                          <th scope="col">Concepto</th>
+                          <th scope="col">Monto</th>
+                          <th scope="col">Fecha de registro</th>
+                          <th scope="col"></th>
+                        </tr>
+                      </thead>
+                    <tbody>
+                <% if(data) { %> <% for(var i=0;i<data.length;i++ ){ %>
+                    <tr class="table-element-container">
+                        <td class="table-element"><span class="responsive-element-title"> Indice: </span> <%= (i + 1) %></td>
+                        <td class="table-element"><span class="responsive-element-title"> Concepto:  </span> <%=  data[i].concept %></td>
+                        <td class="table-element"><span class="responsive-element-title"> Monto:  </span> <%=  data[i].amount %></td>
+                        <td class="table-element"><span class="responsive-element-title"> Fecha de registro:  </span> <%= data[i].registration_date %></td>
+                        <td class="table-element button-group mybuttongroup">
+                          <a class="btn btn-primary btn-sm mybutton" style="margin-bottom: 3px;"  href="/movements-main/change-status-finish/<%= data[i].id %>/pending"  >
+                            <i class="bi bi-check-lg" style="color: white; font-size: 18px !important; font-weight: 600;"></i>
+                          </a>
+                             <a type="button" class="btn btn-secondary btn-sm mybutton"
+                             href="/momements-main/update-pending/<%= data[i].id %>" style="margin-bottom: 3px;">
+                             <i class="bi bi-caret-up-fill" style="font-size: 18px;"></i>
+                           </a>
+                          <a href="/movements-main/delete-movement/<%= data[i].id %>/pending" style="margin-bottom: 3px;" type="button" 
+                            class="btn btn-danger btn-sm mybutton">
+                            <i class="bi bi-trash-fill" style="font-size: 18px; -webkit-text-stroke: 0px !important ;" ></i>
+                          </a>
+                        </td>
+                      </tr>
+                    
+                <% } %> <% } %>
+                            </tbody>
+                        </table>   
+              </div> 
+             </div>
+         </div>
+         <div class="col-12 mt-3 col-lg-5">
+            <div class="my-container">
+              <h3>Añadir pago a la lista</h3>
+              <form method="post" action="/movements-main/insert-await-list">
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Concepto</label>
+                  <input type="text" class="form-control" name="concept" id="exampleInputEmail1" required
+                  aria-describedby="emailHelp" placeholder="Concepto">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Monto</label>
+                    <input type="number" class="form-control" name="amount" required
+                     id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Monto">
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Añadir</button>
+              </form>
+            </div>
+          </div>
+    </div>
+ </div>
+
+
+<%- include("partials/_footer") %>

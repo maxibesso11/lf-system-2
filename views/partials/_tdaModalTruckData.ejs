@@ -1,0 +1,50 @@
+
+  
+<div class="modal fade" id="ModalTruckData<%=index%>" tabindex="-1" role="dialog" aria-labelledby="ModalTruckData<%=index%>" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Editar datos de la unidad</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form  style="padding: 10px;" method="post" action="/tda/trucks/update/<%= index %>">
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Dominio Principal</label>
+                  <input maxlength="10" value="<%= data.primary_domain %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Dominio Secundario</label>
+                  <input  maxlength="10" value="<%= data.secondary_domain %>" oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="secondary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Modelo Chasis</label>
+                  <input   maxlength="100" value="<%= data.truck_model %>" oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="truck_model"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                  <div class="form-group">
+                  <label  for="exampleInputEmail1">Modelo Secundario</label>
+                  <input  maxlength="100" value="<%= data.secondary_model %>" oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="secondary_model"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Chofer</label>
+                  <input  maxlength="200" value="<%= data.driver %>" oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="driver"
+                   id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nombre y cuil">
+                </div>
+                <br>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-primary">Guardar</button>
+                  </div>
+            </form>
+
+        </div>
+      </div>
+    </div>
+  </div>

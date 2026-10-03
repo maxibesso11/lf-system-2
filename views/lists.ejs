@@ -1,0 +1,60 @@
+<%- include("partials/_heater") -%>
+<style>
+    .myCard{
+        padding: 10px;
+        padding-bottom: 5px !important;
+
+        box-shadow: 0px 0px 9px 0px rgba(0,0,0,0.1);
+
+        border-radius: 5px;
+    }
+</style>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 col-md-6">
+            <h3>Listados activos</h3>
+            <br>
+            <div class="myCardContainer row">
+                <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                    %>
+                <div class="col-12 col-md-6 col-lg-4 mb-3" >
+                    <div class="myCard" style="height: 100%; ">
+                        <h4><%= data[i].list_name %></h4>
+                        <p style="margin-bottom: 0px !important;"><%= data[i].sucursal %></p>
+                        
+                        <% if(access_level==3){ %>
+                            <div class="mt-3 mb-3"  style="width: 100%; text-align: center;">
+                                <a class="btn btn-danger" oninput="this.value = this.value.toUpperCase()"  href="/available_list/delete/<%=data[i].list_id %>">Eliminar</a> 
+                            </div>
+                         <% } %>
+
+                    </div>
+                </div>
+                <% } %> <% } %>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <h3>Nuevo listado</h3>
+            <form  style="padding: 10px;" method="post" action="/available_list/save">
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Nombre</label>
+                  <input type="text" class="form-control" name="list_name" id="exampleInputEmail1"   required oninput="this.value = this.value.toUpperCase()"
+                  aria-describedby="emailHelp" placeholder="Nombre de usuario">
+                </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Sucursal</label>
+                    <select class="form-select" name="sucursal">
+                        <option value="Huinca Renanco">HUINCA RENANCO</option>
+                        <option value="Corrientes">CORRIENTES</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Añadir</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+
+<%- include("partials/_footer") -%>

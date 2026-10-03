@@ -1,0 +1,90 @@
+<script>
+  function call(myId){
+    var myCaList = document.getElementById("caDataList").innerHTML
+    var myCaListID = document.getElementById("caDataListID").innerHTML
+    var j  = undefined
+    var myCaArray = myCaList.split("+/+")
+    var myCaArrayID = myCaListID.split("+/+")
+
+    console.log(document.getElementById(myId).value)
+    for(var i=0;i<myCaArray.length;i++){
+      if(document.getElementById(myId).value == myCaArrayID[i] ){
+        console.log( document.getElementById(myId).value + "==" +  myCaArrayID[i] )
+        j = i
+      }
+    }
+    var myCarriageData = myCaArray[j].split("*/*")
+    console.log(document.getElementById("caOrigin" + myId))
+    document.getElementById("caOrigin" + myId).value = myCarriageData[1]
+    document.getElementById("caDestiny" + myId).value = myCarriageData[2]
+    document.getElementById("caClient" + myId).value = myCarriageData[3]
+
+
+  }
+</script>
+<style>
+  @media(min-width:768px){
+    #copyContainer{
+      display: none !important;
+    }
+    #copyBtn{
+      display: block !important;
+    }
+  }
+  #copyBtn{
+    display: none;
+  }
+  #copyTextArea{
+      display: block !important;
+      width: 100% !important;
+      resize: none;
+      overflow:hidden;
+      height: 120px;
+    box-shadow: rgba(0, 0, 0, 0.16) 1px 2px 4px !important; 
+    text-align:left; overflow:auto; 
+
+    }
+    #copyContainer{
+      align-items: center;
+    }
+</style> 
+
+ <div class="modal fade " id="avModalChangePosition<%=data.AVAILABLE_ID %>" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+     <div class="modal-dialog modal-dialog-centered " role="document">
+       <div class="modal-content">
+         <div class="modal-header">
+           <h5 class="modal-title" id="exampleModalLongTitle">Posiciones lista <%=lists_data.list_name %> </h5>
+           <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+             <span aria-hidden="true">&times;</span>
+           </button>
+         </div>
+         <div class="modal-body">
+                  <h6 style="padding: 10px;">Cambiar posicion a <%= data.full_name %></h6>
+                   <form method="post" action="/avControls/CP/<%=data.AVAILABLE_ID%>/<%= lists_data.list_id %> %>">
+                    <div class="form-row" style="padding: 10px; padding-bottom: 0px;">
+                      <div class="col-12">
+                        <div class="form-group">
+                            <label for="exampleInputEmail1">Nueva Posicion</label>
+                            <input class="form-control" name="new_position" type="number" value="<%=position + 1 %>" min="1" max="<%=length%>"/>
+                          </div>
+                      </div>
+                    </div>
+                  <br>
+
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+                      <button type="submit"  class="btn btn-primary">Guardar</button>
+                    </div>
+                  </form>
+                  
+                 <div id="copyContainer">
+                  <textarea readonly id="copyTextArea" >LA FORTALEZA CUIT: 30-71690208-7  CHOFER: <%= data.full_name %> <%= data.cuit%> PATENTES: <%= data.plates%>
+                  </textarea>
+                 </div>
+                 
+         </div>
+       </div>
+     </div>
+ </div>
+
+

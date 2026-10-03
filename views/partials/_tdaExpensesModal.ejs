@@ -1,0 +1,38 @@
+<div class="modal fade" id="ExpensesModal<%= index %>" tabindex="-1" role="dialog" aria-labelledby="ModalTruckData<%=index%>" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Consumos del servicio</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body row">
+            <% if (consumition) { %> <% for(var i = 0; i < consumition.length; i++) { 
+                %>
+                <div class="form-group col-4">
+                  <label  for="exampleInputEmail1">Concepto</label>
+                  <input disabled value="<%= consumition[i].consumition_concept %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                 <div class="form-group col-4">
+                  <label  for="exampleInputEmail1">Monto</label>
+                  <input disabled value="<%= consumition[i].consumition_amount %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                <div class="form-group col-4">
+                  <label  for="exampleInputEmail1">Proveedor</label>
+                  <input disabled value="<%= consumition[i].acount_name %>"  oninput="this.value = this.value.toUpperCase()" required type="text" class="form-control" name="primary_domain"
+                   id="exampleInputEmail1" aria-describedby="emailHelp">
+                </div>
+                <% } %> <% } %>
+            </div>
+                <br>
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  </div>
+
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,675 @@
+<%- include("partials/_heater") %>
+
+<script>
+  function onlyOne(checkbox) {
+    var checkboxes = document.getElementsByClassName("tgl-light")
+    console.log(checkboxes)
+   
+    for(var i=0;i<checkboxes.length;i++){
+      if(checkboxes[i]!==checkbox) checkboxes[i].checked = false
+    }
+}
+  function filterBoxStatus(){
+    var element = document.getElementById("filterbox")
+    if(element.style.display=="none"){
+      element.style.display = "block"
+    } else {
+      element.style.display = "none"
+    }
+  }
+
+</script>
+
+<style>
+  .pagination{
+    flex-wrap: wrap !important;
+  }
+  .myactive > a{
+    background-color: #17367F !important;
+    color: white !important;
+    font-weight: 500 !important;
+  }
+  
+  @media(min-width:992px) and (max-width:1400px){
+    .optionbtn{
+      width: 47%;
+    }
+    .complete-span{
+      padding: 0px;
+      float: none;
+    }
+  }
+</style>
+
+<style>
+  .card-title{
+   margin-top: 10px;
+  }
+    .card-margin {
+    margin-bottom: 1.875rem;
+}
+
+.card {
+    border: 0;
+    box-shadow: 0px 0px 10px 0px rgba(82, 63, 105, 0.1);
+    -webkit-box-shadow: 0px 0px 10px 0px rgba(82, 63, 105, 0.1);
+    -moz-box-shadow: 0px 0px 10px 0px rgba(82, 63, 105, 0.1);
+    -ms-box-shadow: 0px 0px 10px 0px rgba(82, 63, 105, 0.1);
+}
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #ffffff;
+    background-clip: border-box;
+    border: 1px solid #e6e4e9;
+    border-radius: 8px;
+}
+
+.card .card-header.no-border {
+    border: 0;
+}
+.card .card-header {
+    background: none;
+    padding: 0 0.9375rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+}
+.card-header:first-child {
+    border-radius: calc(8px - 1px) calc(8px - 1px) 0 0;
+}
+
+.widget-49 .widget-49-title-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #edf1fc;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-primary .widget-49-date-day {
+  color: #4e73e5;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-primary .widget-49-date-month {
+  color: #4e73e5;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #fcfcfd;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-secondary .widget-49-date-day {
+  color: #dde1e9;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-secondary .widget-49-date-month {
+  color: #dde1e9;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #e8faf8;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-success .widget-49-date-day {
+  color: #17d1bd;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-success .widget-49-date-month {
+  color: #17d1bd;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #ebf7ff;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-info .widget-49-date-day {
+  color: #36afff;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-info .widget-49-date-month {
+  color: #36afff;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: floralwhite;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-warning .widget-49-date-day {
+  color: #FFC868;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-warning .widget-49-date-month {
+  color: #FFC868;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #feeeef;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-danger .widget-49-date-day {
+  color: #F95062;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-danger .widget-49-date-month {
+  color: #F95062;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-light {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #fefeff;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-light .widget-49-date-day {
+  color: #f7f9fa;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-light .widget-49-date-month {
+  color: #f7f9fa;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-dark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #ebedee;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-dark .widget-49-date-day {
+  color: #394856;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-dark .widget-49-date-month {
+  color: #394856;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #f0fafb;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-base .widget-49-date-day {
+  color: #68CBD7;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-date-base .widget-49-date-month {
+  color: #68CBD7;
+  line-height: 1;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-meeting-info {
+  display: flex;
+  flex-direction: column;
+  margin-left: 1rem;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-meeting-info .widget-49-pro-title {
+  color: #3c4142;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.widget-49 .widget-49-title-wrapper .widget-49-meeting-info .widget-49-meeting-time {
+  color: #B1BAC5;
+  font-size: 15px;
+}
+
+.widget-49 .widget-49-meeting-points {
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: .5rem;
+}
+
+.widget-49 .widget-49-meeting-points .widget-49-meeting-item {
+  display: list-item;
+  color: #727686;
+}
+
+.widget-49 .widget-49-meeting-points .widget-49-meeting-item span {
+  margin-left: .5rem;
+}
+
+.widget-49 .widget-49-meeting-action {
+  text-align: right;
+}
+
+.widget-49 .widget-49-meeting-action a {
+  text-transform: uppercase;
+}
+
+main {
+    width: 50%;
+    margin: 50px auto;
+}
+
+/* Bootstrap 4 text input with search icon */
+
+.has-search .form-control {
+    padding-left: 2.375rem;
+}
+
+.has-search .form-control-feedback {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: 2.375rem;
+    height: 2.375rem;
+    line-height: 2.375rem;
+    text-align: center;
+    pointer-events: none;
+    color: #aaa;
+}
+
+
+
+</style>
+
+<style>
+  .clean-btn{
+    float:inline-end; 
+    display: inline-block;
+     background-color: #6c757d; 
+     border: none;
+      padding: 8px; 
+      font-size: 18px;
+      transition: .2s;
+      color: white;
+  }
+  .clean-btn:hover{
+    color: white;
+    background-color:#36afff;
+  }
+  .filter-btn{
+    float: inline-end;
+     background-color: #6c757d;
+     color: white !important;
+     border: none;
+     border-radius: 2px;
+     font-size: 20px;
+     transition: .2s;
+     padding: 3px;
+     padding-left: 5px;
+     padding-right: 5px;
+  }
+  .filter-btn:hover{
+    background-color:#36afff;
+  }
+  .filter-by-box{
+    display: none;
+  }
+  .checkbox-wrapper-6 .tgl {
+    display: none;
+  }
+  .checkbox-wrapper-6 .tgl,
+  .checkbox-wrapper-6 .tgl:after,
+  .checkbox-wrapper-6 .tgl:before,
+  .checkbox-wrapper-6 .tgl *,
+  .checkbox-wrapper-6 .tgl *:after,
+  .checkbox-wrapper-6 .tgl *:before,
+  .checkbox-wrapper-6 .tgl + .tgl-btn {
+    box-sizing: border-box;
+  }
+  .checkbox-wrapper-6 .tgl::-moz-selection,
+  .checkbox-wrapper-6 .tgl:after::-moz-selection,
+  .checkbox-wrapper-6 .tgl:before::-moz-selection,
+  .checkbox-wrapper-6 .tgl *::-moz-selection,
+  .checkbox-wrapper-6 .tgl *:after::-moz-selection,
+  .checkbox-wrapper-6 .tgl *:before::-moz-selection,
+  .checkbox-wrapper-6 .tgl + .tgl-btn::-moz-selection,
+  .checkbox-wrapper-6 .tgl::selection,
+  .checkbox-wrapper-6 .tgl:after::selection,
+  .checkbox-wrapper-6 .tgl:before::selection,
+  .checkbox-wrapper-6 .tgl *::selection,
+  .checkbox-wrapper-6 .tgl *:after::selection,
+  .checkbox-wrapper-6 .tgl *:before::selection,
+  .checkbox-wrapper-6 .tgl + .tgl-btn::selection {
+    background: none;
+  }
+  .checkbox-wrapper-6 .tgl + .tgl-btn {
+    outline: 0;
+    display: block;
+    width: 4em;
+    height: 2em;
+    position: relative;
+    cursor: pointer;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+  }
+  .checkbox-wrapper-6 .tgl + .tgl-btn:after,
+  .checkbox-wrapper-6 .tgl + .tgl-btn:before {
+    position: relative;
+    display: block;
+    content: "";
+    width: 50%;
+    height: 100%;
+  }
+  .checkbox-wrapper-6 .tgl + .tgl-btn:after {
+    left: 0;
+  }
+  .checkbox-wrapper-6 .tgl + .tgl-btn:before {
+    display: none;
+  }
+  .checkbox-wrapper-6 .tgl:checked + .tgl-btn:after {
+    left: 50%;
+  }
+
+  .checkbox-wrapper-6 .tgl-light + .tgl-btn {
+    background: #f0f0f0;
+    border-radius: 2em;
+    padding: 2px;
+    transition: all 0.4s ease;
+  }
+  .checkbox-wrapper-6 .tgl-light + .tgl-btn:after {
+    border-radius: 50%;
+    background: #fff;
+    transition: all 0.2s ease;
+  }
+  .checkbox-wrapper-6 .tgl-light:checked + .tgl-btn {
+    background: #9FD6AE;
+  }
+</style>
+
+<div class="container mt-3">
+    <div class="container">
+      <div class="row mb-3">
+        <div class="col-12">
+         <form method="get" action="/ascarriage/search">
+                <div class="input-group">
+                  <input type="text" name="search" class="form-control" placeholder="Buscar en Cargas Asignadas">
+                  <div class="input-group-append">
+                    <button class="btn btn-secondary" type="submit">
+                      <i class="bi bi-search"></i>
+                    </button>
+                  </div>
+                </div>
+          <div class="filter-contain mt-3 mb-3">
+            <span class=" h5">Buscar por</span>
+            <a class="filter-btn" onclick="filterBoxStatus()">
+              <i class="bi bi-caret-down-fill"></i>
+            </a>
+          </div>
+           <div class="filter-by-box" id="filterbox">
+              <fieldset>
+                  
+                <div class="form-group mt-2" style="display: inline-block;">
+                <div class="form-check form-switch" style="display: inline-block !important;">
+                    <div class="checkbox-wrapper-6">
+                        <input class="tgl tgl-light" name="full_name" id="cb1-6" type="checkbox" onclick="onlyOne(this)"/>
+                        <label class="tgl-btn" for="cb1-6"></label>
+                    </div>
+                </div>
+                <label style="display: inline-block; float: inline-start; font-size: 18px; margin-left: 3px;">Transportista</label>
+                  
+              </div>
+            <div class="form-group" style="display: inline-block; margin-left: 5px;">
+              <div class="form-check form-switch" style="display: inline-block !important;">
+                  <div class="checkbox-wrapper-6">
+                      <input class="tgl tgl-light" name="carriage_name" id="cb2-6" type="checkbox" onclick="onlyOne(this)"/>
+                      <label class="tgl-btn" for="cb2-6"></label>
+                  </div>
+              </div>
+              <label style="display: inline-block; float: inline-start; font-size: 18px; margin-left: 3px;">Carga</label>
+          </div>
+          <div class="form-group" style="display: inline-block; margin-left: 5px;">
+            <div class="form-check form-switch" style="display: inline-block !important;">
+                <div class="checkbox-wrapper-6">
+                    <input class="tgl tgl-light" type="checkbox"   name="status" id="cb3-6"  onclick="onlyOne(this)"/>
+                    <label class="tgl-btn" for="cb3-6"></label>
+                </div>
+            </div>
+            <label style="display: inline-block; float: inline-start; font-size: 18px; margin-left: 3px;">Estado</label>
+        </div>
+        <div class="form-group" style="display: inline-block; margin-left: 5px;">
+          <div class="form-check form-switch" style="display: inline-block !important;">
+              <div class="checkbox-wrapper-6">
+                  <input class="tgl tgl-light " name="destiny" id="cb4-6" type="checkbox" onclick="onlyOne(this)"/>
+                  <label class="tgl-btn" for="cb4-6"></label>
+              </div>
+          </div>
+          <label style="display: inline-block; float: inline-start; font-size: 18px; margin-left: 3px;">Destino</label>
+      
+        </div>
+        <a href="/ascarriage" class="btn clean-btn">
+          Limpiar
+        </a>
+      </fieldset>
+
+           </div>
+         </form>
+        </div>
+         
+       </div>
+    </div>
+    <div class="row">
+        <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+            %>
+        <div class="col-lg-3">
+            <div class="card card-margin">
+                <div class="card-header no-border">
+                    <h5 class="card-title"><%=data[i].full_name  %></h5>
+                </div>
+                <div class="card-body pt-0">
+                    <div class="widget-49">
+                        <div  class="widget-49-title-wrapper">
+                            <% if (data[i].status=="Pendiente") { %>
+                            <div  class="widget-49-date-primary"  >
+                                <span class="widget-49-date-day"><%=data[i].date_added  %></span>
+                                <span class="widget-49-date-month"><%=data[i].date_added_month  %></span>
+                            </div>
+
+                            <% } else { %>
+                                <div  class="widget-49-date-success"  >
+                                    <span class="widget-49-date-day"><%=data[i].date_added  %></span>
+                                    <span class="widget-49-date-month"> <%=data[i].date_added_month %> </span>
+                                </div>
+                            <% }  %>
+                            <div class="widget-49-meeting-info">
+                                <span class="widget-49-pro-title"><%=data[i].carriage_name  %></span>
+                                <span class="widget-49-meeting-time"> <%=data[i].status %> </span>
+                            </div>
+                        </div>
+                        <ul style=" list-style-type: none;"  class="widget-49-meeting-points">
+                            <li class="widget-49-meeting-item"><span>ORIGEN: <%=data[i].origin  %></span></li>
+                            <li class="widget-49-meeting-item"><span>DESTINO: <%=data[i].destiny  %></span></li>
+                            
+                        </ul>
+                        <% if (data[i].status=="Pendiente") { %>
+
+                        <div class="widget-49-meeting-action">
+                          <a class="btn btn-sm btn-primary optionbtn"  onclick="getCarriageData('<%=data[i].id%>')" data-bs-target="#ModalUpdateAs<%=data[i].id %>" data-bs-toggle="modal" style="color: white; font-size: 18px; float: inline-start;"><i class="bi bi-pencil"></i></a>
+                          <a class="btn btn-sm btn-danger  optionbtn" href="/ascarriage/delete/<%=data[i].id%>/<%=page%>" style="color: white; font-size: 18px; float: inline-start; margin-left: 3px;"><i class="bi bi-trash"></i></a>  
+                          <a href="/ascarriage/changestatus/<%= data[i].id %>/complete/<%=page%>"  style="color:#112F3A;font-weight: 500;"
+                                class="btn btn-sm btn-flash-border-primary complete-span">Marcar como completa</a>
+                        </div>
+                        <% } else { %>
+                            <div class="widget-49-meeting-action">
+                                <a href="/ascarriage/changestatus/<%= data[i].id %>/pendiente/<%=page%>" 
+                                    class="btn btn-sm btn-flash-border-primary" style="color:#971623;font-weight: 500;">Marcar como pendiente</a>
+                            </div>
+                        <% }  %>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } %> <% } %>
+
+    </div>
+    </div>
+
+              
+        <nav aria-label="...">
+                    <ul class="pagination pagination-md" style="justify-content: center;">
+                      <% if(page  > 0) { %>
+                      <li class="page-item mt-1" >
+                        <a class="page-link " style="color: #17367F;font-weight: 500;" href="/ascarriage/<%= page - 1  %>">Anterior</a>
+                      </li>
+                      <% } else { %>
+                        <li class="page-item mt-1" >
+                          <a class="page-link"style="color: #17367F;font-weight: 500;" href="/ascarriage/<%= page  %>">Anterior</a>
+                        </li>
+                      <% } %>
+                      
+                      <% for (var i=0;i<rows_length;i++) { %>
+                        <% if(page==i) { %>
+                          <li class=" myactive page-item mt-1 "><a class="page-link" href="/ascarriage/<%=i%>"><%=i + 1%></a></li>
+                        <% } else { %>
+                      <li class="page-item mt-1" ><a class="page-link" style="color: #17367F;font-weight: 500;" href="/ascarriage/<%=i%>"><%=i + 1%></a></li></li>
+                        <% } %>
+                      <% } %>
+                      <% if (page + 1 == rows_length ) { %>
+                      <li class="page-item mt-1">
+                        <a class="page-link" style="color: #17367F;font-weight: 500;" href="/ascarriage/<%= page %>">Siguiente</a>
+                      </li>
+                      <% } else { %>
+                         <li class="page-item mt-1">
+                        <a class="page-link" style="color: #17367F;font-weight: 500;" href="/ascarriage/<%= page+1 %>">Siguiente</a>
+                      </li>
+                      <% } %>
+                    </ul>
+                  </nav>
+
+    <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+      %>       
+      <%- include("partials/_asEditModal",{index:data[i].id,page:page})%>
+    <% } %> <% } %>
+
+   
+  <script>
+      function getCarriageData(element){
+      var caHtmlList = ""
+       fetch('/carriage/get')
+     .then(response => response.json())
+     .then((data)=>{
+       for(var i=0;i<data.length;i++){
+          console.log(data[i])
+           caHtmlList = caHtmlList + "<option value=" + data[i].carriage_id+">" + data[i].carriage_name + "</option>"
+       }
+       document.getElementById("carriages-form-" + element).innerHTML = caHtmlList
+      });
+    };
+  </script>
+        
+    
+
+
+<%- include("partials/_footer") %>

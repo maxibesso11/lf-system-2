@@ -1,0 +1,37 @@
+<%- include("partials/_heater") %>
+
+<script>
+      function sendNotificationError(){
+      
+     fetch('/err/post',{
+        method: 'POST',
+        headers:{
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body:new URLSearchParams({
+            err:'<%=err%>'
+        })
+        })
+   .then((data)=>{
+        console.log("Send")
+      })
+    }
+    sendNotificationError();
+</script>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex align-items-center p-3 my-3 text-white rounded shadow-sm" style="background-color: #971623;">
+                <div class="lh-1">
+          
+                  <h1 class="h4 mb-0 text-white lh-1 mb-2">Error inesperado</h1>
+                <small>Ha ocurrido un error inesperado, estamos trabajando para solucionarlo... </small>
+                </div>
+          
+              </div>
+        </div>
+    </div>
+</div>
+
+<%- include("partials/_footer") %>

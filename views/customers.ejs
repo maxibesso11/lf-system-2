@@ -1,0 +1,90 @@
+<%- include("partials/_heater")  %>
+<div class="container">
+    <div class="row mt-5">
+    <div class="col-md-7">
+        <table class="table table-dark table-bordered table-hover">
+            <thead>
+              <tr>
+                <td>n°</td>
+                <td>Name</td>
+                <td>Address</td>
+                <td>Phone</td>
+                <td>City</td>
+                <td>Company</td>
+                <td>Cuit</td>
+                <td>Date</td>
+                <td>Actions</td>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+              %>
+              <tr>
+                <td><%= (i + 1) %></td>
+                <td><%= data[i].name %></td>
+                <td><%= data[i].adress %></td>
+                <td><%= data[i].phone %></td>
+                <td><%= data[i].city %></td>
+                <td><%= data[i].company_name %></td>
+                <td><%= data[i].cuit %></td>
+                <td><%= data[i].register_date %></td>
+
+                <td class="d-flex gap-2">
+                  <a href="/update/<%= data[i].id %>" class="btn btn-info">
+                    Edit
+                  </a>
+                  <a href="/delete/<%= data[i].id %>" class="btn btn-danger">
+                    Delete
+                  </a>
+                </td>
+              </tr>
+              <% } %> <% } %>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-body">
+                <form action="/send" method="post">
+                    <a></a>
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Name" class="form-control"/>
+                    </div>
+                    <div class="form-group">
+                        <br>
+                        <input type="text" name="company_name" placeholder="company name" class="form-control"/>
+                    </div>
+                    <div class="form-group">
+                        <br>
+                        <input type="text" name="adress" placeholder="adress" class="form-control"/>
+                    </div>
+                    <div class="form-group">
+                        <br>
+                        <input type="text" name="city" placeholder="city" class="form-control"/>
+                    </div>
+                    <div class="form-group"></div>
+                        <br>
+                        <input type="text" name="avaible_for" placeholder="avaible for" class="form-control"/>
+                    <div class="form-group">
+                        <br>
+                        <input type="text" name="cuit" placeholder="cuit" class="form-control"/>
+                    </div>
+                    <div class="form-group">
+                        <br>
+                        <input type="text" name="phone" placeholder="phone number" class="form-control"/>
+                    </div>
+                    <br>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    
+                </form>
+            </div>
+        </div>
+
+        </div>
+    </div>
+
+    </div>
+
+
+<%- include("partials/_footer")  %>
+

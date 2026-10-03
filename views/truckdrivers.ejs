@@ -1,0 +1,381 @@
+<%- include("partials/_heater") %>
+<style>
+  .pagination{
+    flex-wrap: wrap !important;
+  }
+  .myactive > a{
+    background-color: #17367F !important;
+    color: white !important;
+    font-weight: 500 !important;
+  }
+    .modal-open{
+        padding-right: 0px !important;
+    }
+    .mybutton{
+      margin-top: 3px !important;
+
+    }
+    @media (max-width:992px){
+        .mybuttongroup{
+            margin-top: 5px;
+            display: flex;
+        justify-content: center;
+
+        }
+        .mybutton{
+          margin: 2px !important;  
+          padding-left: 15px;
+            padding-right: 15px;
+            margin-left: 5px;
+        }
+    }
+
+    @media (max-width:768px){
+      #copyBtn{
+        display: none;
+      }
+      #copyTextArea{
+      display: block !important;
+      width: 100% !important;
+      resize: none;
+      overflow:hidden;
+      height: 80px;
+    text-align:left; overflow:auto; 
+      color: #212529;
+      border: none;
+      transition: .1s;
+      border: 0px solid rgba(0,0,0,.125);
+
+    }
+    #copyTextArea:hover{
+      border: 2px solid rgba(0,0,0,.125);
+    }
+    #copyContainer{
+      padding: 0px 15px;
+      align-items: center;
+      display: block !important;
+    }
+    }
+
+    @media (min-width: 768px) {
+        .mybuttongroup{
+            float: right;
+        }
+        }
+        
+    @media (max-width:1200px){
+      #modalDeleteBtn{
+          margin-top: 2px ;
+        }
+    }
+
+   
+</style>
+
+<style>
+    .clean-btn{
+      float:inline-end; 
+      display: inline-block;
+       background-color: #6c757d; 
+       border: none;
+        padding: 8px; 
+        font-size: 18px;
+        transition: .2s;
+        color: white;
+    }
+    .clean-btn:hover{
+      color: white;
+      background-color:#36afff;
+    }
+    .filter-btn{
+      float: inline-end;
+       background-color: #6c757d;
+       color: white !important;
+       border: none;
+       border-radius: 2px;
+       font-size: 20px;
+       transition: .2s;
+       padding: 3px;
+       padding-left: 5px;
+       padding-right: 5px;
+    }
+    .filter-btn:hover{
+      background-color:#36afff;
+    }
+    .filter-by-box{
+      display: none;
+    }
+    .checkbox-wrapper-6 .tgl {
+      display: none;
+    }
+    .checkbox-wrapper-6 .tgl,
+    .checkbox-wrapper-6 .tgl:after,
+    .checkbox-wrapper-6 .tgl:before,
+    .checkbox-wrapper-6 .tgl *,
+    .checkbox-wrapper-6 .tgl *:after,
+    .checkbox-wrapper-6 .tgl *:before,
+    .checkbox-wrapper-6 .tgl + .tgl-btn {
+      box-sizing: border-box;
+    }
+    .checkbox-wrapper-6 .tgl::-moz-selection,
+    .checkbox-wrapper-6 .tgl:after::-moz-selection,
+    .checkbox-wrapper-6 .tgl:before::-moz-selection,
+    .checkbox-wrapper-6 .tgl *::-moz-selection,
+    .checkbox-wrapper-6 .tgl *:after::-moz-selection,
+    .checkbox-wrapper-6 .tgl *:before::-moz-selection,
+    .checkbox-wrapper-6 .tgl + .tgl-btn::-moz-selection,
+    .checkbox-wrapper-6 .tgl::selection,
+    .checkbox-wrapper-6 .tgl:after::selection,
+    .checkbox-wrapper-6 .tgl:before::selection,
+    .checkbox-wrapper-6 .tgl *::selection,
+    .checkbox-wrapper-6 .tgl *:after::selection,
+    .checkbox-wrapper-6 .tgl *:before::selection,
+    .checkbox-wrapper-6 .tgl + .tgl-btn::selection {
+      background: none;
+    }
+    .checkbox-wrapper-6 .tgl + .tgl-btn {
+      outline: 0;
+      display: block;
+      width: 4em;
+      height: 2em;
+      position: relative;
+      cursor: pointer;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+          -ms-user-select: none;
+              user-select: none;
+    }
+    .checkbox-wrapper-6 .tgl + .tgl-btn:after,
+    .checkbox-wrapper-6 .tgl + .tgl-btn:before {
+      position: relative;
+      display: block;
+      content: "";
+      width: 50%;
+      height: 100%;
+    }
+    .checkbox-wrapper-6 .tgl + .tgl-btn:after {
+      left: 0;
+    }
+    .checkbox-wrapper-6 .tgl + .tgl-btn:before {
+      display: none;
+    }
+    .checkbox-wrapper-6 .tgl:checked + .tgl-btn:after {
+      left: 50%;
+    }
+  
+    .checkbox-wrapper-6 .tgl-light + .tgl-btn {
+      background: #f0f0f0;
+      border-radius: 2em;
+      padding: 2px;
+      transition: all 0.4s ease;
+    }
+    .checkbox-wrapper-6 .tgl-light + .tgl-btn:after {
+      border-radius: 50%;
+      background: #fff;
+      transition: all 0.2s ease;
+    }
+    .checkbox-wrapper-6 .tgl-light:checked + .tgl-btn {
+      background: #9FD6AE;
+    }
+  </style>
+
+<script>
+    function CopyShort(id){
+    const TextAreaId = "textAreaShort" + id
+    const text_to_copy= document.getElementById(TextAreaId).innerHTML;
+    if (!navigator.clipboard){
+    // use old commandExec() way
+} else{
+    navigator.clipboard.writeText(text_to_copy).then(
+        function(){
+        })
+      .catch(
+         function() {
+            alert("err"); 
+      });
+} }
+function onlyOne(checkbox) {
+    var checkboxes = document.getElementsByClassName("tgl-light")
+ 
+    for(var i=0;i<checkboxes.length;i++){
+      if(checkboxes[i]!==checkbox) {
+        checkboxes[i].checked = false
+      } 
+    }
+    if(checkbox.name=="scalableSearch"){
+      document.getElementById("searchInput").value = "Escalable"
+    } 
+}
+  function filterBoxStatus(){
+    var element = document.getElementById("filterbox")
+    if(element.style.display=="none"){
+      element.style.display = "block"
+    } else {
+      element.style.display = "none"
+    }
+  }
+
+</script>
+
+<div class="container">
+    <div class="row">
+        <%- include("partials/_tdModalNew",{page:page}) %>
+        <div class="col-12">
+          <div class="p-3" style="background-color: #17367F; border-radius: 3px; color: white;">
+            <h4 style="display: inline-block;">Listado de Transportistas</h4>
+            <a class="heater-btn"  data-bs-toggle="modal" data-bs-target="#exampleModalCenter" > Registrar Transportista</a>
+          </div>
+        </div>
+        <div class="col-12 mt-3">
+            <form method="get" action="/tdcontrols/search">
+                <div class="input-group">
+                  <input type="text" name="search" class="form-control" id="searchInput" placeholder="Buscar transportista">
+                  <div class="input-group-append">
+                    <button class="btn btn-secondary" type="submit">
+                      <i class="bi bi-search"></i>
+                    </button>
+                  </div>
+                </div>
+          <div class="filter-contain mt-3 mb-3">
+            <span class=" h5">Buscar por</span>
+            <a class="filter-btn" onclick="filterBoxStatus()">
+              <i class="bi bi-caret-down-fill"></i>
+            </a>
+          </div>
+           <div class="filter-by-box" id="filterbox">
+              <fieldset>
+                  
+                <div class="form-group mt-2" style="display: inline-block;">
+                <div class="form-check form-switch" style="display: inline-block !important;">
+                    <div class="checkbox-wrapper-6">
+                        <input class="tgl tgl-light" name="full_name" id="cb1-6" type="checkbox" onclick="onlyOne(this)"/>
+                        <label class="tgl-btn" for="cb1-6"></label>
+                    </div>
+                </div>
+                <label style="display: inline-block; float: inline-start; font-size: 18px; margin-left: 3px;">Nombre</label>
+                  
+              </div>
+            <div class="form-group" style="display: inline-block; margin-left: 5px;">
+              <div class="form-check form-switch" style="display: inline-block !important;">
+                  <div class="checkbox-wrapper-6">
+                      <input class="tgl tgl-light" name="company_name" id="cb2-6" type="checkbox" onclick="onlyOne(this)"/>
+                      <label class="tgl-btn" for="cb2-6"></label>
+                  </div>
+              </div>
+              <label style="display: inline-block; float: inline-start; font-size: 18px; margin-left: 3px;">Firma</label>
+          </div>
+          <div class="form-group" style="display: inline-block; margin-left: 5px;">
+            <div class="form-check form-switch" style="display: inline-block !important;">
+                <div class="checkbox-wrapper-6">
+                    <input class="tgl tgl-light" type="checkbox"   name="direction" id="cb3-6"  onclick="onlyOne(this)"/>
+                    <label class="tgl-btn" for="cb3-6"></label>
+                </div>
+            </div>
+            <label style="display: inline-block; float: inline-start; font-size: 18px; margin-left: 3px;">Localidad</label>
+        </div>
+        <div class="form-group" style="display: inline-block; margin-left: 5px;">
+          <div class="form-check form-switch" style="display: inline-block !important;">
+              <div class="checkbox-wrapper-6">
+                  <input class="tgl tgl-light" type="checkbox"   name="scalableSearch" id="cb4-6"  onclick="onlyOne(this)"/>
+                  <label class="tgl-btn" for="cb4-6"></label>
+              </div>
+          </div>
+          <label style="display: inline-block; float: inline-start; font-size: 18px; margin-left: 3px;">Escalable</label>
+      </div>
+       
+        <a href="/truckdrivers" class="btn clean-btn">
+          Limpiar
+        </a>
+      </fieldset>
+
+           </div>
+         </form>
+        </div>
+         
+             
+        </div>
+        <div class="col-12">
+            <br>
+                <ul class="list-group table-responsive ">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre completo</th>
+                                <th scope="col">Firma</th>
+                                <th scope="col">Localidad</th>
+                                <th scope="col"></th>
+                              </tr>
+                        </thead>
+                        <tbody>
+                    <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                        %>
+                        <tr>
+                            <th scope="row"> <%= data[i].full_name %></th>
+                            <td> <%= data[i].company_name %> </td>
+                            <td> <%= data[i].adress %>  </td>
+                            <td>
+                              <div class="button-group mybuttongroup" >
+                                  <button type="button" id="copyBtn" class="btn  btn-secondary mybutton" onclick="CopyShort(<%=i%>)">Copiar datos</button>
+                                  <button type="button" class="btn  btn-secondary mybutton" data-bs-toggle="modal" data-bs-target="#ModalData<%=i%>">Ver</button>                         
+                                  <button class="btn btn-secondary mybutton" data-bs-toggle="modal" data-bs-target="#ModalUpdate<%=i%>">Editar</button>
+                                
+                                 <% if(access_level==3) { %>
+                                  <button type="button" data-bs-toggle="modal" data-bs-target="#ModalDelete<%=i%>" class="btn btn-danger mybutton" id="modalDeleteBtn">Eliminar</button>
+                                 <% } %>
+                                </div>
+                            </td>
+                          </tr>
+                        <% } %> <% } %>
+                    </tbody>
+                    </table>
+                </ul>
+
+                <nav aria-label="...">
+                    <ul class="pagination pagination-md" style="justify-content: center;">
+                      <% if(page  > 0) { %>
+                      <li class="page-item mt-1">
+                        <a class="page-link" href="/truckdrivers/<%= page - 1  %>" style="color: #17367F;font-weight: 500;">Anterior</a>
+                      </li>
+                      <% } else { %>
+                        <li class="page-item mt-1">
+                          <a class="page-link" href="/truckdrivers/<%= page  %>" style="color: #17367F;font-weight: 500;">Anterior</a>
+                        </li>
+                      <% } %>
+                      
+                      <% for (var i=0;i<rows_length;i++) { %>
+                        <% if(page==i) { %>
+                          <li class="page-item mt-1 myactive"><a class="page-link" href="/truckdrivers/<%=i%>"><%=i + 1%></a></li>
+                        <% } else { %>
+                      <li class="page-item mt-1"><a class="page-link" href="/truckdrivers/<%=i%>" style="color: #17367F;font-weight: 500;"><%=i + 1%></a></li></li>
+                        <% } %>
+                      <% } %>
+                      <% if (page + 1 == rows_length ) { %>
+                      <li class="page-item mt-1">
+                        <a class="page-link" href="/truckdrivers/<%= page %>" style="color: #17367F;font-weight: 500;">Siguiente</a>
+                      </li>
+                      <% } else { %>
+                         <li class="page-item mt-1">
+                        <a class="page-link" href="/truckdrivers/<%= page+1 %>" style="color: #17367F;font-weight: 500;">Siguiente</a>
+                      </li>
+                      <% } %>
+                    </ul>
+                  </nav>
+        </div>
+    </div>
+</div>
+
+        
+<% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+    %>
+    
+<%- include("partials/_tdModalEdit",{data:data[i],edit:true,index:i,page:page}) %> 
+<%- include("partials/_tdModalData",{data:data[i],edit:true,index:i}) %> 
+<%- include("partials/_textToCopy",{index:i,data:data[i]}) %> 
+<%- include("partials/_tdModalDelete",{data:data[i],index:i,page:page}) %> 
+
+
+
+<% } %> <% } %>
+
+
+<%- include("partials/_footer") %>

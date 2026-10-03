@@ -1,0 +1,38 @@
+<%- include("partials/_heater")%>
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <form  style="padding: 10px;" method="post" action="/tdcontrols/update/<%=%>">
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Nombre completo</label>
+                  <input type="text" class="form-control" name="full_name" required id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nombre y apellido">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Email</label>
+                    <input type="email" class="form-control" name="email" required id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Direccion de Correo">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Numero de telefono</label>
+                    <input type="text" class="form-control" name="phone_number" required id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Telefono">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">CUIT</label>
+                    <input type="text" class="form-control" name="cuit" required id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Cuit">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Direccion</label>
+                    <input type="text" class="form-control" name="adress" required id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Domicilio - Ciudad">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Patentes</label>
+                    <input type="text" class="form-control" name="plates" required id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Patentes (Con especificacion)">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Firma</label>
+                    <input type="text" class="form-control" name="company_name" required id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nombre de la firma">
+                  </div>
+                </form>
+        </div>
+    </div>
+</div>
+<%- include("partials/_footer")%>

@@ -1,0 +1,289 @@
+<%- include("partials/_heater") %>
+
+
+
+
+<script>
+   function CopyShort1(id){
+  const TextAreaId = "textAreaShort" + id
+  const text_to_copy= document.getElementById(TextAreaId).innerHTML;
+  document.getElementById("inputCopy").value = text_to_copy
+  
+  if (!navigator.clipboard){
+  // use old commandExec() way
+} else{
+  navigator.clipboard.writeText(text_to_copy).then(
+      function(){
+      })
+    .catch(
+       function() {
+          alert("err"); 
+    });
+} }
+</script>
+
+
+<style>
+          .mybutton{
+            margin-bottom: 1px;
+        }
+   @media (max-width:992px){
+        .mybutton {
+            display:block !important;
+            margin-bottom: 10px;
+        }
+        .mybutton-success{
+          width: 100%;
+        }
+    }
+    @media (min-width: 992px) {
+        .mybutton-success{
+          margin-left: 8px;;
+        }
+        }
+        
+  i {
+			-webkit-text-stroke: 1px ;
+		}
+
+    .nav-link.active{
+      background-color:#17367F  !important;
+    }
+    .nav-link:hover{
+      color: white !important;
+      background-color:#17367F ;
+      transition: 0.4s;
+    }
+    #pills-home-tab{
+      border-radius: 0px;
+    } 
+    #pills-profile-tab{
+      border-radius: 0px;
+    }
+</style>
+
+<style>
+  .responsive-element-title{
+    display: none;
+  }
+  @media all and (max-width: 992px) {
+    .table-title{
+      display: none !important;
+    }
+    .table-element-container {
+      margin-top: 10px;
+        display: inline-block;
+        width: 100%;
+        padding: 15px !important;
+    box-shadow: rgba(0, 0, 0, 0.16) 1px 2px 4px !important; 
+    }
+    .table-element{
+      margin-top: 0px !important;
+      font-weight: 700;
+      font-size: 18px;
+      display: block;
+      text-align: center;
+      border: none !important;
+    }
+    .responsive-element-title{
+      display: inline-block;
+      color: grey;
+      font-size: 18px;
+      font-weight: 700;
+    }
+  }
+</style>
+
+
+<div class="container">
+    <div class="row">
+
+         
+       
+        <div class="col-12">
+          <%- include("partials/_avModalNew") %>
+
+          <div class="p-3" style="background-color: #17367F; border-radius: 3px; color: white;">
+            <h4 style="display: inline-block;">Disponibles</h4>
+            <a class="heater-btn"  data-bs-toggle="modal" data-bs-target="#avModalNew" > Agregar camion a la lista</a>
+          </div>
+        </div>
+        <div class="col-12">
+
+            <ul class="nav nav-pills mb-3 mt-2" id="pills-tab" role="tablist">
+              <% for(var i=0;i<lists.length;i++){%>
+                  <li class="nav-item m-1">
+                    <a class="nav-link" id="pills-<%= i %>-tab" onclick="changeCookie(<%=i%>)" style="font-size: 18px; font-weight: 500;" data-toggle="pill" role="tab" aria-controls="pills-home" aria-selected="true"><%= lists[i].list_name%></a>
+                  </li>
+              <% }%>
+            </ul>
+
+              <div class="tab-content" id="pills-tabContent">
+                  <% if (lists) { %> <% for(var i = 0; i < lists.length; i++) { %>
+                  <div class="tab-pane fade"  id="pills-<%=i%>" role="tabpanel" aria-labelledby="pills-<%=i%>-tab">
+                    <h3 class="pt-2 pb-2" style="color:white;text-align: center; background-color: #6c757d;"><%= lists[i].list_name %></h3>
+                    <ul class="list-group">
+                      <div class="table-responsive">
+                      <table class="table">
+                        <thead class="thead-light table-title">
+                          <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Transportista</th>
+                            <th scope="col">Fecha de registro</th>
+                            <th scope="col">Nota</th>
+                            <th scope="col"></th>
+                          </tr>
+                        </thead>
+                      <tbody>    
+                        <% for(var j=0;j<lists[i].content.length;j++){ %>
+                          
+                          <tr class="table-element-container">
+                              <td class="table-element"><span class="responsive-element-title" style="font-weight: 500; !important">
+                                 Posicion:  </span> <%= (j + 1) %>
+                                 <button type="button" style="color: #6c757d; font-size: 15px;" class="btn  btn-sm  border-none"  onclick="getCarriageData(<%= lists[i].content[j].AVAILABLE_ID %>)"
+                                  data-bs-toggle="modal"  data-bs-target="#avModalChangePosition<%= lists[i].content[j].AVAILABLE_ID %>" >
+                                  <i style="font-weight: 700;" class="bi bi-arrow-down-up"></i>
+                                  </button>
+                                  <% if(lists[i].content[j].EXTRA_NOTE==null){ %>
+                                   <button type="button" style="color: #6c757d; font-size: 15px;" class="btn  btn-sm  border-none"  onclick="getCarriageData(<%= lists[i].content[j].AVAILABLE_ID %>)"
+                                  data-bs-toggle="modal"  data-bs-target="#avModalMessageNew<%= lists[i].content[j].AVAILABLE_ID %>" >
+                                 <i style="color: #6c757d; font-weight: 700;" class="bi bi-info-circle"></i>
+                                  </button>
+                                  <% } else { %>
+                                    <button type="button" style="color: #6c757d; font-size: 15px;" class="btn  btn-sm  border-none"  onclick="getCarriageData(<%= lists[i].content[j].AVAILABLE_ID %>)"
+                                  data-bs-toggle="modal"  data-bs-target="#avModalMessage<%= lists[i].content[j].AVAILABLE_ID %>" >
+                                 <i style="color: red; font-weight: 700;" class="bi bi-info-circle"></i>
+                                  </button>
+                                  <% } %>
+                               </td>
+                              <td class="table-element"><span class="responsive-element-title"> Transportista:  </span> <%=  lists[i].content[j].full_name %></td>
+                              <td class="table-element"><span class="responsive-element-title"> Fecha de registro:  </span> <%=lists[i].content[j].myDate %></td>
+                              <td class="table-element"><span class="responsive-element-title"> Nota:  </span> <%= lists[i].content[j].note %></td>
+                              <td class="table-element button-group mybuttongroup">
+                                  <button type="button" class="btn btn-success btn-sm mybutton mybutton-success"  onclick="getCarriageData(<%= lists[i].content[j].AVAILABLE_ID %>)"
+                                  data-bs-toggle="modal"  data-bs-target="#avModalAsignateC<%= lists[i].content[j].AVAILABLE_ID %>" >
+                                  <i class="bi bi-check-lg " style="font-size: 18px;"></i>
+                                  </button>
+                                  <a type="button" class="btn btn-primary btn-sm mybutton"
+                                    href="/avControls2/update/<%= lists[i].content[j].AVAILABLE_ID %>/<%= lists[i].content[j].AV_LIST %>">
+                                    <i class="bi bi-caret-up-fill" style="font-size: 18px;"></i>
+                                  </a>
+                                <a href="/avControls/delete/<%= lists[i].content[j].AVAILABLE_ID %>" type="button" 
+                                  class="btn btn-danger btn-sm mybutton">
+                                  <i class="bi bi-trash-fill" style="font-size: 18px; -webkit-text-stroke: 0px !important ;" ></i>
+                                </a>
+                              </td>
+                            </tr>
+                        <% } %>
+                        </tbody>
+                    </table>
+                    </div>
+                    </ul>
+                </div>
+
+                <% } %> <% } %>
+                               
+
+
+ 
+              </div>
+              <span style="display: none;" id="caDataList"> </span>
+              <span style="display: none;" id="caDataListID"> </span>
+
+              <input style="display: none;" id="inputCopy">
+        </div>
+       
+    </div>
+</div>
+<script>
+ /* href="#pills-profile" to a */
+
+  function changeCookie(n){
+        var cookieValue = document.cookie.replace(/(?:(?:^|.*;\s*)active\s*\=\s*([^;]*).*$)|^.*$/,"$1",)
+        var active = "pills-"+cookieValue
+
+        document.getElementById("pills-"+n).classList.add("active")
+        document.getElementById("pills-"+n).classList.add("show")
+        document.getElementById("pills-"+n+"-tab").classList.add("active")
+
+        document.getElementById(active).classList.remove("active");
+        document.getElementById(active).classList.remove("show");
+        document.getElementById(active+"-tab").classList.remove("active");
+
+       
+
+        document.cookie="active="+n
+
+        } 
+
+
+  function autoActivate(){
+    var cookieValue = document.cookie.replace(/(?:(?:^|.*;\s*)active\s*\=\s*([^;]*).*$)|^.*$/,"$1",)
+    if(document.getElementById("pills-"+cookieValue)==null){
+      document.cookie = "active=0";
+      cookieValue =  document.cookie.replace(/(?:(?:^|.*;\s*)active\s*\=\s*([^;]*).*$)|^.*$/,"$1",)
+    }
+    if(cookieValue){
+      document.getElementById("pills-"+cookieValue).classList.add("active");
+      document.getElementById("pills-"+cookieValue).classList.add("show");
+      document.getElementById("pills-"+cookieValue+"-tab").classList.add("active");
+    } else {
+      document.getElementById("pills-0").classList.add("active");
+      document.getElementById("pills-0").classList.add("show");
+      document.getElementById("pills-0-tab").classList.add("active");
+      document.cookie = "active=0"
+    }
+  }
+  autoActivate()
+ 
+</script>
+
+
+
+<% if (lists) { %> <% for(var j = 0; j < lists.length; j++) {
+  %>
+  <% for(var i=0;i<lists[j].content.length;i++){ %>
+    <%- include("partials/_avModalGiveC",{data:lists[j].content[i],sucursal:lists[j].sucursal}) %>
+    <%- include("partials/_avModalMesagge",{data:lists[j].content[i],sucursal:lists[j].sucursal}) %>
+    <%- include("partials/_avModalMesaggeNew",{data:lists[j].content[i],sucursal:lists[j].sucursal}) %>
+
+
+    <%- include("partials/_avModalCP",{data:lists[j].content[i],sucursal:lists[j].sucursal,list:lists[j].content,index:lists[j].content[i].AVAILABLE_ID,lists_data:lists[j],position:i,length:lists[j].content.length }) %>
+    <%- include("partials/_textToCopy",{data:lists[j].content[i],index:lists[j].content[i].truckdriver_id}) %>
+    
+  <% } %>
+
+<% } %> <% } %>
+
+<script>
+  
+
+
+  function getCarriageData(element){
+    var caHtmlList = ""
+    var caDatalist = ""
+    var caDatalistID = ""
+    document.getElementById("caDataList").innerHTML = ""
+    document.getElementById("caDataListID").innerHTML = ""
+
+
+     fetch('/carriage/get')
+   .then(response => response.json())
+   .then((data)=>{
+     for(var i=0;i<data.length;i++){
+         caHtmlList = caHtmlList + "<option value=" + data[i].carriage_id+">" + data[i].carriage_name + "</option>"
+         caDatalist =  caDatalist + data[i].carriage_id + "*/*" + data[i].origin + "*/*" + data[i].destiny + "*/*" + data[i].name + "+/+"
+         caDatalistID =  caDatalistID + data[i].carriage_id + "+/+"
+        }
+     document.getElementById("caDataList").innerHTML = caDatalist
+     document.getElementById("caDataListID").innerHTML = caDatalistID
+     document.getElementById("ca" + element).innerHTML = caHtmlList
+
+    });
+  };
+  
+
+  
+  </script>
+
+<%- include("partials/_footer") %>

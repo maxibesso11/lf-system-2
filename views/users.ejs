@@ -1,0 +1,79 @@
+<%- include("partials/_heater") %>
+
+<style>
+    .myCard{
+    }
+    .myCard{
+        padding: 10px;
+        padding-bottom: 5px !important;
+
+        box-shadow: 0px 0px 9px 0px rgba(0,0,0,0.1);
+
+        border-radius: 5px;
+    }
+</style>
+
+
+<div class="container">
+    <div class="row ">
+        <div class="col-lg-7 col-sm-12 mt-3">
+            <h3>Listado de usuarios</h3>
+            <div class="myCardContainer row">
+                <% if (data) { %> <% for(var i = 0; i < data.length; i++) {
+                    %>
+                <div class="col-12 col-md-6 col-lg-4 mb-3" >
+                    <div class="myCard" style="height: 100%;">
+                        <h4><%= data[i].user_name %></h4>
+                        <p style="margin-bottom: 0px !important;"><%= data[i].email %></p>
+                        <% if(data[i].access_level==1){ %>
+                            <p>Operador Logistico </p>
+                        <% } else if(data[i].access_level==2){ %>
+                            <p>Administrativo</p>
+                        <% } else { %>
+                            <h6> Administrador </h6>
+                        <% } %>
+                        
+                        <% if(data[i].access_level!=3){ %>
+                            <div class="mt-3"  style="width: 100%; text-align: center;">
+                                <a class="btn btn-danger"   href="/users/delete/<%=data[i].id%>">Eliminar</a> 
+                            </div>
+                         <% } %>
+
+                    </div>
+                </div>
+                <% } %> <% } %>
+            </div>
+        </div>
+        <div class="col-lg-5 col-sm-12 mt-3">
+            <h3>Modificar usuarios y permisos</h3>
+            <form  style="padding: 10px;" method="post" action="/users/new">
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Nombre de usuario</label>
+                  <input type="text" class="form-control" name="user_name" id="exampleInputEmail1"   required
+                  aria-describedby="emailHelp" placeholder="Nombre de usuario">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Contraseña</label>
+                    <input type="text" class="form-control" name="password"  required
+                     id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Contraseña">
+                  </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Email</label>
+                    <input type="email" class="form-control" name="email" id="exampleInputEmail1" required
+                    aria-describedby="emailHelp" placeholder="Direccion de Correo">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Nivel de acceso</label>
+                    <select class="form-select" name="access_level">
+                        <option value=1>Operador Logistico</option>
+                        <option value=2>Administrativo</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Añadir</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<%- include("partials/_footer") %>

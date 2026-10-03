@@ -1,0 +1,54 @@
+
+  
+<div class="modal fade" id="ModalAcountUpdate<%=index%>" tabindex="-1" role="dialog" aria-labelledby="ModalTruckData<%=index%>" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Editar datos de la unidad</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form  style="padding: 10px;" method="post" action="/tda/movement/acount/update/<%= index %>">
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Razon social</label>
+                  <input  value="<%= data.acount_name %>" required type="text"class="form-control" name="acount_name"
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                </div>
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">CUIT</label>
+                  <input value="<%= data.acount_cuit %>" oninput="this.value = this.value.toUpperCase()" required type="text"  maxlength="11" minlength="11"  class="form-control" name="acount_cuit"
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                </div>
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Domicilio</label>
+                  <input  value="<%= data.acount_direction %>" required type="text" class="form-control" name="acount_direction"
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                </div>
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Contacto</label>
+                  <input value="<%= data.acount_contact %>" required type="text" class="form-control" name="acount_contact"
+                   id="exampleInputEmail1" aria-describedby="emailHelp" >
+                </div>
+                <div class="form-group">
+                  <label  for="exampleInputEmail1">Tipo</label>
+                  <select value="<%= data.acount_type %>" class="form-select" aria-label="Default select example" name="acount_type">
+                    <option value="<%= data.acount_type %>"><%= data.acount_type %></option>
+                    <option value=Cliente>Cliente</option>
+                    <option value=Chofer>Chofer</option>
+                    <option value=Proveedor>Proveedor</option>
+                  </select>
+                </div>
+                <br>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit"  class="btn btn-primary">Guardar</button>
+                  </div>
+            </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
