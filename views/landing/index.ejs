@@ -1,0 +1,403 @@
+<%- include("_head", {
+  titulo: "Transportadora La Fortaleza | Transporte de granos en Argentina",
+  descripcion: "Transporte de granos y fertilizantes en 10 provincias: 13.084 viajes en 2026. Sucursales en Villa Huidobro, Huinca Renancó, Corrientes y Quimilí.",
+  precarga: "/landing/img/hero-cosecha-trigo.webp",
+  precargaMovil: "/landing/img/hero-cosecha-trigo-sm.webp"
+}) %>
+<%
+  const MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const activo = (c, m) => c.desde <= c.hasta ? (m >= c.desde && m <= c.hasta) : (m >= c.desde || m <= c.hasta);
+  const waCotizar = whatsappLink("Hola, quiero cotizar un flete con Transportadora La Fortaleza.");
+  const waSumarme = whatsappLink("Hola, soy transportista y quiero sumarme a La Fortaleza.");
+%>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <picture class="hero__img">
+      <source media="(max-width: 760px)" srcset="/landing/img/hero-cosecha-trigo-sm.webp" type="image/webp">
+      <source srcset="/landing/img/hero-cosecha-trigo.webp" type="image/webp">
+      <img src="/landing/img/hero-cosecha-trigo.jpg" width="1920" height="1300" fetchpriority="high"
+           alt="Cosechadora descargando granos en un camión en medio de un lote de trigo">
+    </picture>
+    <div class="contenedor hero__grid">
+      <div class="hero__texto">
+        <p class="sobretitulo sobretitulo--claro">Logística de granos en 10 provincias</p>
+        <h1 id="hero-titulo">Movemos tu cosecha <em>a todo el país</em></h1>
+        <p class="hero__lead">Transporte de cereales, oleaginosas y fertilizantes con puntualidad, seguridad y atención personalizada. Acompañamos a productores y transportistas en cada viaje.</p>
+        <div class="acciones">
+          <a class="btn btn--blanco btn--grande" href="#productor">Soy productor</a>
+          <a class="btn btn--borde-claro btn--grande" href="#transportista">Soy transportista</a>
+        </div>
+        <ul class="hero__sellos">
+          <li><%- include("_icono", { nombre: "gps" }) %> GPS 24/7</li>
+          <li><%- include("_icono", { nombre: "camion" }) %> +1.500 transportistas</li>
+          <li><%- include("_icono", { nombre: "empresas" }) %> 4 sucursales</li>
+        </ul>
+      </div>
+
+      <form class="cotizador corte" id="cotizar" data-cotizador aria-labelledby="cotizador-titulo">
+        <p class="cotizador__tag">Respuesta rápida por WhatsApp</p>
+        <h2 id="cotizador-titulo">Cotizá tu flete</h2>
+        <div class="cotizador__ruta">
+          <label class="campo">
+            <span>Origen</span>
+            <input type="text" name="origen" placeholder="Ej: Huinca Renancó" autocomplete="off">
+          </label>
+          <label class="campo">
+            <span>Destino</span>
+            <input type="text" name="destino" placeholder="Ej: Rosario" autocomplete="off">
+          </label>
+        </div>
+        <div class="cotizador__ruta">
+          <label class="campo">
+            <span>Carga</span>
+            <select name="carga">
+              <% cargas.forEach((c) => { %><option><%= c %></option><% }) %>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Toneladas</span>
+            <input type="number" name="toneladas" min="1" step="1" inputmode="numeric" placeholder="Ej: 300">
+          </label>
+        </div>
+        <button class="btn btn--azul btn--grande btn--ancho" type="submit">
+          <%- include("_icono", { nombre: "whatsapp" }) %> Cotizar por WhatsApp
+        </button>
+        <button class="cotizador__alt" type="button" data-cotizador-form>Prefiero que me contacten <%- include("_icono", { nombre: "flecha" }) %></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ CIFRAS ============ -->
+  <section class="cifras-barra" aria-label="Nuestro 2026 en números">
+    <div class="contenedor">
+      <ul class="cifras-barra__lista">
+        <% numeros.principales.forEach((n) => { %>
+          <li><strong><%= n.valor %></strong><span><%= n.texto %></span></li>
+        <% }) %>
+      </ul>
+      <p class="cifras-barra__nota">Enero a octubre de 2026 · <a href="#numeros">Ver nuestro año en números</a></p>
+    </div>
+  </section>
+
+  <!-- ============ PERFILES ============ -->
+  <section class="seccion seccion--perfiles" aria-labelledby="perfiles-titulo">
+    <div class="contenedor">
+      <div class="encabezado encabezado--centro">
+        <p class="sobretitulo">¿Cómo te acompañamos?</p>
+        <h2 id="perfiles-titulo" class="titulo">Logística a la medida de cada eslabón del campo</h2>
+      </div>
+      <div class="perfiles">
+        <a class="perfil corte" href="#productor">
+          <picture>
+            <source srcset="/landing/img/perfil-productor.webp" type="image/webp">
+            <img src="/landing/img/perfil-productor.jpg" width="900" height="1100" loading="lazy" alt="Cosechadora trabajando en un lote de arroz">
+          </picture>
+          <span class="perfil__cuerpo">
+            <span class="perfil__tag">Productores, acopios y empresas</span>
+            <span class="perfil__titulo">Necesito mover mi cosecha</span>
+            <span class="perfil__texto">Planificamos tus viajes, ponemos los camiones y seguimos cada carga hasta el destino.</span>
+            <span class="perfil__link">Ver acompañamiento al productor <%- include("_icono", { nombre: "flecha" }) %></span>
+          </span>
+        </a>
+        <a class="perfil corte" href="#transportista">
+          <picture>
+            <source srcset="/landing/img/perfil-transportista.webp" type="image/webp">
+            <img src="/landing/img/perfil-transportista.jpg" width="900" height="1100" loading="lazy" alt="Camión cerealero cargado en la banquina de una ruta">
+          </picture>
+          <span class="perfil__cuerpo">
+            <span class="perfil__tag">Transportistas</span>
+            <span class="perfil__titulo">Tengo camión y busco cargas</span>
+            <span class="perfil__texto">Cargas todo el año, adelanto de gasoil y efectivo y un operador que te acompaña.</span>
+            <span class="perfil__link">Ver acompañamiento al transportista <%- include("_icono", { nombre: "flecha" }) %></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACOMPAÑAMIENTO AL PRODUCTOR ============ -->
+  <section class="seccion seccion--gris" id="productor" aria-labelledby="productor-titulo">
+    <div class="contenedor">
+      <div class="productor">
+        <div class="productor__fotos">
+          <picture class="productor__foto-a corte">
+            <source srcset="/landing/img/productor-cosecha.webp" type="image/webp">
+            <img src="/landing/img/productor-cosecha.jpg" width="1200" height="900" loading="lazy" alt="Cosechadora avanzando sobre un lote listo para cosechar">
+          </picture>
+          <picture class="productor__foto-b corte">
+            <source srcset="/landing/img/productor-descarga.webp" type="image/webp">
+            <img src="/landing/img/productor-descarga.jpg" width="1200" height="602" loading="lazy" alt="Cosechadora descargando granos en un semirremolque">
+          </picture>
+          <p class="productor__dato"><strong><%= numeros.viajesPorMes %></strong><span>viajes por mes en 2026</span></p>
+        </div>
+        <div>
+          <p class="sobretitulo">Acompañamiento al productor</p>
+          <h2 id="productor-titulo" class="titulo">Tu cosecha, del campo al destino <em>sin sobresaltos</em></h2>
+          <p class="lead">Somos el socio logístico de productores, acopios, cooperativas e industrias. Nos ocupamos del transporte para que vos te ocupes del campo.</p>
+          <ul class="beneficios">
+            <% productor.beneficios.forEach((b) => { %>
+              <li class="beneficio">
+                <span class="beneficio__icono"><%- include("_icono", { nombre: b.icono }) %></span>
+                <div>
+                  <h3><%= b.titulo %></h3>
+                  <p><%= b.texto %></p>
+                </div>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pasos-bloque">
+        <h3 class="subtitulo">Cómo trabajamos</h3>
+        <ol class="pasos">
+          <% productor.pasos.forEach((p, i) => { %>
+            <li class="paso">
+              <span class="paso__num"><%= String(i + 1).padStart(2, "0") %></span>
+              <h4><%= p.titulo %></h4>
+              <p><%= p.texto %></p>
+            </li>
+          <% }) %>
+        </ol>
+      </div>
+
+      <div class="franja-cargas">
+        <div>
+          <h3 class="subtitulo">Qué transportamos</h3>
+          <ul class="chips">
+            <% cargas.forEach((c) => { %><li><%= c %></li><% }) %>
+          </ul>
+        </div>
+        <div class="acciones">
+          <a class="btn btn--azul btn--grande" href="#cotizar">Cotizá tu flete</a>
+          <a class="btn btn--borde btn--grande" href="<%= waCotizar %>" target="_blank" rel="noopener">Hablar con un operador</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACOMPAÑAMIENTO AL TRANSPORTISTA ============ -->
+  <section class="seccion seccion--azul" id="transportista" aria-labelledby="transportista-titulo">
+    <div class="contenedor">
+      <div class="encabezado encabezado--doble">
+        <div>
+          <p class="sobretitulo sobretitulo--claro">Acompañamiento al transportista</p>
+          <h2 id="transportista-titulo" class="titulo">Viajá con respaldo <em>todo el año</em></h2>
+        </div>
+        <p class="lead">Más de 1.500 transportistas trabajan con nosotros cada año. Estas son las ventajas de sumarte a La Fortaleza.</p>
+      </div>
+
+      <ul class="ventajas">
+        <% transportista.beneficios.forEach((b) => { %>
+          <li class="ventaja">
+            <span class="ventaja__icono"><%- include("_icono", { nombre: b.icono }) %></span>
+            <h3><%= b.titulo %></h3>
+            <p><%= b.texto %></p>
+          </li>
+        <% }) %>
+      </ul>
+
+      <div class="calendario" aria-labelledby="calendario-titulo">
+        <div class="calendario__cabeza">
+          <h3 id="calendario-titulo" class="subtitulo">Calendario de campañas</h3>
+          <p>Encadenamos cosechas para que tengas cargas durante todo el año.</p>
+        </div>
+        <table class="calendario__tabla">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Campaña</span></th>
+              <% MESES.forEach((m) => { %><th scope="col"><%= m %></th><% }) %>
+            </tr>
+          </thead>
+          <tbody>
+            <% transportista.campanias.forEach((c) => { %>
+              <tr>
+                <th scope="row"><%= c.nombre %><span class="sr-only">: de <%= MESES_LARGOS[c.desde - 1] %> a <%= MESES_LARGOS[c.hasta - 1] %></span></th>
+                <% for (let m = 1; m <= 12; m++) { %>
+                  <td class="<%= activo(c, m) ? 'es-activo' : '' %><%= activo(c, m) && !activo(c, m === 1 ? 12 : m - 1) ? ' es-inicio' : '' %><%= activo(c, m) && !activo(c, m === 12 ? 1 : m + 1) ? ' es-fin' : '' %>" aria-hidden="true"></td>
+                <% } %>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="parador corte" id="parador">
+        <%- include("_parador-galeria") %>
+        <div class="parador__texto">
+          <p class="sobretitulo">Nuevo · <%= parador.apertura %></p>
+          <h3>Parador de Camiones en <%= parador.ciudad %></h3>
+          <p>Un espacio seguro y confortable para que descanses mejor y viajes más seguro.</p>
+          <ul class="parador__lista">
+            <% parador.comodidades.forEach((c) => { %><li><%- include("_icono", { nombre: "check" }) %> <span><%= c %></span></li><% }) %>
+          </ul>
+        </div>
+      </article>
+
+      <div class="sumate">
+        <div>
+          <h3 class="subtitulo">Sumate en 3 pasos</h3>
+          <ol class="pasos pasos--claro">
+            <% transportista.pasos.forEach((p, i) => { %>
+              <li class="paso">
+                <span class="paso__num"><%= String(i + 1).padStart(2, "0") %></span>
+                <h4><%= p.titulo %></h4>
+                <p><%= p.texto %></p>
+              </li>
+            <% }) %>
+          </ol>
+        </div>
+        <div class="sumate__cta corte">
+          <p class="sumate__unidades-titulo">Trabajamos con</p>
+          <ul class="chips chips--claro">
+            <% transportista.unidades.forEach((u) => { %><li><%= u %></li><% }) %>
+          </ul>
+          <a class="btn btn--blanco btn--grande btn--ancho" href="<%= waSumarme %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Quiero sumarme</a>
+          <a class="sumate__alt" href="#contacto" data-perfil="transportista">Prefiero dejar mis datos <%- include("_icono", { nombre: "flecha" }) %></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2026 EN NÚMEROS ============ -->
+  <section class="seccion" id="numeros" aria-labelledby="numeros-titulo">
+    <div class="contenedor">
+      <div class="encabezado encabezado--doble">
+        <div>
+          <p class="sobretitulo">Nuestros aportes a esta cosecha</p>
+          <h2 id="numeros-titulo" class="titulo">Nuestro 2026 <em>en números</em></h2>
+        </div>
+        <p class="lead"><strong><%= numeros.clientes %> clientes</strong> confiaron en nosotros, movimos <strong>más de 20 tipos de carga</strong> y sumamos <strong>más de <%= numeros.viajesPorMes.replace("+", "") %> viajes por mes</strong>.</p>
+      </div>
+
+      <div class="graficos">
+        <figure class="grafico">
+          <figcaption>
+            <h3>Viajes por grano</h3>
+            <p class="nota">13.084 viajes, <%= numeros.periodo %></p>
+          </figcaption>
+          <% const maxViajes = Math.max(...numeros.granos.map((g) => g.viajes)); %>
+          <table class="barras">
+            <caption class="sr-only">Viajes realizados por grano, <%= numeros.periodo %></caption>
+            <thead class="sr-only"><tr><th scope="col">Grano</th><th scope="col">Viajes</th></tr></thead>
+            <tbody>
+              <% numeros.granos.forEach((g) => { %>
+                <tr class="barras__fila" title="<%= g.nombre %>: <%= g.viajes.toLocaleString('es-AR') %> viajes">
+                  <th scope="row" class="barras__nombre"><%= g.nombre %></th>
+                  <td class="barras__celda">
+                    <span class="barras__barra" style="--v:<%= (g.viajes / maxViajes * 100).toFixed(1) %>%" aria-hidden="true"></span>
+                    <span class="barras__valor"><%= g.viajes.toLocaleString("es-AR") %></span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+          <p class="nota">"Otros" incluye trigo, cebada, sorgo, fertilizantes y otras cargas.</p>
+        </figure>
+
+        <figure class="grafico">
+          <figcaption>
+            <h3>Toneladas transportadas por mes</h3>
+            <p class="nota"><strong><%= numeros.mejorMes.nombre %></strong> fue nuestro mejor mes: <%= numeros.mejorMes.viajes %> viajes y <%= numeros.mejorMes.toneladas %> t.</p>
+          </figcaption>
+          <% const maxT = Math.max(...numeros.meses.map((m) => m.t)); %>
+          <table class="columnas">
+            <caption class="sr-only">Toneladas transportadas por mes, <%= numeros.periodo %></caption>
+            <thead class="sr-only"><tr><th scope="col">Mes</th><th scope="col">Toneladas</th></tr></thead>
+            <tbody>
+              <% numeros.meses.forEach((m) => { %>
+                <tr class="columnas__col<%= m.t === maxT ? ' es-max' : '' %>" tabindex="0" title="<%= m.nombre %>: <%= m.t.toLocaleString('es-AR') %> t">
+                  <th scope="row"><span aria-hidden="true"><%= m.mes %></span><span class="sr-only"><%= m.nombre %></span></th>
+                  <td>
+                    <span class="columnas__tip" aria-hidden="true"><%= m.nombre %><br><b><%= m.t.toLocaleString("es-AR") %> t</b></span>
+                    <span class="columnas__barra" style="--v:<%= (m.t / maxT * 100).toFixed(1) %>%" aria-hidden="true"></span>
+                    <span class="sr-only"><%= m.t.toLocaleString("es-AR") %> toneladas</span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+          <p class="nota">Los picos de marzo, mayo y julio acompañan la cosecha gruesa de arroz, maíz y soja. Octubre: datos hasta el 23/10/2026.</p>
+        </figure>
+      </div>
+      <p class="nota nota--fuente"><%= numeros.fuente %></p>
+    </div>
+  </section>
+
+  <!-- ============ SUCURSALES ============ -->
+  <section class="seccion seccion--gris" id="sucursales" aria-labelledby="sucursales-titulo">
+    <div class="contenedor areas">
+      <div class="areas__mapa">
+        <%- include("_mapa") %>
+      </div>
+      <div>
+        <p class="sobretitulo">Áreas de operación</p>
+        <h2 id="sucursales-titulo" class="titulo">4 sucursales, <em>10 provincias</em></h2>
+        <p class="lead">Estamos en <%= empresa.provincias.slice(0, -1).join(", ") %> y <%= empresa.provincias.at(-1) %>, con participación destacada en la cosecha de arroz, maní, soja y maíz.</p>
+        <ul class="sucursales">
+          <% sucursales.forEach((s) => { %>
+            <li class="sucursal corte">
+              <div class="sucursal__cabeza">
+                <span class="sucursal__prov"><%= s.provincia %></span>
+                <% if (s.destacado) { %><span class="etiqueta"><%= s.destacado %></span><% } %>
+              </div>
+              <h3><a href="/sucursales/<%= s.slug %>"><%= s.ciudad %></a></h3>
+              <p><%= s.resumen %></p>
+              <% if (s.direccion) { %><p class="sucursal__dir"><%- include("_icono", { nombre: "gps" }) %> <%= s.direccion %></p><% } %>
+              <div class="sucursal__acciones">
+                <a class="enlace" href="/sucursales/<%= s.slug %>">Ver sucursal <%- include("_icono", { nombre: "flecha" }) %></a>
+                <a class="enlace" href="<%= whatsappLink(`Hola, quiero hacer una consulta para la sucursal ${s.ciudad}.`) %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Consultar</a>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLIENTES ============ -->
+  <section class="clientes" aria-labelledby="clientes-titulo">
+    <div class="contenedor clientes__cabeza">
+      <h2 id="clientes-titulo">Empresas que confían en nosotros</h2>
+      <p><%= numeros.clientes %> clientes en 2026</p>
+    </div>
+    <div class="clientes__cinta">
+      <ul class="clientes__lista">
+        <% clientes.forEach((c) => { %><li><%= c %></li><% }) %>
+      </ul>
+      <ul class="clientes__lista" aria-hidden="true">
+        <% clientes.forEach((c) => { %><li><%= c %></li><% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PREGUNTAS ============ -->
+  <section class="seccion" id="preguntas" aria-labelledby="faq-titulo">
+    <div class="contenedor faq-grid">
+      <div>
+        <p class="sobretitulo">Preguntas frecuentes</p>
+        <h2 id="faq-titulo" class="titulo">Lo que más <em>nos consultan</em></h2>
+        <p>¿No encontrás tu respuesta? Escribinos y te contesta un operador.</p>
+        <a class="btn btn--borde" href="<%= whatsappLink('Hola, tengo una consulta para Transportadora La Fortaleza.') %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Hacer una consulta</a>
+      </div>
+      <div class="faq">
+        <% faq.forEach((f, i) => { %>
+          <details <%= i === 0 ? "open" : "" %>>
+            <summary><%= f.pregunta %></summary>
+            <p><%= f.respuesta %></p>
+          </details>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include("_contacto") %>
+</main>
+
+<%- include("_footer") %>

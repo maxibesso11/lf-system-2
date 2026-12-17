@@ -1,0 +1,114 @@
+<%- include("_head", {
+  titulo: `Transporte de granos en ${sucursal.ciudad}, ${sucursal.provincia} | La Fortaleza`,
+  descripcion: `Transporte de granos en ${sucursal.ciudad}: fletes de ${sucursal.cultivos.slice(0, 3).join(", ").toLowerCase().replace(/, ([^,]+)$/, " y $1")} para productores, acopios y transportistas. Cotizá por WhatsApp.`,
+  precarga: null
+}) %>
+<% const waSucursal = whatsappLink(`Hola, quiero hacer una consulta para la sucursal ${sucursal.ciudad}.`); %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <section class="hero-sucursal" aria-labelledby="hero-titulo">
+    <div class="contenedor hero-sucursal__grid">
+      <div>
+        <nav class="migas" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/#sucursales">Sucursales</a></li>
+            <li aria-current="page"><%= sucursal.ciudad %></li>
+          </ol>
+        </nav>
+        <p class="sobretitulo sobretitulo--claro">Sucursal · <%= sucursal.region %>
+          <% if (sucursal.destacado) { %><span class="etiqueta etiqueta--clara"><%= sucursal.destacado %></span><% } %></p>
+        <h1 id="hero-titulo">Transporte de granos en <em><%= sucursal.ciudad %></em>, <%= sucursal.provincia %></h1>
+        <p class="hero__lead"><%= sucursal.resumen %></p>
+        <% if (sucursal.direccion) { %><p class="hero-sucursal__dir"><%- include("_icono", { nombre: "gps" }) %> <%= sucursal.direccion %>, <%= sucursal.ciudad %></p><% } %>
+        <div class="acciones">
+          <a class="btn btn--blanco btn--grande" href="<%= waSucursal %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Consultar por WhatsApp</a>
+          <a class="btn btn--borde-claro btn--grande" href="#contacto">Pedí tu cotización</a>
+        </div>
+      </div>
+      <div class="hero-sucursal__mapa">
+        <%- include("_mapa", { destacada: sucursal.slug }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="zona-titulo">
+    <div class="contenedor productor">
+      <div>
+        <p class="sobretitulo">Zona de trabajo</p>
+        <h2 id="zona-titulo" class="titulo">Cargas en <%= sucursal.zona %></h2>
+        <% sucursal.descripcion.forEach((p) => { %><p class="lead"><%= p %></p><% }) %>
+        <h3 class="subtitulo">Granos que movemos desde <%= sucursal.ciudad %></h3>
+        <ul class="chips">
+          <% sucursal.cultivos.forEach((c) => { %><li><%= c %></li><% }) %>
+        </ul>
+      </div>
+      <ul class="beneficios beneficios--tarjetas">
+        <% productor.beneficios.slice(0, 4).forEach((b) => { %>
+          <li class="beneficio">
+            <span class="beneficio__icono"><%- include("_icono", { nombre: b.icono }) %></span>
+            <div>
+              <h3><%= b.titulo %></h3>
+              <p><%= b.texto %></p>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--azul seccion--compacta" aria-labelledby="transportistas-titulo">
+    <div class="contenedor">
+      <% if (sucursal.slug === "huinca-renanco") { %>
+        <article class="parador corte" id="parador">
+          <%- include("_parador-galeria") %>
+          <div class="parador__texto">
+            <p class="sobretitulo">Abierto desde <%= parador.apertura %></p>
+            <h2>Parador de Camiones en Huinca Renancó</h2>
+            <p>Un espacio seguro y confortable para que los transportistas descansen mejor y viajen más seguros.</p>
+            <ul class="parador__lista">
+              <% parador.comodidades.forEach((c) => { %><li><%- include("_icono", { nombre: "check" }) %> <span><%= c %></span></li><% }) %>
+            </ul>
+          </div>
+        </article>
+      <% } %>
+      <div class="banda-sumate">
+        <div>
+          <h2 id="transportistas-titulo" class="titulo">¿Sos transportista en la zona de <em><%= sucursal.ciudad %></em>?</h2>
+          <p class="lead"><strong>Adelanto de gasoil y efectivo</strong> en todos los viajes. Trabajamos con chasis y acoplado, <%= sucursal.slug === "corrientes" ? "" : "semirremolques cerealeros, " %>bateas y tolvas.</p>
+        </div>
+        <a class="btn btn--blanco btn--grande" href="<%= whatsappLink(`Hola, soy transportista de la zona de ${sucursal.ciudad} y quiero sumarme.`) %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Quiero sumarme</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris" aria-labelledby="otras-titulo">
+    <div class="contenedor">
+      <div class="encabezado">
+        <p class="sobretitulo">Red de sucursales</p>
+        <h2 id="otras-titulo" class="titulo">Otras sucursales</h2>
+      </div>
+      <ul class="sucursales sucursales--fila">
+        <% sucursales.filter((s) => s.slug !== sucursal.slug).forEach((s) => { %>
+          <li class="sucursal corte">
+            <div class="sucursal__cabeza">
+              <span class="sucursal__prov"><%= s.provincia %></span>
+              <% if (s.destacado) { %><span class="etiqueta"><%= s.destacado %></span><% } %>
+            </div>
+            <h3><a href="/sucursales/<%= s.slug %>"><%= s.ciudad %></a></h3>
+            <p><%= s.resumen %></p>
+            <div class="sucursal__acciones">
+              <a class="enlace" href="/sucursales/<%= s.slug %>">Ver sucursal <%- include("_icono", { nombre: "flecha" }) %></a>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <%- include("_contacto") %>
+</main>
+
+<%- include("_footer") %>

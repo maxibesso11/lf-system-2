@@ -1,0 +1,44 @@
+<footer class="pie">
+  <div class="contenedor pie__grid">
+    <div class="pie__marca">
+      <img src="/landing/img/logo-blanco.png" alt="<%= empresa.nombre %>" width="210" height="43" loading="lazy">
+      <p><%= empresa.lema %></p>
+    </div>
+    <nav aria-label="Secciones">
+      <p class="pie__titulo">La empresa</p>
+      <ul>
+        <li><a href="/#productor">Acompañamiento al productor</a></li>
+        <li><a href="/#transportista">Acompañamiento al transportista</a></li>
+        <li><a href="/#parador">Parador de Camiones</a></li>
+        <li><a href="/#numeros">Nuestro 2026 en números</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Sucursales">
+      <p class="pie__titulo">Sucursales</p>
+      <ul>
+        <% sucursales.forEach((s) => { %>
+          <li><a href="/sucursales/<%= s.slug %>"><%= s.ciudad %>, <%= s.provincia %></a></li>
+        <% }) %>
+      </ul>
+    </nav>
+    <div>
+      <p class="pie__titulo">Contacto</p>
+      <ul>
+        <li><a href="<%= whatsappLink('Hola, quiero hacer una consulta a Transportadora La Fortaleza.') %>" target="_blank" rel="noopener">WhatsApp <%= empresa.contacto.telefono %></a></li>
+        <li><a href="mailto:<%= empresa.contacto.email %>"><%= empresa.contacto.email %></a></li>
+        <li><a href="/login" rel="nofollow">Acceso al sistema</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="contenedor pie__legal">
+    <p>© <%= new Date().getFullYear() %> <%= empresa.razonSocial %> Todos los derechos reservados.</p>
+    <img src="/landing/img/iso-blanco.png" alt="" width="28" height="28" loading="lazy">
+  </div>
+</footer>
+
+<a class="wa-flotante" href="<%= whatsappLink(sucursal ? `Hola, quiero hacer una consulta para la sucursal ${sucursal.ciudad}.` : 'Hola, quiero hacer una consulta a Transportadora La Fortaleza.') %>" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <%- include("_icono", { nombre: "whatsapp" }) %>
+</a>
+<script src="/landing/js/landing.js?v=5" defer></script>
+</body>
+</html>

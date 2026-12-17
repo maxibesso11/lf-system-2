@@ -1,0 +1,18 @@
+# Servicio systemd del sistema de logística + landing pública (lafortaleza.site).
+# Lo mantiene prendido y lo vuelve a levantar si se cae o si se reinicia el servidor.
+# El instalador lo copia a /etc/systemd/system/la-fortaleza.service y completa usuario, carpeta y Node.
+[Unit]
+Description=La Fortaleza - sistema de logistica y sitio web
+After=network.target mysql.service mariadb.service
+
+[Service]
+Type=simple
+User=lafortaleza
+WorkingDirectory=/opt/la-fortaleza
+ExecStart=/usr/bin/env node index.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

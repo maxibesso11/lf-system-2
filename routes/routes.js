@@ -17,6 +17,7 @@ import tdaServiceControls from "./tdaServices.js";
 import tdaMovements from "./tdaMovements.js";
 import tdaConsumition from "./tdaConsumition.js";
 import tripsControls from "./tripsControls.js";
+import landingControls from "./landingControls.js";
 
 const router = express.Router();
 
@@ -105,8 +106,16 @@ router.get("/available_list/delete/:id",avlControls.delete)
 
 
 
-//Frontend
-router.get("/",frontendControls.home)
+//Landing pública (vista principal) + SEO
+router.get("/",landingControls.home)
+router.get("/sucursales/:slug",landingControls.sucursal)
+router.post("/contacto",landingControls.contacto)
+router.get("/robots.txt",landingControls.robots)
+router.get("/sitemap.xml",landingControls.sitemap)
+router.get("/site.webmanifest",landingControls.manifest)
+
+//Frontend (sistema)
+router.get("/panel",frontendControls.home)
 router.get("/available",frontendControls.available)
 router.get("/carriage",frontendControls.carriages)
 router.get("/ascarriage/:page",frontendControls.asCarriage)
@@ -200,7 +209,7 @@ router.post("/trips/delete/:id",tripsControls.delete);
 
 
 
-router.get("*",(req,res)=>{res.redirect("/")})
+// Lo que no coincide con ninguna ruta lo atiende la página 404 (ver index.js)
 
 
 export default router;

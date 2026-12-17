@@ -1,0 +1,14 @@
+<figure class="mapa">
+  <picture>
+    <source srcset="/landing/img/mapa-argentina.webp" type="image/webp">
+    <img src="/landing/img/mapa-argentina.png" width="485" height="1025" loading="lazy"
+         alt="Mapa de Argentina con las provincias donde opera La Fortaleza y sus sucursales en <%= sucursales.map((s) => s.ciudad).join(', ') %>">
+  </picture>
+  <% sucursales.forEach((s) => { %>
+    <a class="mapa__pin mapa__pin--<%= s.mapa.etiqueta %><%= typeof destacada !== 'undefined' && destacada === s.slug ? ' es-activa' : '' %>"
+       href="/sucursales/<%= s.slug %>" style="left:<%= s.mapa.x %>%;top:<%= s.mapa.y %>%">
+      <span class="mapa__punto" aria-hidden="true"></span>
+      <span class="mapa__etiqueta"><%= s.ciudad %></span>
+    </a>
+  <% }) %>
+</figure>

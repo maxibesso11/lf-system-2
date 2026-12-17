@@ -1,38 +1,74 @@
-import express from  "express";
+import express from "express";
 import morgan from "morgan";
 import path from "path";
 import mysql from "mysql2";
 import myConnection from "express-myconnection";
 import router from "./routes/routes.js";
 import cookieParser from "cookie-parser";
+import landingControls from "./routes/landingControls.js";
+import cookieSession from "./routes/cookies.js";
 
-import { DB_HOST,DB_NAME,DB_PASSWORD,DB_PORT,DB_USER,PORT } from "./config.js";
+import { DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER, PORT, HOST, COOKIE_SECRET, PRODUCCION } from "./config.js";
 
 const app = express();
+app.disable("x-powered-by");
 
-app.use(cookieParser("secret"));
+// Detrás de nginx en el mismo servidor: req.protocol, req.secure y req.ip reales
+// (URLs canónicas, cookies seguras y límite del formulario de contacto)
+app.set("trust proxy", "loopback");
 
+// Registro de pedidos: en producción formato estándar y sin los archivos estáticos
+app.use(morgan(PRODUCCION ? "combined" : "dev", {
+    skip: (req) => PRODUCCION && /^\/(landing\/|favicon|icon-|apple-touch-icon)/.test(req.path),
+}));
 
-app.use(morgan("dev"));
-app.use(myConnection(mysql,{
-    host:DB_HOST,
-    user:DB_USER,
-    password:DB_PASSWORD,
-    port:DB_PORT,
-    database:DB_NAME,
-}))
-app.use(express.urlencoded({extended:false}))
+// Encabezados de seguridad + páginas internas fuera de los buscadores
+const PUBLICAS = /^\/($|sucursales\/|landing\/|robots\.txt$|sitemap\.xml$|site\.webmanifest$|favicon|icon-|apple-touch-icon|contacto$)/;
+app.use((req, res, next) => {
+    res.set({
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    });
+    if (req.secure) res.set("Strict-Transport-Security", "max-age=31536000");
+    if (!PUBLICAS.test(req.path)) res.set("X-Robots-Tag", "noindex, nofollow");
+    next();
+});
+
+app.use(cookieParser(COOKIE_SECRET));
+app.use(cookieSession.soloFirmadas);
+app.use(myConnection(mysql, {
+    host: DB_HOST,
+    user: DB_USER,
+    password: DB_PASSWORD,
+    port: DB_PORT,
+    database: DB_NAME,
+}));
+app.use(express.urlencoded({ extended: false }));
 
 //settings
-const __dirname = path.resolve(path.dirname(''));
-app.set("view engine","ejs")
-app.set("views",path.join(__dirname,"views"))
-app.set("port",PORT)
+const __dirname = path.resolve(path.dirname(""));
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+app.set("port", PORT);
 
+//static (landing pública: imágenes, css, js, íconos)
+app.use(express.static(path.join(__dirname, "public"), { maxAge: PRODUCCION ? "30d" : 0, index: false }));
 
 //routes
-app.use("/",router)
+app.use("/", router);
 
-app.listen(app.get("port"),()=>{
-    console.log("Server listen on port 3000.")
-}); 
+// Página no encontrada (404 real, no una redirección: los buscadores la tratan como corresponde)
+app.use(landingControls.noEncontrada);
+
+// Error inesperado: no mostrar detalles internos al público
+app.use((err, req, res, next) => {
+    console.error(err);
+    if (res.headersSent) return next(err);
+    res.status(500).type("text/plain").send("Error inesperado. Probá de nuevo en unos minutos.");
+});
+
+app.listen(app.get("port"), HOST, () => {
+    console.log(`La Fortaleza escuchando en ${HOST}:${PORT} (${PRODUCCION ? "producción" : "desarrollo"})`);
+});

@@ -85,7 +85,7 @@ avControls.save = (req,res)=>{
                     }
                 })
             } else {
-                res.redirect("/")
+                res.redirect("/panel")
             }
         })
     }  else { res.redirect("/login") }

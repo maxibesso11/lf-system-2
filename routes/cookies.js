@@ -48,6 +48,22 @@ cookieSession.getCookieAccess = (req) => {
 }
 
 
+// Solo se aceptan las cookies de sesión (access y user) firmadas por el servidor con COOKIE_SECRET.
+// Si alguien las modifica a mano, o son cookies viejas sin firma, se ignoran y el usuario vuelve al login.
+// Se aplica una sola vez en index.js, así todo el sistema sigue leyendo req.cookies.access / req.cookies.user.
+const COOKIES_SESION = ["access", "user"];
+cookieSession.soloFirmadas = (req, res, next) => {
+    const firmadas = req.signedCookies || {};
+    if (req.cookies) {
+        for (const nombre of COOKIES_SESION) {
+            const valor = firmadas[nombre];
+            if (typeof valor === "string") req.cookies[nombre] = valor;
+            else delete req.cookies[nombre];
+        }
+    }
+    next();
+};
+
 export default cookieSession;
 
 

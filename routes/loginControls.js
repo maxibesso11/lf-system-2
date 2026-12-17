@@ -47,11 +47,12 @@ LoginControls.LoginCheck = (req,res)=>{
                     } else {
                         if(bcrypt.compareSync(userData.password,rows[0].password)){
                             const token = cookieSession.createCookie(rows[0].access_level)
-                            res.cookie("access",token,{maxAge:28800000})
-                            res.cookie("user",rows[0].user_name,{maxAge:28800000})
+                            const opcionesCookie = {maxAge:28800000,httpOnly:true,sameSite:"lax",secure:req.secure,signed:true}
+                            res.cookie("access",token,opcionesCookie)
+                            res.cookie("user",rows[0].user_name,opcionesCookie)
 
                             //  res.cookie("access",rows[0].access_level,{maxAge:28800000,httpOnly:true,secure:true})
-                            res.redirect("/")
+                            res.redirect("/panel")
                         } else{
                             res.redirect("/login")
                         }

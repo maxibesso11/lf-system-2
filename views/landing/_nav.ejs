@@ -1,0 +1,28 @@
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="/" aria-label="<%= empresa.nombre %>, inicio">
+      <img src="/landing/img/logo-azul.png" alt="<%= empresa.nombre %>" width="200" height="41">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="/#productor">Productores</a></li>
+        <li><a href="/#transportista">Transportistas</a></li>
+        <li><a href="/#numeros">Nuestro 2026</a></li>
+        <li><a href="/#sucursales">Sucursales</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+      </ul>
+      <div class="nav__acciones">
+        <% if (logueado) { %>
+          <a class="nav__ingresar" href="/panel" rel="nofollow">Ir al panel</a>
+        <% } else { %>
+          <a class="nav__ingresar" href="/login" rel="nofollow">Ingresar</a>
+        <% } %>
+        <a class="btn btn--azul btn--chico" href="/#cotizar">Cotizá tu flete</a>
+      </div>
+    </nav>
+  </div>
+</header>

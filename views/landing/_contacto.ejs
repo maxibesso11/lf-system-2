@@ -1,0 +1,97 @@
+<section class="seccion seccion--azul contacto" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="contenedor contacto__grid">
+    <div class="contacto__info">
+      <p class="sobretitulo sobretitulo--claro">Contacto</p>
+      <h2 id="contacto-titulo" class="titulo">Contanos qué <em>necesitás mover</em></h2>
+      <p class="lead">Pedí tu cotización de flete o sumate como transportista. Te responde un operador a la brevedad.</p>
+
+      <div class="operador">
+        <img src="/landing/img/iso-blanco.png" alt="" width="44" height="44" loading="lazy">
+        <div>
+          <p class="operador__nombre"><%= empresa.contacto.nombre %></p>
+          <p class="operador__rol"><%= empresa.contacto.rol %></p>
+        </div>
+      </div>
+      <ul class="contacto__lista">
+        <li>
+          <%- include("_icono", { nombre: "whatsapp" }) %>
+          <a href="<%= whatsappLink(sucursal ? `Hola, quiero hacer una consulta para la sucursal ${sucursal.ciudad}.` : 'Hola, quiero hacer una consulta a Transportadora La Fortaleza.') %>" target="_blank" rel="noopener">WhatsApp <%= empresa.contacto.telefono %></a>
+        </li>
+        <li>
+          <%- include("_icono", { nombre: "telefono" }) %>
+          <a href="tel:<%= empresa.contacto.telefonoE164 %>">Llamar al <%= empresa.contacto.telefono %></a>
+        </li>
+        <li>
+          <%- include("_icono", { nombre: "correo" }) %>
+          <a href="mailto:<%= empresa.contacto.email %>"><%= empresa.contacto.email %></a>
+        </li>
+      </ul>
+    </div>
+
+    <form class="form corte" method="post" action="/contacto" novalidate data-form-contacto>
+      <% if (enviado === "ok") { %>
+        <p class="form__aviso form__aviso--ok" role="status">¡Gracias! Recibimos tu mensaje y te vamos a contactar pronto.</p>
+      <% } else if (enviado === "error") { %>
+        <p class="form__aviso form__aviso--error" role="alert">No pudimos enviar tu mensaje. Revisá los datos o escribinos por WhatsApp.</p>
+      <% } else if (enviado === "limite") { %>
+        <p class="form__aviso form__aviso--error" role="alert">Recibimos varios mensajes seguidos. Probá en unos minutos o escribinos por WhatsApp.</p>
+      <% } %>
+      <p class="form__aviso" role="status" aria-live="polite" data-form-estado hidden></p>
+
+      <fieldset class="form__perfil">
+        <legend>¿Quién sos?</legend>
+        <label class="opcion"><input type="radio" name="perfil" value="cliente" checked> <span>Necesito transporte</span></label>
+        <label class="opcion"><input type="radio" name="perfil" value="transportista"> <span>Soy transportista</span></label>
+      </fieldset>
+
+      <div class="form__fila">
+        <label class="campo">
+          <span>Nombre y apellido *</span>
+          <input type="text" name="nombre" autocomplete="name" required minlength="2" maxlength="100">
+        </label>
+        <label class="campo" data-solo-cliente>
+          <span>Empresa</span>
+          <input type="text" name="empresa" autocomplete="organization" maxlength="120">
+        </label>
+      </div>
+      <div class="form__fila">
+        <label class="campo">
+          <span>Teléfono / WhatsApp *</span>
+          <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="Ej: 351 123 4567">
+        </label>
+        <label class="campo">
+          <span>Correo electrónico</span>
+          <input type="email" name="email" autocomplete="email" maxlength="120">
+        </label>
+      </div>
+      <div class="form__fila">
+        <label class="campo">
+          <span>Sucursal más cercana</span>
+          <select name="sucursal">
+            <option value="">Sin preferencia</option>
+            <% sucursales.forEach((s) => { %>
+              <option value="<%= s.slug %>" <%= sucursal && sucursal.slug === s.slug ? "selected" : "" %>><%= s.ciudad %> (<%= s.provincia %>)</option>
+            <% }) %>
+          </select>
+        </label>
+        <label class="campo">
+          <span data-detalle-label>Carga y ruta</span>
+          <input type="text" name="detalle" maxlength="200" data-detalle placeholder="Ej: 300 t de maíz, Huinca Renancó a Rosario">
+        </label>
+      </div>
+      <label class="campo">
+        <span>Mensaje</span>
+        <textarea name="mensaje" rows="3" maxlength="2000"></textarea>
+      </label>
+
+      <div class="form__trampa" aria-hidden="true">
+        <label>No completar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <input type="hidden" name="ts" value="<%= formTs %>">
+      <input type="hidden" name="origen" value="<%= path %>">
+
+      <button class="btn btn--azul btn--grande btn--ancho" type="submit">Enviar consulta</button>
+      <p class="form__nota">* Obligatorios. Usamos tus datos solo para responder tu consulta.</p>
+    </form>
+  </div>
+</section>

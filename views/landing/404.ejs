@@ -1,0 +1,36 @@
+<%- include("_head", {
+  titulo: "Página no encontrada | Transportadora La Fortaleza",
+  descripcion: "La página que buscás no existe o cambió de dirección."
+}) %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <section class="hero-sucursal error-404" aria-labelledby="titulo-404">
+    <div class="contenedor">
+      <p class="sobretitulo sobretitulo--claro">Error 404</p>
+      <h1 id="titulo-404">Esta página <em>no existe</em></h1>
+      <p class="lead">Puede que la dirección esté mal escrita o que la página haya cambiado de lugar.</p>
+      <div class="acciones">
+        <a class="btn btn--blanco btn--grande" href="/">Ir al inicio</a>
+        <a class="btn btn--borde-claro btn--grande" href="/#cotizar">Cotizá tu flete</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris seccion--compacta" aria-labelledby="sucursales-404">
+    <div class="contenedor">
+      <h2 class="subtitulo" id="sucursales-404">Nuestras sucursales</h2>
+      <ul class="sucursales sucursales--fila sucursales--cuatro">
+        <% sucursales.forEach((s) => { %>
+          <li class="sucursal corte">
+            <span class="sucursal__prov"><%= s.provincia %></span>
+            <h3><a href="/sucursales/<%= s.slug %>"><%= s.ciudad %></a></h3>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<%- include("_footer") %>

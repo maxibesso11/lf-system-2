@@ -1,0 +1,119 @@
+<%
+  const urlActual = site + path;
+  const ogImagen = site + "/landing/img/og-la-fortaleza.jpg";
+  const tel = empresa.contacto.telefonoE164;
+  const sucursalLD = (s) => ({
+    "@type": "LocalBusiness",
+    "@id": `${site}/sucursales/${s.slug}#sucursal`,
+    "name": `${empresa.nombre} - Sucursal ${s.ciudad}`,
+    "url": `${site}/sucursales/${s.slug}`,
+    "image": `${site}/landing/img/flota-la-fortaleza.jpg`,
+    "telephone": tel,
+    "email": empresa.contacto.email,
+    "address": {
+      "@type": "PostalAddress",
+      ...(s.direccion ? { "streetAddress": s.direccion } : {}),
+      "addressLocality": s.ciudad.replace(" Capital", ""),
+      "addressRegion": s.provincia,
+      "addressCountry": "AR"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": s.geo.lat, "longitude": s.geo.lng },
+    "areaServed": s.zona,
+    "parentOrganization": { "@id": `${site}/#organizacion` }
+  });
+  const grafo = [
+    {
+      "@type": "Organization",
+      "@id": `${site}/#organizacion`,
+      "name": empresa.nombre,
+      "legalName": empresa.razonSocial,
+      "url": `${site}/`,
+      "logo": `${site}/icon-512.png`,
+      "image": `${site}/landing/img/flota-la-fortaleza.jpg`,
+      "description": "Empresa de logística y transporte de cereales, oleaginosas, fertilizantes y cargas a granel en Argentina.",
+      "email": empresa.contacto.email,
+      "telephone": tel,
+      "contactPoint": [{
+        "@type": "ContactPoint",
+        "telephone": tel,
+        "email": empresa.contacto.email,
+        "contactType": "customer service",
+        "areaServed": "AR",
+        "availableLanguage": "es"
+      }],
+      "areaServed": empresa.provincias.map((p) => ({ "@type": "AdministrativeArea", "name": `${p}, Argentina` })),
+      "knowsAbout": ["Transporte de granos", "Logística de cereales", "Transporte de fertilizantes", "Fletes a granel"],
+      "subOrganization": sucursales.map((s) => ({ "@id": `${site}/sucursales/${s.slug}#sucursal` }))
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site}/#sitio`,
+      "url": `${site}/`,
+      "name": empresa.nombre,
+      "inLanguage": "es-AR",
+      "publisher": { "@id": `${site}/#organizacion` }
+    },
+    ...sucursales.map(sucursalLD)
+  ];
+  if (sucursal) {
+    grafo.push({
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": `${site}/` },
+        { "@type": "ListItem", "position": 2, "name": "Sucursales", "item": `${site}/#sucursales` },
+        { "@type": "ListItem", "position": 3, "name": sucursal.ciudad, "item": urlActual }
+      ]
+    });
+  } else {
+    grafo.push({
+      "@type": "FAQPage",
+      "mainEntity": faq.map((f) => ({
+        "@type": "Question",
+        "name": f.pregunta,
+        "acceptedAnswer": { "@type": "Answer", "text": f.respuesta }
+      }))
+    });
+  }
+  const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grafo }).replace(/</g, "\\u003c");
+%><!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %></title>
+  <meta name="description" content="<%= descripcion %>">
+  <% if (typeof noindex !== "undefined" && noindex) { %><meta name="robots" content="noindex, follow"><% } else { %><meta name="robots" content="index, follow, max-image-preview:large"><% } %>
+  <% if (!(typeof noindex !== "undefined" && noindex)) { %><link rel="canonical" href="<%= urlActual %>"><% } %>
+  <meta name="theme-color" content="#023e8a">
+  <meta name="geo.region" content="AR">
+  <% if (verificacion.google) { %><meta name="google-site-verification" content="<%= verificacion.google %>"><% } %>
+  <% if (verificacion.bing) { %><meta name="msvalidate.01" content="<%= verificacion.bing %>"><% } %>
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="<%= empresa.nombre %>">
+  <meta property="og:title" content="<%= titulo %>">
+  <meta property="og:description" content="<%= descripcion %>">
+  <meta property="og:url" content="<%= urlActual %>">
+  <meta property="og:image" content="<%= ogImagen %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Camión de Transportadora La Fortaleza en ruta">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= titulo %>">
+  <meta name="twitter:description" content="<%= descripcion %>">
+  <meta name="twitter:image" content="<%= ogImagen %>">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap">
+  <% if (typeof precarga !== "undefined" && precarga) { %><link rel="preload" as="image" href="<%= precarga %>" type="image/webp" fetchpriority="high"<% if (typeof precargaMovil !== "undefined" && precargaMovil) { %> media="(min-width: 761px)"><link rel="preload" as="image" href="<%= precargaMovil %>" type="image/webp" fetchpriority="high" media="(max-width: 760px)"<% } %>><% } %>
+  <link rel="stylesheet" href="/landing/css/landing.css?v=9">
+  <script type="application/ld+json"><%- jsonLd %></script>
+</head>
