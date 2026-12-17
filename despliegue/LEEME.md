@@ -8,18 +8,20 @@ Esto publica **solo el sistema de logística con la landing nueva**. No instala 
    `lafortaleza.site` y `www.lafortaleza.site`. Puede tardar unas horas en propagarse.
 2. **Revisar el servidor** (no cambia nada, muestra cómo corre hoy el sistema, nginx, DNS y si puede mandar correos):
    ```powershell
-   .\despliegue\desplegar.ps1 -Servidor usuario@IP-DEL-VPS -Revisar
+   .\despliegue\desplegar.cmd -Servidor usuario@IP-DEL-VPS -Revisar
    ```
    Fijate en la línea **Carpeta:**: si el sistema ya corre en otra carpeta que `/opt/la-fortaleza`, usá `-Carpeta` con esa ruta en los pasos siguientes.
 
 ## Primera instalación
 
 ```powershell
-.\despliegue\desplegar.ps1 -Servidor usuario@IP-DEL-VPS -Dominio lafortaleza.site [-Carpeta /ruta/actual]
+.\despliegue\desplegar.cmd -Servidor usuario@IP-DEL-VPS -Dominio lafortaleza.site [-Carpeta /ruta/actual]
 ```
 
 - La primera vez crea el archivo **`.env`** en el servidor y se detiene **sin tocar nada**. Completalo:
   `sudo nano /opt/la-fortaleza/.env` → `DB_PASSWORD`, `DB_NAME`, `EMAIL_PASS` (ver `.env.example`).
+  O más fácil: agregá **`-Claves`** al comando y se copian solas las claves de la base y del correo
+  (`DB_*` y `EMAIL_*`) del `.env` de esta PC al del servidor, sin mostrarse en pantalla.
 - Volvé a correr el mismo comando: guarda un respaldo, copia los archivos, instala dependencias, reinicia el sistema
   y crea el sitio de nginx para `lafortaleza.site` (y `www` → sin `www`).
 - Activá el HTTPS en el servidor:
@@ -30,7 +32,7 @@ Esto publica **solo el sistema de logística con la landing nueva**. No instala 
 ## Actualizaciones
 
 ```powershell
-.\despliegue\desplegar.ps1 -Servidor usuario@IP-DEL-VPS [-Carpeta /ruta/actual]
+.\despliegue\desplegar.cmd -Servidor usuario@IP-DEL-VPS [-Carpeta /ruta/actual]
 ```
 
 Nunca pisa el `.env` del servidor; si hay variables nuevas en `.env.example` las agrega con su valor por defecto.

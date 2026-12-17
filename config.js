@@ -6,7 +6,21 @@ import { fileURLToPath } from "node:url";
 // Configuración por variables de entorno. Se leen del archivo .env de la carpeta del proyecto
 // (ver .env.example). Las claves NUNCA van escritas en el código: solo en el .env de cada máquina.
 const archivoEnv = path.join(path.dirname(fileURLToPath(import.meta.url)), ".env");
-if (fs.existsSync(archivoEnv)) process.loadEnvFile(archivoEnv);
+if (fs.existsSync(archivoEnv)) {
+    if (typeof process.loadEnvFile === "function") process.loadEnvFile(archivoEnv);
+    else {
+        // Node anterior a 20.12 (por ejemplo si pm2 arrancó con un Node viejo): mismo formato, leído a mano.
+        // Igual que loadEnvFile, no pisa variables que ya vengan definidas.
+        for (const linea of fs.readFileSync(archivoEnv, "utf8").split(/\r?\n/)) {
+            const m = linea.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+            if (!m || m[1] in process.env) continue;
+            let valor = m[2].trim();
+            const comillas = valor.match(/^(["'`])([\s\S]*)\1$/);
+            valor = comillas ? comillas[2] : valor.replace(/\s+#.*$/, "");
+            process.env[m[1]] = valor;
+        }
+    }
+}
 
 const env = process.env;
 export const PRODUCCION = env.NODE_ENV === "production";

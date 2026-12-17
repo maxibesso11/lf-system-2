@@ -1,6 +1,7 @@
 import express from "express";
 import morgan from "morgan";
 import path from "path";
+import { fileURLToPath } from "url";
 import mysql from "mysql2";
 import myConnection from "express-myconnection";
 import router from "./routes/routes.js";
@@ -48,7 +49,8 @@ app.use(myConnection(mysql, {
 app.use(express.urlencoded({ extended: false }));
 
 //settings
-const __dirname = path.resolve(path.dirname(""));
+// Carpeta del proyecto (no la carpeta desde donde se lanzó: pm2 puede arrancarlo desde otra)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.set("port", PORT);
