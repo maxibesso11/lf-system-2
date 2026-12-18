@@ -9,7 +9,7 @@ import cookieParser from "cookie-parser";
 import landingControls from "./routes/landingControls.js";
 import cookieSession from "./routes/cookies.js";
 
-import { DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER, PORT, HOST, COOKIE_SECRET, PRODUCCION } from "./config.js";
+import { DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER, PORT, HOST, COOKIE_SECRET, PRODUCCION, SITE_URL } from "./config.js";
 
 const app = express();
 app.disable("x-powered-by");
@@ -25,6 +25,12 @@ app.use(morgan(PRODUCCION ? "combined" : "dev", {
 
 // Encabezados de seguridad + páginas internas fuera de los buscadores
 const PUBLICAS = /^\/($|productores$|transportistas$|nosotros$|sucursales$|preguntas-frecuentes$|sucursales\/|transporte-de-granos\/|landing\/|robots\.txt$|sitemap\.xml$|site\.webmanifest$|favicon|icon-|apple-touch-icon|contacto$)/;
+// www.lafortaleza.site -> lafortaleza.site (una sola dirección para Google)
+const DOMINIO = new URL(SITE_URL).hostname;
+app.use((req, res, next) => {
+    if (req.hostname === `www.${DOMINIO}`) return res.redirect(301, SITE_URL + req.originalUrl);
+    next();
+});
 app.use((req, res, next) => {
     res.set({
         "X-Content-Type-Options": "nosniff",

@@ -87,6 +87,8 @@ landingControls.robots = (req, res) => {
             "Allow: /icon-512.png",
             "Allow: /apple-touch-icon.png",
             "Allow: /site.webmanifest",
+            "Allow: /sitemap.xml$",
+            "Allow: /robots.txt$",
             "Disallow: /",
             "",
             `Sitemap: ${site}/sitemap.xml`,
