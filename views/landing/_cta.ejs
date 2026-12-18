@@ -1,0 +1,14 @@
+<%# Cierre de cada página: invitación a cotizar o sumarse, con WhatsApp y el formulario de contacto %>
+<% const _cta = typeof cta !== "undefined" && cta ? cta : {}; %>
+<section class="seccion seccion--azul seccion--compacta cta-final" aria-labelledby="cta-titulo">
+  <div class="contenedor banda-sumate">
+    <div>
+      <h2 id="cta-titulo" class="titulo"><%- _cta.titulo || "¿Qué necesitás <em>mover</em>?" %></h2>
+      <p class="lead"><%- _cta.texto || "Pedí tu cotización de flete o sumate como transportista. Te responde un operador a la brevedad." %></p>
+    </div>
+    <div class="cta-final__acciones">
+      <a class="btn btn--blanco btn--grande" href="<%= whatsappLink(_cta.whatsapp || 'Hola, quiero hacer una consulta a Transportadora La Fortaleza.') %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> <%= _cta.boton || "Escribinos por WhatsApp" %></a>
+      <a class="btn btn--borde-claro btn--grande" href="/contacto<%= _cta.perfil ? '?perfil=' + _cta.perfil : _cta.sucursal ? '?sucursal=' + _cta.sucursal : '' %>">Dejanos tus datos</a>
+    </div>
+  </div>
+</section>

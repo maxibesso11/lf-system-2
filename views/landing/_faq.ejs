@@ -1,0 +1,22 @@
+<%# Preguntas frecuentes de una página: "preguntas" es la lista a mostrar %>
+<section class="seccion" id="preguntas" aria-labelledby="faq-titulo">
+  <div class="contenedor faq-grid">
+    <div>
+      <p class="sobretitulo">Preguntas frecuentes</p>
+      <h2 id="faq-titulo" class="titulo">Lo que más <em>nos consultan</em></h2>
+      <p>¿No encontrás tu respuesta? Escribinos y te contesta un operador.</p>
+      <div class="acciones">
+        <a class="btn btn--borde" href="<%= whatsappLink('Hola, tengo una consulta para Transportadora La Fortaleza.') %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Hacer una consulta</a>
+        <% if (preguntas.length < faq.length) { %><a class="enlace" href="/preguntas-frecuentes">Ver todas las preguntas <%- include("_icono", { nombre: "flecha" }) %></a><% } %>
+      </div>
+    </div>
+    <div class="faq">
+      <% preguntas.forEach((f, i) => { %>
+        <details <%= i === 0 ? "open" : "" %>>
+          <summary><%= f.pregunta %></summary>
+          <p><%= f.respuesta %></p>
+        </details>
+      <% }) %>
+    </div>
+  </div>
+</section>

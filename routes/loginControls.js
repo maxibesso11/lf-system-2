@@ -16,7 +16,7 @@ const comparePassword = ((pass)=>{
   })
 
 LoginControls.login = (req,res) =>{
-    res.render("login");
+    res.render("login", { error: req.query.error === "1", logueado: cookieSession.verifyCookie(req, 1) });
 };
 
 LoginControls.home = (req,res) => {
@@ -43,7 +43,7 @@ LoginControls.LoginCheck = (req,res)=>{
             conn.query("SELECT * FROM USERS WHERE USER_NAME = ?",[userData.username],(err,rows)=>{
                 if(!err){
                     if(rows.length==0){
-                        res.redirect("/login")
+                        res.redirect("/login?error=1")
                     } else {
                         if(bcrypt.compareSync(userData.password,rows[0].password)){
                             const token = cookieSession.createCookie(rows[0].access_level)
@@ -54,7 +54,7 @@ LoginControls.LoginCheck = (req,res)=>{
                             //  res.cookie("access",rows[0].access_level,{maxAge:28800000,httpOnly:true,secure:true})
                             res.redirect("/panel")
                         } else{
-                            res.redirect("/login")
+                            res.redirect("/login?error=1")
                         }
                     }   
                 } else {

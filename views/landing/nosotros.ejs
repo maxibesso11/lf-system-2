@@ -1,0 +1,121 @@
+<%
+  const migas = [{ nombre: "Inicio", url: "/" }, { nombre: "Nosotros", url: "/nosotros" }];
+%>
+<%- include("_head", {
+  titulo: "Nosotros: 13.084 viajes y 377.719 t en 2026 | La Fortaleza",
+  descripcion: "Conocé Transportadora La Fortaleza: logística de granos en 10 provincias, 135 clientes y más de 1.500 transportistas. Nuestro 2026 en números, mes a mes.",
+  precarga: "/landing/img/flota-la-fortaleza.webp",
+  imagenPagina: "/landing/img/flota-la-fortaleza.jpg",
+  tipoPagina: "AboutPage",
+  migas
+}) %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <%- include("_cabecera", { migas, cabecera: {
+    sobretitulo: "Quiénes somos",
+    titulo: "Logística de granos <em>en 10 provincias</em>",
+    lead: `${empresa.lema} Trabajamos en ${empresa.provincias.slice(0, -1).join(", ")} y ${empresa.provincias.at(-1)}, con cuatro sucursales.`,
+    acciones: [
+      { texto: "Ver sucursales", href: "/sucursales" },
+      { texto: "Contacto", href: "/contacto", estilo: "btn--borde" }
+    ],
+    foto: { archivo: "flota-la-fortaleza", ancho: 1080, alto: 990, posicion: "80% 75%", alt: "Camión con la marca de Transportadora La Fortaleza en una ruta de montaña" }
+  } }) %>
+
+  <section class="cifras-barra cifras-barra--sola" aria-label="Nuestro 2026 en números">
+    <div class="contenedor">
+      <ul class="cifras-barra__lista">
+        <% numeros.principales.forEach((n) => { %>
+          <li><strong><%= n.valor %></strong><span><%= n.texto %></span></li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2026 EN NÚMEROS ============ -->
+  <section class="seccion" id="numeros" aria-labelledby="numeros-titulo">
+    <div class="contenedor">
+      <div class="encabezado encabezado--doble">
+        <div>
+          <p class="sobretitulo">Nuestros aportes a esta cosecha</p>
+          <h2 id="numeros-titulo" class="titulo">Nuestro 2026 <em>en números</em></h2>
+        </div>
+        <p class="lead"><strong><%= numeros.clientes %> clientes</strong> confiaron en nosotros, movimos <strong>más de 20 tipos de carga</strong> y sumamos <strong>más de <%= numeros.viajesPorMes.replace("+", "") %> viajes por mes</strong>.</p>
+      </div>
+
+      <div class="graficos">
+        <figure class="grafico">
+          <figcaption>
+            <h3>Viajes por grano</h3>
+            <p class="nota">13.084 viajes, <%= numeros.periodo %></p>
+          </figcaption>
+          <% const maxViajes = Math.max(...numeros.granos.map((g) => g.viajes)); %>
+          <table class="barras">
+            <caption class="sr-only">Viajes realizados por grano, <%= numeros.periodo %></caption>
+            <thead class="sr-only"><tr><th scope="col">Grano</th><th scope="col">Viajes</th></tr></thead>
+            <tbody>
+              <% numeros.granos.forEach((g) => { %>
+                <tr class="barras__fila" title="<%= g.nombre %>: <%= g.viajes.toLocaleString('es-AR') %> viajes">
+                  <th scope="row" class="barras__nombre"><%= g.nombre %></th>
+                  <td class="barras__celda">
+                    <span class="barras__barra" style="--v:<%= (g.viajes / maxViajes * 100).toFixed(1) %>%" aria-hidden="true"></span>
+                    <span class="barras__valor"><%= g.viajes.toLocaleString("es-AR") %></span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+          <p class="nota">"Otros" incluye trigo, cebada, sorgo, fertilizantes y otras cargas.</p>
+        </figure>
+
+        <figure class="grafico">
+          <figcaption>
+            <h3>Toneladas transportadas por mes</h3>
+            <p class="nota"><strong><%= numeros.mejorMes.nombre %></strong> fue nuestro mejor mes: <%= numeros.mejorMes.viajes %> viajes y <%= numeros.mejorMes.toneladas %> t.</p>
+          </figcaption>
+          <% const maxT = Math.max(...numeros.meses.map((m) => m.t)); %>
+          <table class="columnas">
+            <caption class="sr-only">Toneladas transportadas por mes, <%= numeros.periodo %></caption>
+            <thead class="sr-only"><tr><th scope="col">Mes</th><th scope="col">Toneladas</th></tr></thead>
+            <tbody>
+              <% numeros.meses.forEach((m) => { %>
+                <tr class="columnas__col<%= m.t === maxT ? ' es-max' : '' %>" tabindex="0" title="<%= m.nombre %>: <%= m.t.toLocaleString('es-AR') %> t">
+                  <th scope="row"><span aria-hidden="true"><%= m.mes %></span><span class="sr-only"><%= m.nombre %></span></th>
+                  <td>
+                    <span class="columnas__tip" aria-hidden="true"><%= m.nombre %><br><b><%= m.t.toLocaleString("es-AR") %> t</b></span>
+                    <span class="columnas__barra" style="--v:<%= (m.t / maxT * 100).toFixed(1) %>%" aria-hidden="true"></span>
+                    <span class="sr-only"><%= m.t.toLocaleString("es-AR") %> toneladas</span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+          <p class="nota">Los picos de marzo, mayo y julio acompañan la cosecha gruesa de arroz, maíz y soja. Octubre: datos hasta el 23/10/2026.</p>
+        </figure>
+      </div>
+      <p class="nota nota--fuente"><%= numeros.fuente %></p>
+    </div>
+  </section>
+
+  <!-- ============ CLIENTES ============ -->
+  <section class="clientes" aria-labelledby="clientes-titulo">
+    <div class="contenedor clientes__cabeza">
+      <h2 id="clientes-titulo">Empresas que confían en nosotros</h2>
+      <p><%= numeros.clientes %> clientes en 2026</p>
+    </div>
+    <div class="clientes__cinta">
+      <ul class="clientes__lista">
+        <% clientes.forEach((c) => { %><li><%= c %></li><% }) %>
+      </ul>
+      <ul class="clientes__lista" aria-hidden="true">
+        <% clientes.forEach((c) => { %><li><%= c %></li><% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <%- include("_cta") %>
+</main>
+
+<%- include("_footer") %>

@@ -1,6 +1,11 @@
 (() => {
   document.documentElement.classList.add("js");
 
+  // ---------- Enlaces viejos de la portada (/#productor, etc.) -> sus páginas nuevas ----------
+  const MOVIDAS = { "#productor": "/productores", "#transportista": "/transportistas", "#parador": "/transportistas#parador",
+    "#numeros": "/nosotros", "#sucursales": "/sucursales", "#contacto": "/contacto", "#preguntas": "/preguntas-frecuentes" };
+  if (location.pathname === "/" && MOVIDAS[location.hash]) { location.replace(MOVIDAS[location.hash]); return; }
+
   // ---------- Menú móvil ----------
   const toggle = document.querySelector(".nav__toggle");
   const menu = document.getElementById("menu");
@@ -43,9 +48,9 @@
   const ajustarPerfil = () => {
     if (!form) return;
     const transportista = form.perfil.value === "transportista";
-    detalleLabel.textContent = transportista ? "Tipo de unidad" : "Carga y ruta";
+    detalleLabel.textContent = transportista ? "Unidades y zona" : "Carga y ruta";
     detalle.placeholder = transportista
-      ? "Ej: semirremolque cerealero, zona Villa Huidobro"
+      ? "Ej: 3 semirremolques cerealeros, zona Villa Huidobro"
       : "Ej: 300 t de maíz, Huinca Renancó a Rosario";
     soloCliente.forEach((el) => { el.hidden = transportista; });
   };
@@ -73,6 +78,12 @@
       window.open(`https://wa.me/5493544589105?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
     });
     const alt = cotizador.querySelector("[data-cotizador-form]");
+    if (alt && !form) {
+      // El formulario está en /contacto: se pasa lo que cargó en el cotizador
+      alt.addEventListener("click", () => {
+        location.href = "/contacto?perfil=cliente&detalle=" + encodeURIComponent(resumen().replace(/^./, (c) => c.toUpperCase())) + "#contacto";
+      });
+    }
     if (alt && form) {
       alt.addEventListener("click", () => {
         elegirPerfil("cliente");

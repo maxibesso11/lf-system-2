@@ -1,0 +1,24 @@
+<%# Cabecera de las páginas secundarias: ruta, título (h1), bajada, botones y foto %>
+<section class="cabecera" aria-labelledby="cabecera-titulo">
+  <div class="contenedor cabecera__grid">
+    <div>
+      <%- include("_migas", { migas }) %>
+      <p class="sobretitulo"><%= cabecera.sobretitulo %></p>
+      <h1 id="cabecera-titulo"><%- cabecera.titulo %></h1>
+      <p class="cabecera__lead"><%- cabecera.lead %></p>
+      <% if (cabecera.acciones && cabecera.acciones.length) { %>
+        <div class="acciones">
+          <% cabecera.acciones.forEach((a) => { %>
+            <a class="btn <%= a.estilo || 'btn--azul' %> btn--grande" href="<%= a.href %>"<% if (a.externo) { %> target="_blank" rel="noopener"<% } %>><% if (a.icono) { %><%- include("_icono", { nombre: a.icono }) %> <% } %><%= a.texto %></a>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+    <% if (cabecera.foto) { %>
+      <picture class="cabecera__foto corte">
+        <source srcset="/landing/img/<%= cabecera.foto.archivo %>.webp" type="image/webp">
+        <img src="/landing/img/<%= cabecera.foto.archivo %>.jpg"<% if (cabecera.foto.posicion) { %> style="object-position: <%= cabecera.foto.posicion %>"<% } %> width="<%= cabecera.foto.ancho %>" height="<%= cabecera.foto.alto %>" fetchpriority="high" alt="<%= cabecera.foto.alt %>">
+      </picture>
+    <% } %>
+  </div>
+</section>

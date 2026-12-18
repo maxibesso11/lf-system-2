@@ -9,11 +9,9 @@
     </button>
     <nav class="nav__menu" id="menu" aria-label="Principal">
       <ul>
-        <li><a href="/#productor">Productores</a></li>
-        <li><a href="/#transportista">Transportistas</a></li>
-        <li><a href="/#numeros">Nuestro 2026</a></li>
-        <li><a href="/#sucursales">Sucursales</a></li>
-        <li><a href="/#contacto">Contacto</a></li>
+        <% [["/productores", "Productores"], ["/transportistas", "Transportistas"], ["/nosotros", "Nosotros"], ["/sucursales", "Sucursales"], ["/contacto", "Contacto"]].forEach(([url, texto]) => { %>
+          <li><a href="<%= url %>"<% if (path === url || path.startsWith(url + "/")) { %> aria-current="page"<% } %>><%= texto %></a></li>
+        <% }) %>
       </ul>
       <div class="nav__acciones">
         <% if (logueado) { %>

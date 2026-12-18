@@ -1,0 +1,58 @@
+<%
+  const migas = [{ nombre: "Inicio", url: "/" }, { nombre: "Sucursales", url: "/sucursales" }];
+%>
+<%- include("_head", {
+  titulo: "Sucursales de transporte de granos en 3 provincias | La Fortaleza",
+  descripcion: "Sucursales de transporte de granos en Villa Huidobro, Huinca Renancó, Corrientes y Quimilí. Cargas en 10 provincias y atención por WhatsApp.",
+  precarga: null,
+  imagenPagina: "/landing/img/mapa-argentina.png",
+  tipoPagina: "CollectionPage",
+  migas,
+  datosExtra: [{
+    "@type": "ItemList",
+    "@id": `${site}/sucursales#lista`,
+    "name": "Sucursales de Transportadora La Fortaleza",
+    "itemListElement": sucursales.map((s, i) => ({ "@type": "ListItem", "position": i + 1, "url": `${site}/sucursales/${s.slug}`, "name": `Sucursal ${s.ciudad}` }))
+  }]
+}) %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <section class="hero-sucursal" aria-labelledby="hero-titulo">
+    <div class="contenedor hero-sucursal__grid">
+      <div>
+        <%- include("_migas", { migas }) %>
+        <p class="sobretitulo sobretitulo--claro">Áreas de operación</p>
+        <h1 id="hero-titulo">4 sucursales, <em>10 provincias</em></h1>
+        <p class="hero__lead">Estamos en <%= empresa.provincias.slice(0, -1).join(", ") %> y <%= empresa.provincias.at(-1) %>, con participación destacada en la cosecha de arroz, maní, soja y maíz.</p>
+        <div class="acciones">
+          <a class="btn btn--blanco btn--grande" href="<%= whatsappLink('Hola, quiero hacer una consulta a Transportadora La Fortaleza.') %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Consultar por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-sucursal__mapa">
+        <%- include("_mapa") %>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris" aria-labelledby="lista-titulo">
+    <div class="contenedor">
+      <h2 id="lista-titulo" class="sr-only">Nuestras sucursales</h2>
+      <ul class="sucursales sucursales--fila sucursales--dos">
+        <% sucursales.forEach((s) => { %><%- include("_sucursal-tarjeta", { s, conDireccion: true }) %><% }) %>
+      </ul>
+      <div class="zonas" id="zonas">
+        <h2 class="subtitulo">Zonas de operación</h2>
+        <p>Empresas que buscan transporte y transportistas que quieren sumarse: elegí tu provincia.</p>
+        <ul class="chips zonas-lista">
+          <% provincias.forEach((x) => { %><li><a href="/transporte-de-granos/<%= x.slug %>"><%= x.nombre %></a></li><% }) %>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <%- include("_cta") %>
+</main>
+
+<%- include("_footer") %>

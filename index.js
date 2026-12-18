@@ -24,7 +24,7 @@ app.use(morgan(PRODUCCION ? "combined" : "dev", {
 }));
 
 // Encabezados de seguridad + páginas internas fuera de los buscadores
-const PUBLICAS = /^\/($|sucursales\/|landing\/|robots\.txt$|sitemap\.xml$|site\.webmanifest$|favicon|icon-|apple-touch-icon|contacto$)/;
+const PUBLICAS = /^\/($|productores$|transportistas$|nosotros$|sucursales$|preguntas-frecuentes$|sucursales\/|transporte-de-granos\/|landing\/|robots\.txt$|sitemap\.xml$|site\.webmanifest$|favicon|icon-|apple-touch-icon|contacto$)/;
 app.use((req, res, next) => {
     res.set({
         "X-Content-Type-Options": "nosniff",

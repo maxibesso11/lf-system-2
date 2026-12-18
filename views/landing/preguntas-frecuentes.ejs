@@ -1,0 +1,28 @@
+<%
+  const migas = [{ nombre: "Inicio", url: "/" }, { nombre: "Preguntas frecuentes", url: "/preguntas-frecuentes" }];
+%>
+<%- include("_head", {
+  titulo: "Preguntas frecuentes sobre fletes de granos | La Fortaleza",
+  descripcion: "Zonas donde trabajamos, cargas y equipos, cómo pedir una cotización de flete, cómo sumarte como transportista y dónde está el Parador de Camiones.",
+  precarga: null,
+  tipoPagina: "FAQPage",
+  migas
+}) %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <section class="cabecera cabecera--corta" aria-labelledby="cabecera-titulo">
+    <div class="contenedor">
+      <%- include("_migas", { migas }) %>
+      <h1 id="cabecera-titulo">Preguntas frecuentes</h1>
+      <p class="cabecera__lead">Lo que más nos consultan productores, acopios y transportistas.</p>
+    </div>
+  </section>
+
+  <%- include("_faq", { preguntas: faq }) %>
+
+  <%- include("_cta") %>
+</main>
+
+<%- include("_footer") %>

@@ -1,0 +1,122 @@
+<%
+  // Página de una zona de operación: empresas que buscan transporte + transportistas que quieren sumarse
+  const p = provincia;
+  const ruta = `/transporte-de-granos/${p.slug}`;
+  const migas = [{ nombre: "Inicio", url: "/" }, { nombre: "Zonas de operación", url: "/sucursales" }, { nombre: p.nombre, url: ruta }];
+  const lista = (a) => a.length > 1 ? `${a.slice(0, -1).join(", ")} y ${a.at(-1)}` : a[0];
+  const granos = lista(p.granos.map((g) => g.toLowerCase()));
+  const deLaZona = p.sucursales.map((s) => getSucursal(s));
+  // En el Litoral arrocero no se usan semirremolques cerealeros
+  const unidades = p.sucursales.every((s) => s === "corrientes") ? transportista.unidades.filter((u) => !/cerealeros/i.test(u)) : transportista.unidades;
+  const waCotizar = whatsappLink(`Hola, quiero cotizar un flete en ${p.nombre}.`);
+  const waSumarme = whatsappLink(`Hola, soy transportista de ${p.nombre} y quiero sumarme a La Fortaleza.`);
+%>
+<%- include("_head", {
+  titulo: `Transporte de granos en ${p.nombre} | La Fortaleza`,
+  descripcion: `Fletes de ${granos} en ${p.nombre}. Camiones con GPS 24/7 y cargas para transportistas con adelanto de gasoil. Cotizá por WhatsApp.`,
+  precarga: null,
+  migas,
+  datosExtra: [{
+    "@type": "Service",
+    "@id": `${site}${ruta}#servicio`,
+    "name": `Transporte de granos en ${p.nombre}`,
+    "serviceType": "Transporte de cargas a granel",
+    "description": p.intro,
+    "provider": { "@id": `${site}/#organizacion` },
+    "areaServed": { "@type": "AdministrativeArea", "name": `${p.nombre}, Argentina` },
+    "availableChannel": { "@type": "ServiceChannel", "serviceUrl": `${site}/contacto`, "servicePhone": empresa.contacto.telefonoE164 }
+  }]
+}) %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <section class="hero-sucursal" aria-labelledby="hero-titulo">
+    <div class="contenedor hero-sucursal__grid">
+      <div>
+        <%- include("_migas", { migas }) %>
+        <p class="sobretitulo sobretitulo--claro">Zona de operación · <%= p.region %></p>
+        <h1 id="hero-titulo">Transporte de granos en <em><%= p.nombre %></em></h1>
+        <p class="hero__lead"><%= p.intro %></p>
+        <div class="acciones">
+          <a class="btn btn--blanco btn--grande" href="<%= waCotizar %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Cotizar un flete</a>
+          <a class="btn btn--borde-claro btn--grande" href="#transportistas">Soy transportista</a>
+        </div>
+      </div>
+      <div class="hero-sucursal__mapa">
+        <%- include("_mapa", { destacada: p.sucursales }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="empresas-titulo">
+    <div class="contenedor productor">
+      <div>
+        <p class="sobretitulo">Para productores, acopios e industrias</p>
+        <h2 id="empresas-titulo" class="titulo">Camiones para tu cosecha <em>en <%= p.nombre %></em></h2>
+        <p class="lead">Trabajamos en <%= p.zona %>, sobre todo en la <%= p.temporada %>. Planificamos los viajes con vos, ponemos los camiones y seguimos cada carga hasta el destino.</p>
+        <h3 class="subtitulo">Granos que movemos en la zona</h3>
+        <ul class="chips">
+          <% p.granos.forEach((g) => { %><li><%= g %></li><% }) %>
+        </ul>
+        <div class="acciones">
+          <a class="btn btn--azul btn--grande" href="/contacto?perfil=cliente&amp;detalle=<%= encodeURIComponent(`Flete en ${p.nombre}`) %>">Pedí tu cotización</a>
+          <a class="btn btn--borde btn--grande" href="<%= waCotizar %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> WhatsApp</a>
+        </div>
+      </div>
+      <ul class="beneficios beneficios--tarjetas">
+        <% productor.beneficios.filter((b) => !(unidades.length < transportista.unidades.length && /cerealeros/i.test(b.texto))).slice(0, 4).forEach((b) => { %>
+          <li class="beneficio">
+            <span class="beneficio__icono"><%- include("_icono", { nombre: b.icono }) %></span>
+            <div>
+              <h3><%= b.titulo %></h3>
+              <p><%= b.texto %></p>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--azul seccion--compacta" id="transportistas" aria-labelledby="transportistas-titulo">
+    <div class="contenedor">
+      <div class="banda-sumate">
+        <div>
+          <p class="sobretitulo sobretitulo--claro">Transportistas y empresas de transporte</p>
+          <h2 id="transportistas-titulo" class="titulo">¿Tenés camiones en <em><%= p.nombre %></em>? Sumate</h2>
+          <p class="lead">Ofrecemos cargas de <%= granos %> en la zona durante la <%= p.temporada %>, con <strong>adelanto de gasoil y efectivo</strong> en todos los viajes. Trabajamos con camioneros independientes y con empresas de transporte con flota.</p>
+          <ul class="chips chips--claro">
+            <% unidades.forEach((u) => { %><li><%= u %></li><% }) %>
+          </ul>
+        </div>
+        <div class="cta-final__acciones">
+          <a class="btn btn--blanco btn--grande" href="<%= waSumarme %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Quiero sumarme</a>
+          <a class="btn btn--borde-claro btn--grande" href="/transportistas">Ver ventajas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris" aria-labelledby="atiende-titulo">
+    <div class="contenedor">
+      <div class="encabezado">
+        <p class="sobretitulo">Quién te atiende</p>
+        <h2 id="atiende-titulo" class="titulo"><%= deLaZona.length > 1 ? "Sucursales" : "Sucursal" %> que coordina<%= deLaZona.length > 1 ? "n" : "" %> <%= p.nombre %></h2>
+      </div>
+      <ul class="sucursales sucursales--fila<%= deLaZona.length > 1 ? ' sucursales--dos' : ' sucursales--una' %>">
+        <% deLaZona.forEach((s) => { %><%- include("_sucursal-tarjeta", { s, conDireccion: true }) %><% }) %>
+      </ul>
+
+      <nav class="otras-zonas" aria-labelledby="otras-zonas-titulo">
+        <h2 id="otras-zonas-titulo" class="subtitulo">Otras zonas donde trabajamos</h2>
+        <ul class="chips">
+          <% provincias.filter((x) => x.slug !== p.slug).forEach((x) => { %><li><a href="/transporte-de-granos/<%= x.slug %>"><%= x.nombre %></a></li><% }) %>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <%- include("_cta", { cta: { whatsapp: `Hola, quiero hacer una consulta sobre transporte en ${p.nombre}.`, titulo: `¿Necesitás transporte en <em>${p.nombre}</em>?` } }) %>
+</main>
+
+<%- include("_footer") %>

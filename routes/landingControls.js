@@ -6,7 +6,18 @@ import * as datos from "../data/landing.js";
 const landingControls = {};
 
 // Fecha de la última actualización del contenido (sitemap)
-const LASTMOD = "2026-12-16";
+const LASTMOD = "2026-12-18";
+
+// Páginas del sitio público: ruta -> vista, prioridad en el sitemap e imágenes que muestra
+const PAGINAS = [
+    { ruta: "/productores", vista: "landing/productores", prioridad: "0.9", imagenes: [["perfil-productor.jpg", "Cosechadora en un lote de arroz"], ["productor-cosecha.jpg", "Cosecha de granos"], ["productor-descarga.jpg", "Cosechadora descargando granos en un semirremolque"]] },
+    { ruta: "/transportistas", vista: "landing/transportistas", prioridad: "0.9", imagenes: [["perfil-transportista.jpg", "Camión cerealero en ruta"], ["parador-playa.jpg", "Parador de Camiones de La Fortaleza en Huinca Renancó"], ["parador-comedor.jpg", "Comedor del Parador de Camiones"]] },
+    { ruta: "/nosotros", vista: "landing/nosotros", prioridad: "0.7", imagenes: [["flota-la-fortaleza.jpg", "Camión de Transportadora La Fortaleza"]] },
+    { ruta: "/sucursales", vista: "landing/sucursales", prioridad: "0.8", imagenes: [] },
+    { ruta: "/contacto", vista: "landing/contacto", prioridad: "0.7", imagenes: [] },
+    { ruta: "/preguntas-frecuentes", vista: "landing/preguntas-frecuentes", prioridad: "0.6", imagenes: [] },
+];
+export const RUTAS_PUBLICAS = PAGINAS.map((p) => p.ruta);
 
 // URL pública del sitio: SITE_URL si está configurada, si no la del pedido
 // (con app.set("trust proxy") el protocolo sale bien detrás de nginx).
@@ -24,6 +35,28 @@ const baseLocals = (req, extra) => ({
 
 landingControls.home = (req, res) => {
     res.render("landing/index", baseLocals(req, { path: "/", sucursal: null }));
+};
+
+// Páginas secundarias (la ruta canónica es la de PAGINAS, sin barra final)
+landingControls.pagina = (ruta) => {
+    const p = PAGINAS.find((x) => x.ruta === ruta);
+    return (req, res) => {
+        if (req.path !== ruta) return res.redirect(301, ruta + (req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : ""));
+        const q = req.query;
+        const prefill = ruta === "/contacto" ? {
+            perfil: q.perfil === "transportista" ? "transportista" : "cliente",
+            detalle: String(q.detalle || "").slice(0, 200),
+            sucursal: datos.getSucursal(String(q.sucursal || "")) ? String(q.sucursal) : "",
+        } : null;
+        res.render(p.vista, baseLocals(req, { path: ruta, sucursal: null, prefill }));
+    };
+};
+
+// Zonas de operación: una página por provincia
+landingControls.provincia = (req, res) => {
+    const provincia = datos.getProvincia(req.params.slug);
+    if (!provincia) return landingControls.noEncontrada(req, res);
+    res.render("landing/provincia", baseLocals(req, { path: `/transporte-de-granos/${provincia.slug}`, sucursal: null, provincia }));
 };
 
 landingControls.sucursal = (req, res) => {
@@ -44,7 +77,9 @@ landingControls.robots = (req, res) => {
         [
             "User-agent: *",
             "Allow: /$",
+            ...PAGINAS.map((p) => `Allow: ${p.ruta}$`),
             "Allow: /sucursales/",
+            "Allow: /transporte-de-granos/",
             "Allow: /landing/",
             "Allow: /favicon.ico",
             "Allow: /favicon-32.png",
@@ -65,7 +100,9 @@ landingControls.sitemap = (req, res) => {
     const img = (archivo, titulo) => ({ loc: `${site}/landing/img/${archivo}`, titulo });
     const parador = [img("parador-playa.jpg", "Parador de Camiones de La Fortaleza en Huinca Renancó"), img("parador-comedor.jpg", "Comedor del Parador de Camiones")];
     const urls = [
-        { loc: `${site}/`, priority: "1.0", imagenes: [img("hero-cosecha-trigo.jpg", "Cosecha de trigo y transporte de granos"), img("perfil-transportista.jpg", "Camión de Transportadora La Fortaleza"), ...parador] },
+        { loc: `${site}/`, priority: "1.0", imagenes: [img("hero-cosecha-trigo.jpg", "Cosecha de trigo y transporte de granos"), img("perfil-productor.jpg", "Cosechadora en un lote de arroz"), img("perfil-transportista.jpg", "Camión de Transportadora La Fortaleza")] },
+        ...PAGINAS.map((p) => ({ loc: `${site}${p.ruta}`, priority: p.prioridad, imagenes: p.imagenes.map(([a, t]) => img(a, t)) })),
+        ...datos.provincias.map((p) => ({ loc: `${site}/transporte-de-granos/${p.slug}`, priority: "0.8", imagenes: [] })),
         ...datos.sucursales.map((s) => ({ loc: `${site}/sucursales/${s.slug}`, priority: "0.8", imagenes: s.slug === "huinca-renanco" ? parador : [] })),
     ];
     res.type("application/xml").send(
@@ -122,13 +159,13 @@ const limpiar = (v, max = 200) => String(v ?? "").replace(/[\r\n]+/g, " ").trim(
 const escapar = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const PERFILES = { cliente: "Necesito transporte", transportista: "Soy transportista" };
+const PERFILES = { cliente: "Necesito transporte", transportista: "Soy transportista o empresa de transporte" };
 
 landingControls.contacto = async (req, res) => {
     const quiereJson = (req.get("accept") || "").includes("application/json");
     const volver = (estado, status = 200, mensaje = "") => {
         if (quiereJson) return res.status(status).json({ ok: estado === "ok", estado, mensaje });
-        const origen = req.body.origen && /^\/(sucursales\/[a-z-]+)?$/.test(req.body.origen) ? req.body.origen : "/";
+        const origen = req.body.origen && (RUTAS_PUBLICAS.includes(req.body.origen) || /^\/(sucursales\/[a-z-]+)?$/.test(req.body.origen)) ? req.body.origen : "/contacto";
         return res.redirect(303, `${origen}?contacto=${estado}#contacto`);
     };
 

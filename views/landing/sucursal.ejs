@@ -1,7 +1,9 @@
+<% const migas = [{ nombre: "Inicio", url: "/" }, { nombre: "Sucursales", url: "/sucursales" }, { nombre: sucursal.ciudad, url: `/sucursales/${sucursal.slug}` }]; %>
 <%- include("_head", {
   titulo: `Transporte de granos en ${sucursal.ciudad}, ${sucursal.provincia} | La Fortaleza`,
   descripcion: `Transporte de granos en ${sucursal.ciudad}: fletes de ${sucursal.cultivos.slice(0, 3).join(", ").toLowerCase().replace(/, ([^,]+)$/, " y $1")} para productores, acopios y transportistas. Cotizá por WhatsApp.`,
-  precarga: null
+  precarga: null,
+  migas
 }) %>
 <% const waSucursal = whatsappLink(`Hola, quiero hacer una consulta para la sucursal ${sucursal.ciudad}.`); %>
 <body>
@@ -11,13 +13,7 @@
   <section class="hero-sucursal" aria-labelledby="hero-titulo">
     <div class="contenedor hero-sucursal__grid">
       <div>
-        <nav class="migas" aria-label="Ruta de navegación">
-          <ol>
-            <li><a href="/">Inicio</a></li>
-            <li><a href="/#sucursales">Sucursales</a></li>
-            <li aria-current="page"><%= sucursal.ciudad %></li>
-          </ol>
-        </nav>
+        <%- include("_migas", { migas }) %>
         <p class="sobretitulo sobretitulo--claro">Sucursal · <%= sucursal.region %>
           <% if (sucursal.destacado) { %><span class="etiqueta etiqueta--clara"><%= sucursal.destacado %></span><% } %></p>
         <h1 id="hero-titulo">Transporte de granos en <em><%= sucursal.ciudad %></em>, <%= sucursal.provincia %></h1>
@@ -25,7 +21,7 @@
         <% if (sucursal.direccion) { %><p class="hero-sucursal__dir"><%- include("_icono", { nombre: "gps" }) %> <%= sucursal.direccion %>, <%= sucursal.ciudad %></p><% } %>
         <div class="acciones">
           <a class="btn btn--blanco btn--grande" href="<%= waSucursal %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Consultar por WhatsApp</a>
-          <a class="btn btn--borde-claro btn--grande" href="#contacto">Pedí tu cotización</a>
+          <a class="btn btn--borde-claro btn--grande" href="/contacto?sucursal=<%= sucursal.slug %>">Pedí tu cotización</a>
         </div>
       </div>
       <div class="hero-sucursal__mapa">
@@ -44,9 +40,13 @@
         <ul class="chips">
           <% sucursal.cultivos.forEach((c) => { %><li><%= c %></li><% }) %>
         </ul>
+        <h3 class="subtitulo">Provincias que coordinamos desde <%= sucursal.ciudad %></h3>
+        <ul class="chips">
+          <% provincias.filter((x) => x.sucursales.includes(sucursal.slug)).forEach((x) => { %><li><a href="/transporte-de-granos/<%= x.slug %>"><%= x.nombre %></a></li><% }) %>
+        </ul>
       </div>
       <ul class="beneficios beneficios--tarjetas">
-        <% productor.beneficios.slice(0, 4).forEach((b) => { %>
+        <% productor.beneficios.filter((b) => !(sucursal.slug === "corrientes" && /cerealeros/i.test(b.texto))).slice(0, 4).forEach((b) => { %>
           <li class="beneficio">
             <span class="beneficio__icono"><%- include("_icono", { nombre: b.icono }) %></span>
             <div>
@@ -91,24 +91,12 @@
         <h2 id="otras-titulo" class="titulo">Otras sucursales</h2>
       </div>
       <ul class="sucursales sucursales--fila">
-        <% sucursales.filter((s) => s.slug !== sucursal.slug).forEach((s) => { %>
-          <li class="sucursal corte">
-            <div class="sucursal__cabeza">
-              <span class="sucursal__prov"><%= s.provincia %></span>
-              <% if (s.destacado) { %><span class="etiqueta"><%= s.destacado %></span><% } %>
-            </div>
-            <h3><a href="/sucursales/<%= s.slug %>"><%= s.ciudad %></a></h3>
-            <p><%= s.resumen %></p>
-            <div class="sucursal__acciones">
-              <a class="enlace" href="/sucursales/<%= s.slug %>">Ver sucursal <%- include("_icono", { nombre: "flecha" }) %></a>
-            </div>
-          </li>
-        <% }) %>
+        <% sucursales.filter((s) => s.slug !== sucursal.slug).forEach((s) => { %><%- include("_sucursal-tarjeta", { s }) %><% }) %>
       </ul>
     </div>
   </section>
 
-  <%- include("_contacto") %>
+  <%- include("_cta", { cta: { whatsapp: `Hola, quiero hacer una consulta para la sucursal ${sucursal.ciudad}.`, sucursal: sucursal.slug } }) %>
 </main>
 
 <%- include("_footer") %>

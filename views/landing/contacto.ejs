@@ -1,0 +1,37 @@
+<%
+  const migas = [{ nombre: "Inicio", url: "/" }, { nombre: "Contacto", url: "/contacto" }];
+%>
+<%- include("_head", {
+  titulo: "Contacto y cotización de fletes de granos | La Fortaleza",
+  descripcion: "Pedí tu cotización de flete o sumate como transportista: escribinos por WhatsApp al +54 9 3544 58-9105, llamanos o dejanos tus datos.",
+  precarga: null,
+  tipoPagina: "ContactPage",
+  migas
+}) %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <section class="cabecera cabecera--corta" aria-labelledby="cabecera-titulo">
+    <div class="contenedor">
+      <%- include("_migas", { migas }) %>
+      <h1 id="cabecera-titulo">Contacto</h1>
+      <p class="cabecera__lead">Cotizaciones de flete, consultas de transportistas y atención a clientes. Respondemos por WhatsApp, teléfono o correo.</p>
+    </div>
+  </section>
+
+  <%- include("_contacto") %>
+
+  <section class="seccion seccion--compacta" aria-labelledby="mas-titulo">
+    <div class="contenedor">
+      <h2 id="mas-titulo" class="subtitulo">Antes de escribirnos</h2>
+      <ul class="atajos">
+        <li><a class="atajo corte" href="/preguntas-frecuentes"><strong>Preguntas frecuentes</strong><span>Zonas, cargas, equipos y cómo cotizar.</span></a></li>
+        <li><a class="atajo corte" href="/sucursales"><strong>Sucursales</strong><span>Villa Huidobro, Huinca Renancó, Corrientes y Quimilí.</span></a></li>
+        <li><a class="atajo corte" href="/transportistas"><strong>Transportistas</strong><span>Ventajas, calendario de campañas y Parador.</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<%- include("_footer") %>

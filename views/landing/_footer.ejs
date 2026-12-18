@@ -7,10 +7,11 @@
     <nav aria-label="Secciones">
       <p class="pie__titulo">La empresa</p>
       <ul>
-        <li><a href="/#productor">Acompañamiento al productor</a></li>
-        <li><a href="/#transportista">Acompañamiento al transportista</a></li>
-        <li><a href="/#parador">Parador de Camiones</a></li>
-        <li><a href="/#numeros">Nuestro 2026 en números</a></li>
+        <li><a href="/productores">Acompañamiento al productor</a></li>
+        <li><a href="/transportistas">Acompañamiento al transportista</a></li>
+        <li><a href="/transportistas#parador">Parador de Camiones</a></li>
+        <li><a href="/nosotros">Nosotros y 2026 en números</a></li>
+        <li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li>
       </ul>
     </nav>
     <nav aria-label="Sucursales">
@@ -26,10 +27,17 @@
       <ul>
         <li><a href="<%= whatsappLink('Hola, quiero hacer una consulta a Transportadora La Fortaleza.') %>" target="_blank" rel="noopener">WhatsApp <%= empresa.contacto.telefono %></a></li>
         <li><a href="mailto:<%= empresa.contacto.email %>"><%= empresa.contacto.email %></a></li>
+        <li><a href="/contacto">Formulario de contacto</a></li>
         <li><a href="/login" rel="nofollow">Acceso al sistema</a></li>
       </ul>
     </div>
   </div>
+  <nav class="contenedor pie__zonas" aria-label="Zonas de operación">
+    <p class="pie__titulo">Transporte de granos en</p>
+    <ul>
+      <% provincias.forEach((x) => { %><li><a href="/transporte-de-granos/<%= x.slug %>"><%= x.nombre %></a></li><% }) %>
+    </ul>
+  </nav>
   <div class="contenedor pie__legal">
     <p>© <%= new Date().getFullYear() %> <%= empresa.razonSocial %> Todos los derechos reservados.</p>
     <img src="/landing/img/iso-blanco.png" alt="" width="28" height="28" loading="lazy">
@@ -39,6 +47,6 @@
 <a class="wa-flotante" href="<%= whatsappLink(sucursal ? `Hola, quiero hacer una consulta para la sucursal ${sucursal.ciudad}.` : 'Hola, quiero hacer una consulta a Transportadora La Fortaleza.') %>" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
   <%- include("_icono", { nombre: "whatsapp" }) %>
 </a>
-<script src="/landing/js/landing.js?v=5" defer></script>
+<script src="/landing/js/landing.js?v=7" defer></script>
 </body>
 </html>

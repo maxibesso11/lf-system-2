@@ -1,3 +1,4 @@
+<% const _pre = typeof prefill !== "undefined" && prefill ? prefill : {}; %>
 <section class="seccion seccion--azul contacto" id="contacto" aria-labelledby="contacto-titulo">
   <div class="contenedor contacto__grid">
     <div class="contacto__info">
@@ -40,8 +41,8 @@
 
       <fieldset class="form__perfil">
         <legend>¿Quién sos?</legend>
-        <label class="opcion"><input type="radio" name="perfil" value="cliente" checked> <span>Necesito transporte</span></label>
-        <label class="opcion"><input type="radio" name="perfil" value="transportista"> <span>Soy transportista</span></label>
+        <label class="opcion"><input type="radio" name="perfil" value="cliente" <%= _pre.perfil !== "transportista" ? "checked" : "" %>> <span>Necesito transporte</span></label>
+        <label class="opcion"><input type="radio" name="perfil" value="transportista" <%= _pre.perfil === "transportista" ? "checked" : "" %>> <span>Soy transportista o empresa de transporte</span></label>
       </fieldset>
 
       <div class="form__fila">
@@ -70,13 +71,13 @@
           <select name="sucursal">
             <option value="">Sin preferencia</option>
             <% sucursales.forEach((s) => { %>
-              <option value="<%= s.slug %>" <%= sucursal && sucursal.slug === s.slug ? "selected" : "" %>><%= s.ciudad %> (<%= s.provincia %>)</option>
+              <option value="<%= s.slug %>" <%= (sucursal && sucursal.slug === s.slug) || _pre.sucursal === s.slug ? "selected" : "" %>><%= s.ciudad %> (<%= s.provincia %>)</option>
             <% }) %>
           </select>
         </label>
         <label class="campo">
           <span data-detalle-label>Carga y ruta</span>
-          <input type="text" name="detalle" maxlength="200" data-detalle placeholder="Ej: 300 t de maíz, Huinca Renancó a Rosario">
+          <input type="text" name="detalle" maxlength="200" value="<%= _pre.detalle || "" %>" data-detalle placeholder="Ej: 300 t de maíz, Huinca Renancó a Rosario">
         </label>
       </div>
       <label class="campo">

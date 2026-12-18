@@ -1,0 +1,117 @@
+<%
+  const migas = [{ nombre: "Inicio", url: "/" }, { nombre: "Productores", url: "/productores" }];
+  const waCotizar = whatsappLink("Hola, quiero cotizar un flete con Transportadora La Fortaleza.");
+%>
+<%- include("_head", {
+  titulo: "Transporte de granos para productores y acopios | La Fortaleza",
+  descripcion: "Fletes de maíz, soja, arroz, maní y fertilizantes: camiones cuando los necesitás, seguimiento satelital 24/7 y un operador que te responde.",
+  precarga: "/landing/img/perfil-productor.webp",
+  imagenPagina: "/landing/img/perfil-productor.jpg",
+  migas,
+  datosExtra: [{
+    "@type": "Service",
+    "@id": `${site}/productores#servicio`,
+    "name": "Transporte de granos y fertilizantes",
+    "serviceType": "Transporte de cargas a granel",
+    "description": "Logística y transporte de cereales, oleaginosas, fertilizantes y subproductos desde el campo hasta acopios, plantas industriales y puertos.",
+    "provider": { "@id": `${site}/#organizacion` },
+    "areaServed": empresa.provincias.map((p) => ({ "@type": "AdministrativeArea", "name": `${p}, Argentina` })),
+    "audience": { "@type": "BusinessAudience", "audienceType": "Productores agropecuarios, acopios, cooperativas e industrias" },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Cargas que transportamos",
+      "itemListElement": cargas.map((c) => ({ "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Transporte de ${c.toLowerCase()}` } }))
+    }
+  }]
+}) %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <%- include("_cabecera", { migas, cabecera: {
+    sobretitulo: "Acompañamiento al productor",
+    titulo: "Transporte de granos <em>del campo al destino</em>",
+    lead: "Somos el socio logístico de productores, acopios, cooperativas e industrias. Nos ocupamos del transporte para que vos te ocupes del campo.",
+    acciones: [
+      { texto: "Cotizá tu flete", href: "/#cotizar" },
+      { texto: "Hablar con un operador", href: waCotizar, estilo: "btn--borde", externo: true }
+    ],
+    foto: { archivo: "perfil-productor", ancho: 900, alto: 1100, alt: "Cosechadora trabajando en un lote de arroz" }
+  } }) %>
+
+  <section class="seccion" aria-labelledby="beneficios-titulo">
+    <div class="contenedor">
+      <div class="productor">
+        <div class="productor__fotos">
+          <picture class="productor__foto-a corte">
+            <source srcset="/landing/img/productor-cosecha.webp" type="image/webp">
+            <img src="/landing/img/productor-cosecha.jpg" width="1200" height="900" loading="lazy" alt="Cosechadora avanzando sobre un lote listo para cosechar">
+          </picture>
+          <picture class="productor__foto-b corte">
+            <source srcset="/landing/img/productor-descarga.webp" type="image/webp">
+            <img src="/landing/img/productor-descarga.jpg" width="1200" height="602" loading="lazy" alt="Cosechadora descargando granos en un semirremolque">
+          </picture>
+          <p class="productor__dato"><strong><%= numeros.viajesPorMes %></strong><span>viajes por mes en 2026</span></p>
+        </div>
+        <div>
+          <p class="sobretitulo">Por qué elegirnos</p>
+          <h2 id="beneficios-titulo" class="titulo">Logística pensada <em>para tu campaña</em></h2>
+          <ul class="beneficios">
+            <% productor.beneficios.forEach((b) => { %>
+              <li class="beneficio">
+                <span class="beneficio__icono"><%- include("_icono", { nombre: b.icono }) %></span>
+                <div>
+                  <h3><%= b.titulo %></h3>
+                  <p><%= b.texto %></p>
+                </div>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris" aria-labelledby="pasos-titulo">
+    <div class="contenedor">
+      <div class="encabezado">
+        <p class="sobretitulo">Cómo trabajamos</p>
+        <h2 id="pasos-titulo" class="titulo">De tu consulta a la descarga, <em>en 4 pasos</em></h2>
+      </div>
+      <ol class="pasos">
+        <% productor.pasos.forEach((p, i) => { %>
+          <li class="paso">
+            <span class="paso__num"><%= String(i + 1).padStart(2, "0") %></span>
+            <h3><%= p.titulo %></h3>
+            <p><%= p.texto %></p>
+          </li>
+        <% }) %>
+      </ol>
+
+      <div class="franja-cargas">
+        <div>
+          <h2 class="subtitulo">Qué transportamos</h2>
+          <ul class="chips">
+            <% cargas.forEach((c) => { %><li><%= c %></li><% }) %>
+          </ul>
+        </div>
+        <div class="acciones">
+          <a class="btn btn--azul btn--grande" href="/#cotizar">Cotizá tu flete</a>
+          <a class="btn btn--borde btn--grande" href="/sucursales">Ver sucursales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include("_faq", { preguntas: faq.filter((f) => f.para.includes("productor")) }) %>
+
+  <%- include("_cta", { cta: {
+    titulo: "Planifiquemos tu <em>próxima cosecha</em>",
+    texto: "Contanos origen, destino, grano y toneladas y te respondemos con disponibilidad y tarifa.",
+    whatsapp: "Hola, quiero cotizar un flete con Transportadora La Fortaleza.",
+    boton: "Cotizar por WhatsApp",
+    perfil: "cliente"
+  } }) %>
+</main>
+
+<%- include("_footer") %>

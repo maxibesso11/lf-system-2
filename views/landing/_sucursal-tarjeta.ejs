@@ -1,0 +1,13 @@
+<li class="sucursal corte">
+  <div class="sucursal__cabeza">
+    <span class="sucursal__prov"><%= s.provincia %></span>
+    <% if (s.destacado) { %><span class="etiqueta"><%= s.destacado %></span><% } %>
+  </div>
+  <h3><a href="/sucursales/<%= s.slug %>"><%= s.ciudad %></a></h3>
+  <p><%= s.resumen %></p>
+  <% if (typeof conDireccion !== "undefined" && conDireccion && s.direccion) { %><p class="sucursal__dir"><%- include("_icono", { nombre: "gps" }) %> <%= s.direccion %></p><% } %>
+  <div class="sucursal__acciones">
+    <a class="enlace" href="/sucursales/<%= s.slug %>">Ver sucursal <%- include("_icono", { nombre: "flecha" }) %></a>
+    <% if (typeof conDireccion !== "undefined" && conDireccion) { %><a class="enlace" href="<%= whatsappLink(`Hola, quiero hacer una consulta para la sucursal ${s.ciudad}.`) %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Consultar</a><% } %>
+  </div>
+</li>

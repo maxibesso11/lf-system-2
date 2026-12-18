@@ -1,0 +1,137 @@
+<%
+  const migas = [{ nombre: "Inicio", url: "/" }, { nombre: "Transportistas", url: "/transportistas" }];
+  const MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const activo = (c, m) => c.desde <= c.hasta ? (m >= c.desde && m <= c.hasta) : (m >= c.desde || m <= c.hasta);
+  const waSumarme = whatsappLink("Hola, soy transportista y quiero sumarme a La Fortaleza.");
+%>
+<%- include("_head", {
+  titulo: "Cargas para camioneros y empresas de transporte | La Fortaleza",
+  descripcion: "¿Tenés camión o una flota? Cargas de granos todo el año en 10 provincias, adelanto de gasoil y efectivo en todos los viajes y Parador propio.",
+  precarga: "/landing/img/perfil-transportista.webp",
+  imagenPagina: "/landing/img/perfil-transportista.jpg",
+  migas
+}) %>
+<body>
+<%- include("_nav") %>
+
+<main id="contenido">
+  <%- include("_cabecera", { migas, cabecera: {
+    sobretitulo: "Acompañamiento al transportista",
+    titulo: "Cargas de granos para transportistas <em>todo el año</em>",
+    lead: `Camioneros independientes y empresas de transporte: más de 1.500 transportistas trabajan con nosotros cada año, con <strong>adelanto de gasoil y efectivo</strong> en todos los viajes.`,
+    acciones: [
+      { texto: "Quiero sumarme", href: waSumarme, icono: "whatsapp", externo: true },
+      { texto: "Dejar mis datos", href: "/contacto?perfil=transportista", estilo: "btn--borde" }
+    ],
+    foto: { archivo: "perfil-transportista", ancho: 900, alto: 1100, alt: "Camión cerealero cargado en la banquina de una ruta" }
+  } }) %>
+
+  <section class="seccion seccion--azul" aria-labelledby="ventajas-titulo">
+    <div class="contenedor">
+      <div class="encabezado encabezado--doble">
+        <div>
+          <p class="sobretitulo sobretitulo--claro">Ventajas</p>
+          <h2 id="ventajas-titulo" class="titulo">Por qué sumarte <em>a La Fortaleza</em></h2>
+        </div>
+        <p class="lead">Cargas, respaldo y un equipo que responde en cada viaje.</p>
+      </div>
+
+      <ul class="ventajas">
+        <% transportista.beneficios.forEach((b) => { %>
+          <li class="ventaja">
+            <span class="ventaja__icono"><%- include("_icono", { nombre: b.icono }) %></span>
+            <h3><%= b.titulo %></h3>
+            <p><%= b.texto %></p>
+          </li>
+        <% }) %>
+      </ul>
+
+      <div class="flota">
+        <div>
+          <h2 class="subtitulo">¿Tenés una empresa de transporte?</h2>
+          <p>Sumá tu flota: trabajamos con camioneros independientes y con empresas de transporte que tienen varios camiones.</p>
+        </div>
+        <ul class="flota__lista">
+          <li><%- include("_icono", { nombre: "calendario" }) %> Cargas para tus camiones durante todo el año, en 10 provincias.</li>
+          <li><%- include("_icono", { nombre: "combustible" }) %> Adelanto de gasoil y efectivo en todos los viajes.</li>
+          <li><%- include("_icono", { nombre: "auricular" }) %> Un operador para coordinar cargas, turnos y descargas.</li>
+        </ul>
+        <a class="btn btn--blanco btn--grande" href="<%= whatsappLink('Hola, tengo una empresa de transporte y quiero sumar mi flota a La Fortaleza.') %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Sumar mi flota</a>
+      </div>
+
+      <div class="calendario" aria-labelledby="calendario-titulo">
+        <div class="calendario__cabeza">
+          <h2 id="calendario-titulo" class="subtitulo">Calendario de campañas</h2>
+          <p>Encadenamos cosechas para que tengas cargas durante todo el año.</p>
+        </div>
+        <table class="calendario__tabla">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Campaña</span></th>
+              <% MESES.forEach((m) => { %><th scope="col"><%= m %></th><% }) %>
+            </tr>
+          </thead>
+          <tbody>
+            <% transportista.campanias.forEach((c) => { %>
+              <tr>
+                <th scope="row"><%= c.nombre %><span class="sr-only">: de <%= MESES_LARGOS[c.desde - 1] %> a <%= MESES_LARGOS[c.hasta - 1] %></span></th>
+                <% for (let m = 1; m <= 12; m++) { %>
+                  <td class="<%= activo(c, m) ? 'es-activo' : '' %><%= activo(c, m) && !activo(c, m === 1 ? 12 : m - 1) ? ' es-inicio' : '' %><%= activo(c, m) && !activo(c, m === 12 ? 1 : m + 1) ? ' es-fin' : '' %>" aria-hidden="true"></td>
+                <% } %>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="parador corte" id="parador">
+        <%- include("_parador-galeria") %>
+        <div class="parador__texto">
+          <p class="sobretitulo">Abierto desde <%= parador.apertura %></p>
+          <h2>Parador de Camiones en <%= parador.ciudad %></h2>
+          <p>Un espacio seguro y confortable para que descanses mejor y viajes más seguro.</p>
+          <ul class="parador__lista">
+            <% parador.comodidades.forEach((c) => { %><li><%- include("_icono", { nombre: "check" }) %> <span><%= c %></span></li><% }) %>
+          </ul>
+          <a class="enlace" href="/sucursales/huinca-renanco">Sucursal Huinca Renancó <%- include("_icono", { nombre: "flecha" }) %></a>
+        </div>
+      </article>
+
+      <div class="sumate">
+        <div>
+          <h2 class="subtitulo">Sumate en 3 pasos</h2>
+          <ol class="pasos pasos--claro">
+            <% transportista.pasos.forEach((p, i) => { %>
+              <li class="paso">
+                <span class="paso__num"><%= String(i + 1).padStart(2, "0") %></span>
+                <h3><%= p.titulo %></h3>
+                <p><%= p.texto %></p>
+              </li>
+            <% }) %>
+          </ol>
+        </div>
+        <div class="sumate__cta corte">
+          <p class="sumate__unidades-titulo">Trabajamos con</p>
+          <ul class="chips chips--claro">
+            <% transportista.unidades.forEach((u) => { %><li><%= u %></li><% }) %>
+          </ul>
+          <a class="btn btn--blanco btn--grande btn--ancho" href="<%= waSumarme %>" target="_blank" rel="noopener"><%- include("_icono", { nombre: "whatsapp" }) %> Quiero sumarme</a>
+          <a class="sumate__alt" href="/contacto?perfil=transportista">Prefiero dejar mis datos <%- include("_icono", { nombre: "flecha" }) %></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include("_faq", { preguntas: faq.filter((f) => f.para.includes("transportista")) }) %>
+
+  <%- include("_cta", { cta: {
+    titulo: "¿Tenés camiones? <em>Tenemos cargas</em>",
+    texto: "Escribinos con la cantidad y el tipo de unidades y tu zona. Un operador te ofrece cargas en tu recorrido.",
+    whatsapp: "Hola, soy transportista y quiero sumarme a La Fortaleza.",
+    boton: "Quiero sumarme",
+    perfil: "transportista"
+  } }) %>
+</main>
+
+<%- include("_footer") %>

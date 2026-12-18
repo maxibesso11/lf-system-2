@@ -17,7 +17,7 @@ import tdaServiceControls from "./tdaServices.js";
 import tdaMovements from "./tdaMovements.js";
 import tdaConsumition from "./tdaConsumition.js";
 import tripsControls from "./tripsControls.js";
-import landingControls from "./landingControls.js";
+import landingControls, { RUTAS_PUBLICAS } from "./landingControls.js";
 
 const router = express.Router();
 
@@ -108,7 +108,9 @@ router.get("/available_list/delete/:id",avlControls.delete)
 
 //Landing pública (vista principal) + SEO
 router.get("/",landingControls.home)
+for (const ruta of RUTAS_PUBLICAS) router.get(ruta, landingControls.pagina(ruta))
 router.get("/sucursales/:slug",landingControls.sucursal)
+router.get("/transporte-de-granos/:slug",landingControls.provincia)
 router.post("/contacto",landingControls.contacto)
 router.get("/robots.txt",landingControls.robots)
 router.get("/sitemap.xml",landingControls.sitemap)

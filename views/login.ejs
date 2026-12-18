@@ -1,25 +1,93 @@
-<%- include("partials/_heater")  %>
-<div class="container">
-    <br/>
-    <row></row>
-    <div class="row">
-        <div class="col col-sm-0 col-lg-3"></div>
-        <div class="col col-12 col-lg-6">
-            <form class="border border-top-0" style="padding: 10px;" method="post" action="/loginCheck">
-                <h3 class="" style="text-align: center;">Ingresar al sistema</h3>
-                <div class="form-group">
-                  <label for="exampleInputEmail1">Usuario</label>
-                  <input required type="text" class="form-control" name="username" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nombre de usuario">
-                </div>
-                <div class="form-group">
-                  <label for="exampleInputPassword1"> Contraseña</label>
-                  <input required type="password" name="password" class="form-control" id="exampleInputPassword1" placeholder="Ingrese su contraseña">
-                </div>
-                <button type="submit" class="btn btn-secondary btn-lg btn-block" >Ingresar</button>
-              </form>
-        </div>
-        <div class="col col-sm-0 col-lg-3"></div>
-
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ingresar al sistema | Transportadora La Fortaleza</title>
+  <meta name="theme-color" content="#023e8a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap">
+  <link rel="stylesheet" href="/landing/css/landing.css?v=11">
+</head>
+<body class="acceso-body">
+<main class="acceso">
+  <section class="acceso__marca" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 900px)" srcset="/landing/img/hero-camion-ruta-sm.webp" type="image/webp">
+      <source srcset="/landing/img/hero-camion-ruta.webp" type="image/webp">
+      <img src="/landing/img/hero-camion-ruta.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+    </picture>
+    <div class="acceso__marca-texto">
+      <img class="acceso__logo-claro" src="/landing/img/logo-blanco.png" alt="" width="210" height="43">
+      <p class="acceso__lema">Sistema de logística</p>
+      <p class="acceso__frase">Viajes, transportistas, clientes y movimientos de cada sucursal, en un solo lugar.</p>
     </div>
-</div>
-<%- include("partials/_footer")  %>
+  </section>
+
+  <section class="acceso__panel" aria-labelledby="acceso-titulo">
+    <div class="acceso__caja">
+      <a class="acceso__logo" href="/" aria-label="Transportadora La Fortaleza, ir al sitio">
+        <img src="/landing/img/logo-azul.png" alt="Transportadora La Fortaleza" width="200" height="41">
+      </a>
+
+      <p class="sobretitulo">Acceso para el equipo</p>
+      <h1 id="acceso-titulo">Ingresar al sistema</h1>
+
+      <% if (logueado) { %>
+        <p class="acceso__aviso acceso__aviso--ok" role="status">Ya tenés una sesión abierta. <a href="/panel">Ir al panel</a></p>
+      <% } %>
+      <% if (error) { %>
+        <p class="acceso__aviso acceso__aviso--error" role="alert">Usuario o contraseña incorrectos. Revisá los datos e intentá de nuevo.</p>
+      <% } %>
+
+      <form class="acceso__form" method="post" action="/loginCheck" data-acceso>
+        <label class="campo">
+          <span>Usuario</span>
+          <input required type="text" name="username" id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Nombre de usuario" autofocus>
+        </label>
+        <label class="campo" for="clave">
+          <span>Contraseña</span>
+        </label>
+        <div class="acceso__clave">
+          <input required type="password" name="password" id="clave" autocomplete="current-password" placeholder="Tu contraseña">
+          <button class="acceso__ver" type="button" data-ver-clave aria-controls="clave" aria-pressed="false" hidden>Mostrar</button>
+        </div>
+        <button class="btn btn--azul btn--grande btn--ancho" type="submit" data-acceso-boton>Ingresar</button>
+      </form>
+
+      <p class="acceso__pie">¿Problemas para ingresar? Pedile al administrador que restablezca tu contraseña.</p>
+      <a class="enlace acceso__volver" href="/">← Volver al sitio de La Fortaleza</a>
+    </div>
+  </section>
+</main>
+<script>
+  (() => {
+    // Mostrar u ocultar la contraseña y evitar doble envío. Sin JavaScript el formulario funciona igual.
+    const ver = document.querySelector("[data-ver-clave]");
+    const clave = document.getElementById("clave");
+    if (ver && clave) {
+      ver.hidden = false;
+      ver.addEventListener("click", () => {
+        const mostrar = clave.type === "password";
+        clave.type = mostrar ? "text" : "password";
+        ver.textContent = mostrar ? "Ocultar" : "Mostrar";
+        ver.setAttribute("aria-pressed", String(mostrar));
+        clave.focus();
+      });
+    }
+    const form = document.querySelector("[data-acceso]");
+    const boton = document.querySelector("[data-acceso-boton]");
+    if (form && boton) {
+      form.addEventListener("submit", () => { boton.disabled = true; boton.textContent = "Ingresando…"; });
+      // Si vuelve con el botón "atrás", el botón queda habilitado otra vez
+      addEventListener("pageshow", () => { boton.disabled = false; boton.textContent = "Ingresar"; });
+    }
+  })();
+</script>
+</body>
+</html>

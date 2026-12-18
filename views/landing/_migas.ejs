@@ -1,0 +1,7 @@
+<nav class="migas" aria-label="Ruta de navegación">
+  <ol>
+    <% migas.forEach((m, i) => { %>
+      <% if (i < migas.length - 1) { %><li><a href="<%= m.url %>"><%= m.nombre %></a></li><% } else { %><li aria-current="page"><%= m.nombre %></li><% } %>
+    <% }) %>
+  </ol>
+</nav>

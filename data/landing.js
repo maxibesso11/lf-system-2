@@ -1,4 +1,4 @@
-// Contenido de la landing pública (vista "/").
+// Contenido del sitio público (portada, páginas de productores, transportistas, nosotros, sucursales y contacto).
 // Para cambiar textos, teléfonos o cifras, editá este archivo: las vistas
 // en views/landing/ y los datos estructurados de SEO salen de acá.
 // Fuente: Presentación institucional 2026.
@@ -198,32 +198,45 @@ export const sucursales = [
     },
 ];
 
+// "para": en qué páginas (productores / transportistas) se muestra además de Preguntas frecuentes
 export const faq = [
     {
+        para: ["productor", "transportista"],
         pregunta: "¿En qué zonas trabaja Transportadora La Fortaleza?",
         respuesta: "Operamos en Santa Fe, Buenos Aires, Córdoba, San Luis, La Pampa, Chaco, Santiago del Estero, Corrientes, Entre Ríos y Formosa, con sucursales en Villa Huidobro, Huinca Renancó, Corrientes Capital y Quimilí.",
     },
     {
+        para: ["productor"],
         pregunta: "¿Qué tipo de cargas transportan?",
         respuesta: "Más de 20 tipos de carga: maíz, arroz, soja, maní, girasol, trigo, cebada, sorgo, fertilizantes, productos agropecuarios y sus derivados.",
     },
     {
+        para: ["productor", "transportista"],
         pregunta: "¿Con qué equipos trabajan?",
         respuesta: "Chasis con acoplado, semirremolques cerealeros, bateas y tolvas. Asignamos la unidad según el tipo de carga, el volumen y el destino.",
     },
     {
+        para: ["productor"],
         pregunta: "¿Cómo pido una cotización de flete?",
         respuesta: "Completá el formulario de contacto o escribinos por WhatsApp con origen, destino, tipo de carga y toneladas. Te respondemos con disponibilidad y tarifa.",
     },
     {
+        para: ["transportista"],
         pregunta: "Soy transportista, ¿cómo me sumo?",
         respuesta: "Escribinos por WhatsApp o dejanos tus datos y tu tipo de unidad en el formulario. Todos los viajes que ofrecemos llevan adelanto de gasoil y efectivo.",
     },
     {
+        para: ["transportista"],
+        pregunta: "Tengo una empresa de transporte con varios camiones, ¿puedo trabajar con ustedes?",
+        respuesta: "Sí. Trabajamos con camioneros independientes y con empresas de transporte con flota propia. Escribinos con la cantidad y el tipo de unidades y tu zona, y un operador te ofrece cargas en tu recorrido, con adelanto de gasoil y efectivo en todos los viajes.",
+    },
+    {
+        para: ["transportista"],
         pregunta: "¿Dónde está el Parador de Camiones?",
         respuesta: "En Huinca Renancó (Córdoba). Lo abrimos en marzo de 2026 para nuestros transportistas: playa de descanso, duchas y baños, cocina y comedor y WiFi.",
     },
     {
+        para: ["productor"],
         pregunta: "¿Puedo seguir mi carga durante el viaje?",
         respuesta: "Sí. La flota cuenta con GPS y monitoreo satelital en tiempo real, con seguimiento 24/7 de cada entrega.",
     },
@@ -276,3 +289,91 @@ export const transportista = {
         { titulo: "Cargás con adelanto", texto: "Gasoil y efectivo para salir a la ruta." },
     ],
 };
+
+// ---------- Zonas de operación: una página por provincia (/transporte-de-granos/<slug>) ----------
+// Pensadas para dos búsquedas: empresas que necesitan transporte en la provincia y transportistas
+// o empresas de transporte de la zona que quieren sumarse. Todo sale de los datos de las sucursales;
+// para mejorar el posicionamiento, conviene sumar localidades, rutas y destinos reales de cada provincia.
+export const provincias = [
+    {
+        slug: "santa-fe", nombre: "Santa Fe", region: "Litoral",
+        zona: "los puertos del Gran Rosario",
+        sucursales: ["quimili", "villa-huidobro"],
+        granos: ["Maíz", "Soja"],
+        temporada: "cosecha gruesa, de marzo a julio",
+        intro: "Santa Fe es el destino de buena parte de nuestras cargas: llevamos maíz y soja del norte productivo hacia los puertos del Gran Rosario, y conectamos campos y acopios del sur de Córdoba con plantas industriales y puertos.",
+    },
+    {
+        slug: "buenos-aires", nombre: "Buenos Aires", region: "Región pampeana",
+        zona: "el oeste de la provincia de Buenos Aires",
+        sucursales: ["villa-huidobro"],
+        granos: ["Maíz", "Soja", "Girasol", "Maní"],
+        temporada: "cosecha gruesa, de marzo a julio",
+        intro: "Desde nuestra sucursal de Villa Huidobro coordinamos camiones para campos y acopios del oeste bonaerense, con viajes a planta industrial y a puerto.",
+    },
+    {
+        slug: "cordoba", nombre: "Córdoba", region: "Sur de Córdoba",
+        zona: "el sur de Córdoba y el departamento General Roca",
+        sucursales: ["villa-huidobro", "huinca-renanco"],
+        granos: ["Maíz", "Soja", "Girasol", "Maní"],
+        temporada: "cosecha gruesa, de marzo a julio",
+        intro: "En el sur de Córdoba tenemos dos sucursales, Villa Huidobro y Huinca Renancó, y nuestro Parador de Camiones propio. Movemos maíz, soja, girasol y maní de productores, acopios y cooperativas, y transportamos fertilizantes a granel.",
+    },
+    {
+        slug: "san-luis", nombre: "San Luis", region: "Región de Cuyo",
+        zona: "las zonas productivas de San Luis vecinas al sur de Córdoba",
+        sucursales: ["villa-huidobro", "huinca-renanco"],
+        granos: ["Maíz", "Soja", "Girasol", "Maní"],
+        temporada: "cosecha gruesa, de marzo a julio",
+        intro: "Atendemos a productores y acopios de San Luis desde nuestras sucursales de Villa Huidobro y Huinca Renancó, en el límite con la provincia, con camiones para la cosecha y viajes a planta y a puerto.",
+    },
+    {
+        slug: "la-pampa", nombre: "La Pampa", region: "Región pampeana",
+        zona: "el norte de La Pampa",
+        sucursales: ["villa-huidobro", "huinca-renanco"],
+        granos: ["Maíz", "Soja", "Girasol", "Maní"],
+        temporada: "cosecha gruesa, de marzo a julio",
+        intro: "Nuestras sucursales de Villa Huidobro y Huinca Renancó están en el límite con La Pampa: desde ahí coordinamos la cosecha de maíz, soja, girasol y maní del norte pampeano.",
+    },
+    {
+        slug: "chaco", nombre: "Chaco", region: "Litoral (NEA)",
+        zona: "las zonas arroceras de Chaco",
+        sucursales: ["corrientes"],
+        granos: ["Arroz"],
+        temporada: "cosecha de arroz, de diciembre a marzo",
+        intro: "Desde nuestra oficina de Corrientes Capital coordinamos la cosecha de arroz con cáscara en Chaco, con camiones durante toda la campaña.",
+    },
+    {
+        slug: "santiago-del-estero", nombre: "Santiago del Estero", region: "Norte productivo (NOA)",
+        zona: "Quimilí, Campo Gallo, Otumpa y el norte productivo",
+        sucursales: ["quimili"],
+        granos: ["Maíz", "Soja"],
+        temporada: "cosecha gruesa, de marzo a julio",
+        intro: "Con la sucursal de Quimilí, abierta en 2026, llegamos de forma directa a una de las principales zonas productoras de maíz y soja del norte argentino, con cargas hacia los puertos del Gran Rosario.",
+    },
+    {
+        slug: "corrientes", nombre: "Corrientes", region: "Litoral (NEA)",
+        zona: "la provincia de Corrientes",
+        sucursales: ["corrientes"],
+        granos: ["Arroz", "Soja", "Maíz"],
+        temporada: "cosecha de arroz, de diciembre a marzo",
+        intro: "Nuestra oficina de Corrientes Capital, en la estación Shell Virgen de Itatí, coordina la cosecha de arroz del Litoral. El arroz es nuestro segundo grano en viajes: más de 3.500 en 2026.",
+    },
+    {
+        slug: "entre-rios", nombre: "Entre Ríos", region: "Litoral",
+        zona: "las zonas arroceras de Entre Ríos",
+        sucursales: ["corrientes"],
+        granos: ["Arroz"],
+        temporada: "cosecha de arroz, de diciembre a marzo",
+        intro: "Coordinamos la cosecha de arroz con cáscara de Entre Ríos desde nuestra oficina de Corrientes Capital, con camiones para cada etapa de la campaña.",
+    },
+    {
+        slug: "formosa", nombre: "Formosa", region: "Litoral (NEA)",
+        zona: "las zonas arroceras de Formosa",
+        sucursales: ["corrientes"],
+        granos: ["Arroz"],
+        temporada: "cosecha de arroz, de diciembre a marzo",
+        intro: "Desde Corrientes Capital coordinamos la cosecha de arroz con cáscara en Formosa, con camiones durante toda la campaña.",
+    },
+];
+export const getProvincia = (slug) => provincias.find((p) => p.slug === slug);
